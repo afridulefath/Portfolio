@@ -443,248 +443,222 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
     onClose();
   };
 
-  const tabs = [
-    { id: 'media', label: '📁 Media Library & Assets', icon: FolderOpen },
-    { id: 'analytics', label: '📊 Visitor Analytics & Traffic', icon: BarChart3 },
-    { id: 'projects', label: '🚀 Projects & Case Studies', icon: Briefcase },
-    { id: 'blogs', label: '✍️ Blog & Articles', icon: BookOpen },
-    { id: 'personal', label: '1. Personal Info', icon: User },
-    { id: 'about', label: '2. About Me', icon: FileText },
-    { id: 'experience', label: '3. Experience', icon: Briefcase },
-    { id: 'education', label: '4. Education & Certs', icon: GraduationCap },
-    { id: 'skills', label: '5. Skills Matrix', icon: Wrench },
-    { id: 'gallery', label: '6. Gallery & Photos', icon: Camera },
-    { id: 'contact', label: '7. Contact Info', icon: Mail },
-    { id: 'socials', label: '8. Social Links', icon: Share2 },
-    { id: 'seo', label: '9. SEO Metadata', icon: Globe },
-    { id: 'settings', label: '10. Site Settings & Navbar', icon: Sliders },
-    { id: 'security', label: '11. Security & Credentials', icon: KeyRound },
-    { id: 'messages', label: '12. Messages Inbox', icon: Inbox },
+  const navGroups = [
+    {
+      heading: 'Overview',
+      items: [
+        { id: 'analytics', label: 'Analytics', icon: BarChart3 },
+        { id: 'messages', label: 'Messages', icon: Inbox },
+        { id: 'media', label: 'Media', icon: FolderOpen },
+      ],
+    },
+    {
+      heading: 'Content',
+      items: [
+        { id: 'personal', label: 'Personal', icon: User },
+        { id: 'about', label: 'About', icon: FileText },
+        { id: 'experience', label: 'Experience', icon: Briefcase },
+        { id: 'education', label: 'Education & Certs', icon: GraduationCap },
+        { id: 'skills', label: 'Skills', icon: Wrench },
+        { id: 'projects', label: 'Projects', icon: Layers },
+        { id: 'blogs', label: 'Articles', icon: BookOpen },
+        { id: 'gallery', label: 'Gallery', icon: Camera },
+      ],
+    },
+    {
+      heading: 'Site',
+      items: [
+        { id: 'contact', label: 'Contact', icon: Mail },
+        { id: 'socials', label: 'Social Links', icon: Share2 },
+        { id: 'seo', label: 'SEO', icon: Globe },
+        { id: 'settings', label: 'Settings', icon: Sliders },
+        { id: 'security', label: 'Security', icon: KeyRound },
+      ],
+    },
   ];
 
+  const allTabs = navGroups.flatMap((g) => g.items);
+  const currentTabLabel = allTabs.find((t) => t.id === activeTab)?.label || 'Studio';
+
   return (
-    <div 
+    <div
       id="cms-studio-modal"
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-2 sm:p-4 lg:p-6 overflow-hidden"
+      className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-0 sm:p-4 lg:p-6 overflow-hidden"
     >
-      <div className={`w-full max-w-6xl h-[92vh] rounded-3xl border flex flex-col shadow-2xl overflow-hidden animate-fade-in ${
-        darkMode ? 'bg-slate-950 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
-      }`}>
-        
-        {/* Studio Top Header */}
-        <div className={`px-4 sm:px-6 py-3.5 border-b flex items-center justify-between gap-2 sm:gap-4 shrink-0 ${
-          darkMode ? 'bg-slate-900/90 border-slate-800' : 'bg-slate-50 border-slate-200'
-        }`}>
-          <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-            {/* Sidebar Toggle Button (Desktop & Mobile) */}
+      <div className="w-full max-w-[1280px] h-full sm:h-[92vh] sm:rounded-xl border-0 sm:border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 flex flex-col overflow-hidden animate-fade-in">
+        {/* Top Bar */}
+        <header className="h-14 px-4 sm:px-5 border-b border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 flex items-center justify-between gap-4 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setIsSidebarCollapsed((prev) => !prev)}
-              className={`p-2 rounded-xl border flex items-center gap-1.5 transition-all cursor-pointer shrink-0 ${
-                isSidebarCollapsed
-                  ? 'bg-indigo-600 border-indigo-500 text-white shadow-xs'
-                  : darkMode
-                    ? 'border-slate-800 bg-slate-800/80 text-slate-300 hover:text-white hover:bg-slate-700'
-                    : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-100'
-              }`}
-              title={isSidebarCollapsed ? "Show Content Schemas Menu" : "Minimize Content Schemas Sidebar"}
+              aria-label={isSidebarCollapsed ? 'Show sidebar' : 'Hide sidebar'}
+              title={isSidebarCollapsed ? 'Show sidebar' : 'Hide sidebar'}
+              className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-50 dark:bg-neutral-900 transition-colors cursor-pointer shrink-0"
             >
-              {isSidebarCollapsed ? <PanelLeft className="w-4 h-4" /> : <PanelLeftClose className="w-4 h-4" />}
-              <span className="text-xs font-semibold hidden md:inline">
-                {isSidebarCollapsed ? 'Schemas মেনু' : 'মিনিমাইজ'}
-              </span>
+              {isSidebarCollapsed ? (
+                <PanelLeft className="w-4 h-4" />
+              ) : (
+                <PanelLeftClose className="w-4 h-4" />
+              )}
             </button>
 
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shrink-0">
-              <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
-            </div>
-            <div className="min-w-0">
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <h2 className="text-sm sm:text-lg font-bold truncate">CMS Studio</h2>
-                <span className="hidden xs:inline-block text-[9px] sm:text-[10px] uppercase font-bold tracking-wider px-1.5 sm:px-2 py-0.5 rounded-md bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 whitespace-nowrap">
-                  Live Editor
-                </span>
-              </div>
-              <p className="text-[11px] sm:text-xs text-slate-400 truncate hidden sm:block">
-                Edit 100% of portfolio details and upload images directly from your device.
-              </p>
+            <div className="flex items-center gap-2 text-sm min-w-0">
+              <span className="font-semibold text-neutral-900 dark:text-neutral-100 whitespace-nowrap">
+                Admin
+              </span>
+              <span className="text-neutral-300 dark:text-neutral-700" aria-hidden="true">
+                /
+              </span>
+              <span className="text-neutral-600 dark:text-neutral-400 truncate">
+                {currentTabLabel}
+              </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             {saveStatus && (
-              <span className="hidden lg:inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-500 animate-fade-in">
-                <CheckCircle2 className="w-4 h-4" />
-                {saveStatus}
+              <span className="hidden md:inline-flex items-center gap-1.5 text-xs text-emerald-700 dark:text-emerald-400 mr-2 animate-fade-in">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>Saved</span>
               </span>
             )}
 
             <button
+              type="button"
               onClick={handleSave}
-              className="flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 transition-colors cursor-pointer whitespace-nowrap"
             >
-              <Save className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-              <span className="hidden xs:inline">Save & Publish</span>
-              <span className="xs:hidden">Save</span>
+              <Save className="w-3.5 h-3.5" />
+              <span>Save</span>
             </button>
 
             <button
+              type="button"
               onClick={handleLogoutAction}
-              className="p-2 rounded-xl border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors cursor-pointer"
-              title="লগআউট করুন / Logout Admin"
+              title="Log out"
+              aria-label="Log out"
+              className="p-1.5 rounded-lg text-neutral-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-neutral-100 dark:hover:bg-neutral-50 dark:bg-neutral-900 transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
             </button>
 
             <button
+              type="button"
               onClick={onClose}
-              className={`p-2 rounded-xl border transition-colors cursor-pointer ${
-                darkMode ? 'border-slate-800 bg-slate-800 text-slate-300 hover:text-white' : 'border-slate-300 bg-white text-slate-600 hover:text-slate-900'
-              }`}
-              title="Close CMS Studio"
+              title="Close"
+              aria-label="Close Admin Panel"
+              className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-50 dark:bg-neutral-900 transition-colors cursor-pointer"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
-        </div>
+        </header>
 
-        {/* Studio Body: Left Tabs + Right Edit Panel */}
+        {/* Body */}
         <div className="flex-1 flex overflow-hidden relative">
-          
-          {/* Left Tab List (Minimizable / Collapsible) */}
-          <aside 
+          {/* Sidebar */}
+          <aside
             className={`${
               isSidebarCollapsed ? 'hidden' : 'flex flex-col'
-            } w-full sm:w-64 border-r shrink-0 overflow-y-auto p-3 space-y-1 z-20 ${
-              darkMode ? 'bg-slate-900/95 sm:bg-slate-900/40 border-slate-800' : 'bg-slate-50/95 sm:bg-slate-50/50 border-slate-200'
-            }`}
+            } w-full sm:w-56 border-r border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 shrink-0 overflow-y-auto px-3 py-4`}
           >
-            <div className="flex items-center justify-between px-2 py-1.5 mb-1">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                Content Schemas
-              </span>
+            <nav className="flex-1 space-y-5">
+              {navGroups.map((group) => (
+                <div key={group.heading} className="space-y-0.5">
+                  <p className="px-2.5 pb-1 text-[11px] font-medium text-neutral-400 dark:text-neutral-500">
+                    {group.heading}
+                  </p>
+                  {group.items.map((tab) => {
+                    const Icon = tab.icon;
+                    const isActive = activeTab === tab.id;
+                    const isMessages = tab.id === 'messages';
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveTab(tab.id);
+                          if (typeof window !== 'undefined' && window.innerWidth < 768) {
+                            setIsSidebarCollapsed(true);
+                          }
+                        }}
+                        className={`w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors text-left cursor-pointer ${
+                          isActive
+                            ? 'bg-neutral-200/80 dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100'
+                            : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-200/40 dark:hover:bg-neutral-800/50'
+                        }`}
+                      >
+                        <span className="flex items-center gap-2.5 min-w-0">
+                          <Icon className="w-3.5 h-3.5 shrink-0 opacity-75" />
+                          <span className="truncate">{tab.label}</span>
+                        </span>
+                        {isMessages && unreadCount > 0 && (
+                          <span className="text-[11px] tabular-nums font-medium text-neutral-700 dark:text-neutral-300">
+                            {unreadCount}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              ))}
+            </nav>
+
+            {/* Backup & Reset */}
+            <div className="pt-4 mt-4 border-t border-neutral-200 dark:border-neutral-800 space-y-0.5">
+              <p className="px-2.5 pb-1 text-[11px] font-medium text-neutral-400 dark:text-neutral-500">
+                Data
+              </p>
               <button
                 type="button"
-                onClick={() => setIsSidebarCollapsed(true)}
-                className="flex items-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-indigo-400 p-1 rounded-lg hover:bg-slate-800/50 transition-colors cursor-pointer"
-                title="মিনিমাইজ করুন / Minimize Sidebar"
-              >
-                <PanelLeftClose className="w-3.5 h-3.5" />
-                <span className="text-[10px]">মিনিমাইজ</span>
-              </button>
-            </div>
-            {tabs.map((tab) => {
-              const Icon = tab.icon;
-              const isActive = activeTab === tab.id;
-              const isSecurity = tab.id === 'security';
-              const isMessages = tab.id === 'messages';
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => {
-                    setActiveTab(tab.id);
-                    if (typeof window !== 'undefined' && window.innerWidth < 768) {
-                      setIsSidebarCollapsed(true);
-                    }
-                  }}
-                  className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-xs font-semibold transition-all text-left cursor-pointer ${
-                    isActive
-                      ? isSecurity
-                        ? 'bg-amber-600 text-white shadow-xs'
-                        : isMessages
-                          ? 'bg-emerald-600 text-white shadow-xs'
-                          : 'bg-indigo-600 text-white shadow-xs'
-                      : isSecurity
-                        ? 'text-amber-400 hover:bg-amber-500/10'
-                        : isMessages
-                          ? 'text-emerald-400 hover:bg-emerald-500/10'
-                          : darkMode
-                            ? 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
-                  }`}
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <Icon className="w-4 h-4 shrink-0" />
-                    <span className="truncate">{tab.label}</span>
-                  </div>
-                  {isMessages && unreadCount > 0 && (
-                    <span className="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500 text-white shrink-0 shadow-xs">
-                      {unreadCount}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-
-            {/* Quick Actions at bottom of sidebar */}
-            <div className="pt-4 mt-4 border-t border-slate-800/50 space-y-1.5 px-1">
-              <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2">
-                Data Management
-              </div>
-              <button
                 onClick={handleExportJson}
-                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-indigo-400 hover:bg-indigo-950/30 transition-colors"
+                className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-200/40 dark:hover:bg-neutral-800/50 transition-colors cursor-pointer"
               >
-                <Download className="w-3.5 h-3.5" />
-                <span>Export Backup (JSON)</span>
+                <Download className="w-3.5 h-3.5 opacity-75" />
+                <span>Export JSON</span>
               </button>
 
-              <label className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-slate-400 hover:text-indigo-400 hover:bg-indigo-950/30 transition-colors cursor-pointer">
-                <Upload className="w-3.5 h-3.5" />
-                <span>Import Backup (JSON)</span>
+              <label className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-200/40 dark:hover:bg-neutral-800/50 transition-colors cursor-pointer">
+                <Upload className="w-3.5 h-3.5 opacity-75" />
+                <span>Import JSON</span>
                 <input type="file" accept=".json" onChange={handleImportJson} className="hidden" />
               </label>
 
               <button
+                type="button"
                 onClick={handleReset}
-                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-medium text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Reset to Defaults</span>
+                <RotateCcw className="w-3.5 h-3.5 opacity-75" />
+                <span>Reset defaults</span>
               </button>
             </div>
           </aside>
 
-          {/* Right Editor Area */}
-          <main className={`flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 sm:space-y-8 ${
-            !isSidebarCollapsed ? 'hidden sm:block' : 'block'
-          }`}>
-            {/* Top Quick Breadcrumb / Schemas Opener Pill */}
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-800/40">
-              <button
-                type="button"
-                onClick={() => setIsSidebarCollapsed((prev) => !prev)}
-                className={`px-3 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-2 cursor-pointer transition-colors ${
-                  darkMode 
-                    ? 'bg-slate-900 border-slate-800 text-indigo-400 hover:bg-slate-800' 
-                    : 'bg-slate-100 border-slate-200 text-indigo-600 hover:bg-slate-200'
-                }`}
-                title="Toggle Content Schemas Sidebar"
-              >
-                <Menu className="w-3.5 h-3.5" />
-                <span>{isSidebarCollapsed ? 'Content Schemas মেনু খুলুন' : 'Schemas মিনিমাইজ করুন'}</span>
-              </button>
-
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="text-[11px] text-slate-400 truncate">
-                  সক্রিয় সেকশন:
-                </span>
-                <span className="text-xs font-bold text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-0.5 rounded-lg truncate">
-                  {tabs.find((t) => t.id === activeTab)?.label}
-                </span>
+          {/* Main Content Area */}
+          <main
+            className={`flex-1 overflow-y-auto px-5 sm:px-8 py-6 sm:py-8 space-y-6 bg-white dark:bg-neutral-950 ${
+              !isSidebarCollapsed ? 'hidden sm:block' : 'block'
+            }`}
+          >
+            {saveStatus && (
+              <div className="md:hidden px-3 py-2 rounded-lg border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-400 text-xs flex items-center gap-2">
+                <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                <span>Changes saved</span>
               </div>
-            </div>
+            )}
             
             {/* 1. PERSONAL INFO TAB */}
             {activeTab === 'personal' && (
               <div className="space-y-6 max-w-3xl">
                 <div>
                   <h3 className="text-xl font-bold">Personal Information</h3>
-                  <p className="text-xs text-slate-400">Controls your Hero section, avatar photo, designation, and primary buttons.</p>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">Controls your Hero section, avatar photo, designation, and primary buttons.</p>
                 </div>
 
                 {/* Profile Photo Direct Device Upload */}
-                <div className={`p-5 rounded-2xl border ${darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+                <div className={`p-5 rounded-lg border ${darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'}`}>
                   <ImageUploader
                     label="প্রোফাইল ছবি / Profile Avatar Photo"
                     sublabel="ডিভাইস (মোবাইল/কম্পিউটার) থেকে সরাসরি ছবি আপলোড করুন অথবা ছবি লিংক দিন"
@@ -698,24 +672,23 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 </div>
 
                 {/* Hero Badges & Header Texts Customization */}
-                <div className={`p-5 rounded-2xl border space-y-4 ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                <div className={`p-5 rounded-lg border space-y-4 ${
+                  darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                 }`}>
                   <div>
                     <h4 className="text-sm font-bold flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-indigo-400" />
+                      <Sparkles className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
                       <span>Hero Header Badges / হিরো সেকশনের ব্যাজসমূহ</span>
                     </h4>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
                       হোমপেজের একদম উপরে প্রদর্শিত সবুজ অ্যাভেইল্যাবিলিটি ব্যাজ এবং স্পার্কল সাব-টাইটেল টেক্সট নিয়ন্ত্রণ করুন।
                     </p>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                     <div>
-                      <label className="block text-xs font-semibold mb-1 flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
-                        <span>Availability Badge Text / এভেইল্যাবিলিটি স্ট্যাটাস (সবুজ ব্যাজ)</span>
+                      <label className="block text-xs font-medium mb-1 text-neutral-700 dark:text-neutral-300">
+                        Availability Status
                       </label>
                       <input
                         type="text"
@@ -726,14 +699,14 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           personal: { ...formData.personal, availabilityStatus: e.target.value }
                         })}
                         className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                          darkMode ? 'bg-slate-900 border-slate-700 text-white focus:border-emerald-500' : 'bg-white border-slate-300 text-slate-900 focus:border-emerald-500'
+                          darkMode ? 'bg-neutral-900 border-neutral-700 text-white focus:border-neutral-900 dark:focus:border-neutral-300' : 'bg-white border-neutral-300 text-neutral-900 focus:border-neutral-900 dark:focus:border-neutral-300'
                         }`}
                       />
                     </div>
 
                     <div>
                       <label className="block text-xs font-semibold mb-1 flex items-center gap-1.5">
-                        <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+                        <Sparkles className="w-3.5 h-3.5 text-neutral-700 dark:text-neutral-300" />
                         <span>Hero Role Badge / সাব-টাইটেল (স্পার্কল টেক্সট)</span>
                       </label>
                       <input
@@ -745,14 +718,14 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           personal: { ...formData.personal, heroBadgeTitle: e.target.value }
                         })}
                         className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                          darkMode ? 'bg-slate-900 border-slate-700 text-white focus:border-indigo-500' : 'bg-white border-slate-300 text-slate-900 focus:border-indigo-500'
+                          darkMode ? 'bg-neutral-900 border-neutral-700 text-white focus:border-neutral-900 dark:focus:border-neutral-300' : 'bg-white border-neutral-300 text-neutral-900 focus:border-neutral-900 dark:focus:border-neutral-300'
                         }`}
                       />
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between pt-2 border-t border-slate-800/40">
-                    <span className="text-xs text-slate-400">
+                  <div className="flex items-center justify-between pt-2 border-t border-neutral-200 dark:border-neutral-800">
+                    <span className="text-xs text-neutral-500 dark:text-neutral-400">
                       হোমপেজে সবুজ অ্যাভেইল্যাবিলিটি ব্যাজ প্রদর্শন করুন:
                     </span>
                     <label className="relative inline-flex items-center cursor-pointer">
@@ -768,7 +741,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         })}
                         className="sr-only peer"
                       />
-                      <div className="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                      <div className="w-11 h-6 bg-neutral-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-neutral-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
                     </label>
                   </div>
                 </div>
@@ -784,7 +757,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         personal: { ...formData.personal, fullName: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -799,7 +772,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         personal: { ...formData.personal, designation: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -815,7 +788,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       personal: { ...formData.personal, tagline: e.target.value }
                     })}
                     className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                      darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                      darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                     }`}
                   />
                 </div>
@@ -830,7 +803,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       personal: { ...formData.personal, shortBio: e.target.value }
                     })}
                     className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none resize-none ${
-                      darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                      darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                     }`}
                   />
                 </div>
@@ -846,7 +819,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         personal: { ...formData.personal, location: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -860,7 +833,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         personal: { ...formData.personal, availability: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     >
                       <option value="Available for Hire">Available for Hire</option>
@@ -882,7 +855,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         personal: { ...formData.personal, yearsExperience: parseInt(e.target.value) || 0 }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -897,7 +870,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         personal: { ...formData.personal, projectsCompleted: parseInt(e.target.value) || 0 }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -914,7 +887,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         personal: { ...formData.personal, heroCtaPrimaryText: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -928,23 +901,23 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         personal: { ...formData.personal, heroCtaSecondaryText: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
                 </div>
 
                 {/* CV / Resume Section (Upload from device or URL) */}
-                <div className={`p-5 rounded-2xl border space-y-4 ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                <div className={`p-5 rounded-lg border space-y-4 ${
+                  darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                 }`}>
                   <div className="flex items-center justify-between gap-4">
                     <div>
                       <h4 className="text-sm font-bold flex items-center gap-2">
-                        <FileText className="w-4 h-4 text-indigo-400" />
+                        <FileText className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
                         <span>সিভি / রেজুমে (CV / Resume Upload & Settings)</span>
                       </h4>
-                      <p className="text-xs text-slate-400 mt-0.5">
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
                         ডিভাইস থেকে সরাসরি আপনার সিভি (PDF / DOCX) আপলোড করুন বা লিংক দিন। এটি হোমপেজে দেখাবে।
                       </p>
                     </div>
@@ -957,7 +930,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           ...formData,
                           personal: { ...formData.personal, showResumeButton: e.target.checked }
                         })}
-                        className="w-4 h-4 text-indigo-600 rounded cursor-pointer"
+                        className="w-4 h-4 text-neutral-700 dark:text-neutral-300 rounded cursor-pointer"
                       />
                       <span className="text-xs font-semibold">হোমপেজে সিভি বাটন দেখান</span>
                     </label>
@@ -974,7 +947,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         personal: { ...formData.personal, resumeButtonText: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2 rounded-xl text-xs sm:text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -1007,16 +980,16 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
               <div className="space-y-6 max-w-3xl">
                 <div>
                   <h3 className="text-xl font-bold">About &amp; Guiding Philosophy</h3>
-                  <p className="text-xs text-slate-400">Manage your detailed biographical narrative, career highlights, and core guiding pillars.</p>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">Manage your detailed biographical narrative, career highlights, and core guiding pillars.</p>
                 </div>
 
                 {/* Page Header & Badge Card */}
-                <div className={`p-4 rounded-2xl border space-y-3 ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                <div className={`p-4 rounded-lg border space-y-3 ${
+                  darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                 }`}>
                   <div className="flex items-center gap-2">
-                    <Sparkles className="w-4 h-4 text-indigo-400" />
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-400">
+                    <Sparkles className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
                       অ্যাবাউট পেজ ও সেকশন হেডার (About Page Header &amp; Subtitle)
                     </h4>
                   </div>
@@ -1038,7 +1011,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -1060,7 +1033,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs font-bold border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -1083,7 +1056,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         }
                       })}
                       className={`w-full px-3 py-2 rounded-xl text-xs border outline-none ${
-                        darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -1099,22 +1072,22 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       about: { ...formData.about, biography: e.target.value }
                     })}
                     className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                      darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                      darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                     }`}
                   />
                 </div>
 
                 {/* Core Pillars & Guiding Principles Section */}
-                <div className={`p-5 rounded-2xl border space-y-4 ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                <div className={`p-5 rounded-lg border space-y-4 ${
+                  darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                 }`}>
                   <div className="flex items-center justify-between">
                     <div>
-                      <h4 className="text-sm font-bold flex items-center gap-2 text-indigo-400">
+                      <h4 className="text-sm font-bold flex items-center gap-2 text-neutral-700 dark:text-neutral-300">
                         <Target className="w-4 h-4" />
                         <span>Core Pillars & Guiding Principles</span>
                       </h4>
-                      <p className="text-xs text-slate-400">Customize the pillar cards displayed on your About profile.</p>
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400">Customize the pillar cards displayed on your About profile.</p>
                     </div>
 
                     <button
@@ -1133,7 +1106,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           },
                         });
                       }}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer transition-colors"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 cursor-pointer transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Pillar</span>
@@ -1152,7 +1125,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           about: { ...formData.about, philosophyTitle: e.target.value }
                         })}
                         className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                          darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -1167,7 +1140,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           about: { ...formData.about, philosophyDescription: e.target.value }
                         })}
                         className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                          darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -1179,7 +1152,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       <div
                         key={pIdx}
                         className={`p-4 rounded-xl border space-y-3 ${
-                          darkMode ? 'bg-slate-950 border-slate-800' : 'bg-white border-slate-200'
+                          darkMode ? 'bg-neutral-950 border-neutral-800' : 'bg-white border-neutral-200'
                         }`}
                       >
                         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
@@ -1194,7 +1167,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                                 setFormData({ ...formData, about: { ...formData.about, corePillars: updated } });
                               }}
                               className={`flex-1 px-3 py-1.5 rounded-lg text-xs font-bold border outline-none ${
-                                darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                                darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                               }`}
                             />
 
@@ -1206,7 +1179,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                                 setFormData({ ...formData, about: { ...formData.about, corePillars: updated } });
                               }}
                               className={`px-3 py-1.5 rounded-lg text-xs border font-medium ${
-                                darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                                darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                               }`}
                             >
                               <option value="Target">🎯 Target (Goals / Delivery)</option>
@@ -1249,7 +1222,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             setFormData({ ...formData, about: { ...formData.about, corePillars: updated } });
                           }}
                           className={`w-full px-3 py-2 rounded-lg text-xs border outline-none ${
-                            darkMode ? 'bg-slate-900 border-slate-700 text-slate-200' : 'bg-slate-50 border-slate-300 text-slate-700'
+                            darkMode ? 'bg-neutral-900 border-neutral-700 text-neutral-200' : 'bg-neutral-50 border-neutral-300 text-neutral-700'
                           }`}
                         />
                       </div>
@@ -1260,7 +1233,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 {/* Highlights Editor */}
                 <div className="space-y-3 pt-2">
                   <div className="flex items-center justify-between">
-                    <label className="text-xs font-semibold uppercase tracking-wider text-indigo-400">
+                    <label className="text-xs font-semibold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
                       Career Key Highlights
                     </label>
                     <button
@@ -1269,7 +1242,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         const updated = [...(formData.about.highlights || []), 'New major career highlight or milestone'];
                         setFormData({ ...formData, about: { ...formData.about, highlights: updated } });
                       }}
-                      className="flex items-center gap-1 text-xs font-semibold text-indigo-500 hover:text-indigo-400 cursor-pointer"
+                      className="flex items-center gap-1 text-xs font-semibold text-neutral-700 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-neutral-100 cursor-pointer"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Highlight</span>
@@ -1287,7 +1260,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           setFormData({ ...formData, about: { ...formData.about, highlights: updated } });
                         }}
                         className={`flex-1 px-3.5 py-2 rounded-xl text-sm border outline-none ${
-                          darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                       <button
@@ -1313,12 +1286,12 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-xl font-bold">Job Experience Timeline</h3>
-                    <p className="text-xs text-slate-400">Add, reorder, or update career positions, company logos, and achievements.</p>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">Add, reorder, or update career positions, company logos, and achievements.</p>
                   </div>
                   <button
                     type="button"
                     onClick={addExperienceItem}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer transition-colors shadow-sm"
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 cursor-pointer transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Add New Job</span>
@@ -1326,12 +1299,12 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 </div>
 
                 {/* Dynamic Section Header Settings Card */}
-                <div className={`p-4 rounded-2xl border space-y-3 ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                <div className={`p-4 rounded-lg border space-y-3 ${
+                  darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                 }`}>
                   <div className="flex items-center gap-2">
-                    <Briefcase className="w-4 h-4 text-indigo-400" />
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-400">
+                    <Briefcase className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
                       এক্সপেরিয়েন্স পেজ ও সেকশন হেডার টেক্সট (Page Header &amp; Subtitle)
                     </h4>
                   </div>
@@ -1353,7 +1326,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -1374,7 +1347,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs font-bold border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -1396,7 +1369,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         }
                       })}
                       className={`w-full px-3 py-2 rounded-xl text-xs border outline-none resize-none ${
-                        darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -1406,12 +1379,12 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                   {formData.experiences.map((exp, idx) => (
                     <div 
                       key={exp.id} 
-                      className={`p-6 rounded-2xl border space-y-4 ${
-                        darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200'
+                      className={`p-6 rounded-lg border space-y-4 ${
+                        darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
                       }`}
                     >
-                      <div className="flex items-center justify-between border-b pb-3 border-slate-800/60">
-                        <span className="text-xs font-bold text-indigo-500">Position #{idx + 1}</span>
+                      <div className="flex items-center justify-between border-b pb-3 border-neutral-200 dark:border-neutral-800">
+                        <span className="text-xs font-bold text-neutral-700 dark:text-neutral-300">Position #{idx + 1}</span>
                         <button
                           type="button"
                           onClick={() => removeExperienceItem(exp.id)}
@@ -1440,7 +1413,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             value={exp.company}
                             onChange={(e) => updateExperienceItem(exp.id, (item) => ({ ...item, company: e.target.value }))}
                             className={`w-full px-3 py-2 rounded-xl text-sm border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -1453,7 +1426,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             value={exp.role}
                             onChange={(e) => updateExperienceItem(exp.id, (item) => ({ ...item, role: e.target.value }))}
                             className={`w-full px-3 py-2 rounded-xl text-sm border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -1463,7 +1436,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block text-xs font-semibold mb-1 flex items-center gap-1">
-                            <MapPin className="w-3.5 h-3.5 text-indigo-400" />
+                            <MapPin className="w-3.5 h-3.5 text-neutral-700 dark:text-neutral-300" />
                             <span>Location & Address / লোকেশন বা ঠিকানা *</span>
                           </label>
                           <input
@@ -1472,7 +1445,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             value={exp.location || ''}
                             onChange={(e) => updateExperienceItem(exp.id, (item) => ({ ...item, location: e.target.value }))}
                             className={`w-full px-3 py-2 rounded-xl text-sm border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -1483,7 +1456,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             value={exp.employmentType || 'Full-time'}
                             onChange={(e: any) => updateExperienceItem(exp.id, (item) => ({ ...item, employmentType: e.target.value }))}
                             className={`w-full px-3 py-2 rounded-xl text-sm border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           >
                             <option value="Full-time">Full-time (ফুল-টাইম)</option>
@@ -1503,7 +1476,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             value={exp.startDate}
                             onChange={(e) => updateExperienceItem(exp.id, (item) => ({ ...item, startDate: e.target.value }))}
                             className={`w-full px-3 py-2 rounded-xl text-sm border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -1518,8 +1491,8 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             disabled={exp.current}
                             className={`w-full px-3 py-2 rounded-xl text-sm border outline-none ${
                               exp.current 
-                                ? 'opacity-50 cursor-not-allowed bg-slate-900 border-slate-800' 
-                                : darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                                ? 'opacity-50 cursor-not-allowed bg-neutral-900 border-neutral-800' 
+                                : darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -1537,7 +1510,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                                 endDate: isCurr ? 'Present' : item.endDate === 'Present' ? '' : item.endDate
                               }));
                             }}
-                            className="w-4 h-4 text-indigo-600 rounded"
+                            className="w-4 h-4 text-neutral-700 dark:text-neutral-300 rounded"
                           />
                           <label htmlFor={`curr-${exp.id}`} className="text-xs font-semibold cursor-pointer">
                             Currently Working Here / বর্তমান কর্মস্থল
@@ -1553,7 +1526,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           value={exp.companyUrl || ''}
                           onChange={(e) => updateExperienceItem(exp.id, (item) => ({ ...item, companyUrl: e.target.value }))}
                           className={`w-full px-3 py-2 rounded-xl text-sm border outline-none ${
-                            darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                            darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                           }`}
                         />
                       </div>
@@ -1566,7 +1539,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           value={exp.summary}
                           onChange={(e) => updateExperienceItem(exp.id, (item) => ({ ...item, summary: e.target.value }))}
                           className={`w-full px-3 py-2 rounded-xl text-sm border outline-none resize-none ${
-                            darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                            darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                           }`}
                         />
                       </div>
@@ -1586,7 +1559,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                               responsibilities: e.target.value.split('\n').filter(Boolean)
                             }))}
                             className={`w-full px-3 py-2 rounded-xl text-xs border outline-none resize-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -1604,7 +1577,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                               achievements: e.target.value.split('\n').filter(Boolean)
                             }))}
                             className={`w-full px-3 py-2 rounded-xl text-xs border outline-none resize-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -1634,16 +1607,16 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
               <div className="space-y-8 max-w-3xl">
                 <div>
                   <h3 className="text-xl font-bold">Education &amp; Credentials</h3>
-                  <p className="text-xs text-slate-400">Manage your academic background, university degrees, and professional certifications.</p>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">Manage your academic background, university degrees, and professional certifications.</p>
                 </div>
 
                 {/* Dynamic Section Header Settings Card */}
-                <div className={`p-4 rounded-2xl border space-y-3 ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                <div className={`p-4 rounded-lg border space-y-3 ${
+                  darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                 }`}>
                   <div className="flex items-center gap-2">
-                    <GraduationCap className="w-4 h-4 text-indigo-400" />
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-400">
+                    <GraduationCap className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
                       এডুকেশন পেজ ও সেকশন হেডার টেক্সট (Page Header &amp; Subtitle)
                     </h4>
                   </div>
@@ -1665,7 +1638,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -1686,7 +1659,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs font-bold border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -1708,11 +1681,11 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         }
                       })}
                       className={`w-full px-3 py-2 rounded-xl text-xs border outline-none resize-none ${
-                        darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-slate-800/40">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-neutral-200 dark:border-neutral-800">
                     <div>
                       <label className="block text-xs font-semibold mb-1">Education Column Title</label>
                       <input
@@ -1730,7 +1703,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -1751,7 +1724,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -1761,13 +1734,13 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 {/* Education list */}
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-sm font-bold uppercase tracking-wider text-indigo-400">
+                    <h4 className="text-sm font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
                       {formData.pageHeaders?.education?.degreesTitle || 'Academic Degrees'}
                     </h4>
                     <button
                       type="button"
                       onClick={addEducationItem}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer transition-colors shadow-sm"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 cursor-pointer transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Degree</span>
@@ -1775,11 +1748,11 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                   </div>
 
                   {formData.education.map((edu, idx) => (
-                    <div key={edu.id} className={`p-5 rounded-2xl border space-y-4 ${
-                      darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200'
+                    <div key={edu.id} className={`p-5 rounded-lg border space-y-4 ${
+                      darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
                     }`}>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-slate-400">Degree #{idx + 1}</span>
+                        <span className="text-xs font-bold text-neutral-500 dark:text-neutral-400">Degree #{idx + 1}</span>
                         <button
                           type="button"
                           onClick={() => removeEducationItem(edu.id)}
@@ -1792,26 +1765,26 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-xs font-semibold text-slate-400 mb-1">Degree Name</label>
+                          <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Degree Name</label>
                           <input
                             type="text"
                             placeholder="e.g. Bachelor of Science in Computer Science"
                             value={edu.degree}
                             onChange={(e) => updateEducationItem(edu.id, (item) => ({ ...item, degree: e.target.value }))}
                             className={`w-full px-3 py-2 rounded-xl text-sm border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-500'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white focus:border-neutral-900 dark:focus:border-neutral-300' : 'bg-neutral-50 border-neutral-300 text-neutral-900 focus:border-neutral-900 dark:focus:border-neutral-300'
                             }`}
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-400 mb-1">Institution / University</label>
+                          <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Institution / University</label>
                           <input
                             type="text"
                             placeholder="e.g. University of California, Berkeley"
                             value={edu.institution}
                             onChange={(e) => updateEducationItem(edu.id, (item) => ({ ...item, institution: e.target.value }))}
                             className={`w-full px-3 py-2 rounded-xl text-sm border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-500'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white focus:border-neutral-900 dark:focus:border-neutral-300' : 'bg-neutral-50 border-neutral-300 text-neutral-900 focus:border-neutral-900 dark:focus:border-neutral-300'
                             }`}
                           />
                         </div>
@@ -1819,19 +1792,19 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                          <label className="block text-xs font-semibold text-slate-400 mb-1">Field of Study</label>
+                          <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Field of Study</label>
                           <input
                             type="text"
                             placeholder="e.g. Software Engineering"
                             value={edu.fieldOfStudy}
                             onChange={(e) => updateEducationItem(edu.id, (item) => ({ ...item, fieldOfStudy: e.target.value }))}
                             className={`w-full px-3 py-2 rounded-xl text-sm border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-500'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white focus:border-neutral-900 dark:focus:border-neutral-300' : 'bg-neutral-50 border-neutral-300 text-neutral-900 focus:border-neutral-900 dark:focus:border-neutral-300'
                             }`}
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-400 mb-1">Duration (Start – End)</label>
+                          <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Duration (Start – End)</label>
                           <div className="flex items-center gap-2">
                             <input
                               type="text"
@@ -1839,7 +1812,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                               value={edu.startYear}
                               onChange={(e) => updateEducationItem(edu.id, (item) => ({ ...item, startYear: e.target.value }))}
                               className={`w-1/2 px-3 py-2 rounded-xl text-sm border outline-none ${
-                                darkMode ? 'bg-slate-850 border-slate-700 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-500'
+                                darkMode ? 'bg-neutral-900 border-neutral-700 text-white focus:border-neutral-900 dark:focus:border-neutral-300' : 'bg-neutral-50 border-neutral-300 text-neutral-900 focus:border-neutral-900 dark:focus:border-neutral-300'
                               }`}
                             />
                             <input
@@ -1848,14 +1821,14 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                               value={edu.endYear}
                               onChange={(e) => updateEducationItem(edu.id, (item) => ({ ...item, endYear: e.target.value }))}
                               className={`w-1/2 px-3 py-2 rounded-xl text-sm border outline-none ${
-                                darkMode ? 'bg-slate-850 border-slate-700 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-500'
+                                darkMode ? 'bg-neutral-900 border-neutral-700 text-white focus:border-neutral-900 dark:focus:border-neutral-300' : 'bg-neutral-50 border-neutral-300 text-neutral-900 focus:border-neutral-900 dark:focus:border-neutral-300'
                               }`}
                             />
                           </div>
                         </div>
                         <div>
-                          <label className="block text-xs font-semibold text-slate-400 mb-1">
-                            GPA / CGPA / Grade <span className="text-slate-500 font-normal">(Optional)</span>
+                          <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">
+                            GPA / CGPA / Grade <span className="text-neutral-500 font-normal">(Optional)</span>
                           </label>
                           <input
                             type="text"
@@ -1863,7 +1836,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             value={edu.grade || ''}
                             onChange={(e) => updateEducationItem(edu.id, (item) => ({ ...item, grade: e.target.value }))}
                             className={`w-full px-3 py-2 rounded-xl text-sm border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-500'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white focus:border-neutral-900 dark:focus:border-neutral-300' : 'bg-neutral-50 border-neutral-300 text-neutral-900 focus:border-neutral-900 dark:focus:border-neutral-300'
                             }`}
                           />
                         </div>
@@ -1883,14 +1856,14 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-slate-400 mb-1">Academic Achievements / Description</label>
+                        <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400 mb-1">Academic Achievements / Description</label>
                         <textarea
                           rows={2}
                           placeholder="Key coursework, thesis, research, leadership, or academic achievements..."
                           value={edu.description}
                           onChange={(e) => updateEducationItem(edu.id, (item) => ({ ...item, description: e.target.value }))}
                           className={`w-full px-3 py-2 rounded-xl text-sm border outline-none resize-none ${
-                            darkMode ? 'bg-slate-850 border-slate-700 text-white focus:border-indigo-500' : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-indigo-500'
+                            darkMode ? 'bg-neutral-900 border-neutral-700 text-white focus:border-neutral-900 dark:focus:border-neutral-300' : 'bg-neutral-50 border-neutral-300 text-neutral-900 focus:border-neutral-900 dark:focus:border-neutral-300'
                           }`}
                         />
                       </div>
@@ -1899,13 +1872,13 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 </div>
 
                 {/* Certificates list */}
-                <div className="space-y-4 pt-4 border-t border-slate-800/60">
+                <div className="space-y-4 pt-4 border-t border-neutral-200 dark:border-neutral-800">
                   <div className="flex items-center justify-between">
                     <h4 className="text-sm font-bold uppercase tracking-wider text-amber-400">Professional Certifications</h4>
                     <button
                       type="button"
                       onClick={addCertificateItem}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white cursor-pointer transition-colors shadow-sm"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 cursor-pointer transition-colors"
                     >
                       <Plus className="w-3.5 h-3.5" />
                       <span>Add Certificate</span>
@@ -1914,7 +1887,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
 
                   {formData.certificates.map((cert, idx) => (
                     <div key={cert.id} className={`p-4 rounded-xl border space-y-3 ${
-                      darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200'
+                      darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
                     }`}>
                       <div className="flex items-center justify-between">
                         <span className="text-xs font-bold text-amber-400">Certificate #{idx + 1}</span>
@@ -1944,7 +1917,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           value={cert.title}
                           onChange={(e) => updateCertificateItem(cert.id, (item) => ({ ...item, title: e.target.value }))}
                           className={`px-3 py-1.5 rounded-lg text-xs border ${
-                            darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                            darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                           }`}
                         />
                         <input
@@ -1953,7 +1926,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           value={cert.issuer}
                           onChange={(e) => updateCertificateItem(cert.id, (item) => ({ ...item, issuer: e.target.value }))}
                           className={`px-3 py-1.5 rounded-lg text-xs border ${
-                            darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                            darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                           }`}
                         />
                         <input
@@ -1962,7 +1935,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           value={cert.credentialUrl || ''}
                           onChange={(e) => updateCertificateItem(cert.id, (item) => ({ ...item, credentialUrl: e.target.value }))}
                           className={`px-3 py-1.5 rounded-lg text-xs border ${
-                            darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                            darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                           }`}
                         />
                       </div>
@@ -1978,7 +1951,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <h3 className="text-xl font-bold">Skills & Core Competencies Matrix</h3>
-                    <p className="text-xs text-slate-400">Add, categorize, and adjust proficiency for any skill (Project Handling, Communication, Leadership, etc.).</p>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">Add, categorize, and adjust proficiency for any skill (Project Handling, Communication, Leadership, etc.).</p>
                   </div>
                   <button
                     type="button"
@@ -1994,7 +1967,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         skills: [...formData.skills, newSkill],
                       });
                     }}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer transition-colors shadow-sm w-fit"
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 cursor-pointer transition-colors w-fit"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Add New Skill</span>
@@ -2002,10 +1975,10 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 </div>
 
                 {/* Dynamic Skills Section Heading & Subtitle */}
-                <div className={`p-4 rounded-2xl border space-y-3 ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                <div className={`p-4 rounded-lg border space-y-3 ${
+                  darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                 }`}>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-400">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
                     Skills Section Display Settings
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -2020,7 +1993,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           about: { ...formData.about, skillsTitle: e.target.value }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -2035,7 +2008,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           about: { ...formData.about, skillsSubtitle: e.target.value }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -2045,7 +2018,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 {/* Category Preset Quick Helpers */}
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between">
-                    <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Suggested Category Presets (or type your own):</span>
+                    <span className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Suggested Category Presets (or type your own):</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {['Project Management', 'Communication & Leadership', 'Operations & Strategy', 'Tools & Platforms', 'Client Relations', 'Strategic Planning'].map((preset) => (
@@ -2066,8 +2039,8 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         }}
                         className={`text-[11px] px-2.5 py-1 rounded-lg border font-medium transition-all ${
                           darkMode 
-                            ? 'bg-slate-900 border-slate-800 text-slate-300 hover:border-indigo-500 hover:text-white' 
-                            : 'bg-white border-slate-200 text-slate-700 hover:border-indigo-400 hover:text-indigo-600'
+                            ? 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:border-neutral-400 dark:hover:border-neutral-600 hover:text-white' 
+                            : 'bg-white border-neutral-200 text-neutral-700 hover:border-neutral-400 dark:hover:border-neutral-600 hover:text-neutral-900 dark:hover:text-neutral-100'
                         }`}
                       >
                         + {preset}
@@ -2093,8 +2066,8 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                   {formData.skills.map((skill, idx) => (
                     <div 
                       key={idx} 
-                      className={`p-3.5 rounded-2xl border flex flex-col gap-3 transition-all ${
-                        darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+                      className={`p-3.5 rounded-lg border flex flex-col gap-3 transition-all ${
+                        darkMode ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-200'
                       }`}
                     >
                       <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center">
@@ -2109,7 +2082,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                               setFormData({ ...formData, skills: updated });
                             }}
                             className={`w-full px-3 py-1.5 rounded-lg text-xs font-semibold border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -2126,7 +2099,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                               setFormData({ ...formData, skills: updated });
                             }}
                             className={`w-full px-3 py-1.5 rounded-lg text-xs border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -2143,8 +2116,8 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                               skill.featured
                                 ? 'bg-amber-500/10 border-amber-500/30 text-amber-400'
                                 : darkMode
-                                  ? 'bg-slate-800 border-slate-700 text-slate-400 hover:text-slate-200'
-                                  : 'bg-slate-100 border-slate-200 text-slate-500 hover:text-slate-700'
+                                  ? 'bg-neutral-800 border-neutral-700 text-neutral-400 hover:text-neutral-200'
+                                  : 'bg-neutral-100 border-neutral-200 text-neutral-500 hover:text-neutral-700'
                             }`}
                             title={skill.featured ? 'Featured on Home/Core Badge' : 'Mark as Core Skill'}
                           >
@@ -2167,8 +2140,8 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       </div>
 
                       {/* Proficiency Slider */}
-                      <div className="flex items-center gap-3 pt-1 border-t border-slate-800/40 dark:border-slate-800">
-                        <span className="text-[11px] text-slate-400 font-medium whitespace-nowrap">Proficiency Level:</span>
+                      <div className="flex items-center gap-3 pt-1 border-t border-neutral-800/40 dark:border-neutral-800">
+                        <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium whitespace-nowrap">Proficiency Level:</span>
                         <input
                           type="range"
                           min="10"
@@ -2181,7 +2154,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }}
                           className="flex-1 accent-indigo-600 cursor-pointer"
                         />
-                        <span className="text-xs font-mono font-bold text-indigo-500 w-12 text-right">
+                        <span className="text-xs font-mono font-bold text-neutral-700 dark:text-neutral-300 w-12 text-right">
                           {skill.level}%
                         </span>
                       </div>
@@ -2197,12 +2170,12 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 <div className="flex items-center justify-between">
                   <div>
                     <h3 className="text-xl font-bold">Photo Gallery</h3>
-                    <p className="text-xs text-slate-400">Upload keynote photos, project mockups, workspaces, and awards directly from your device.</p>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">Upload keynote photos, project mockups, workspaces, and awards directly from your device.</p>
                   </div>
                   <button
                     type="button"
                     onClick={addGalleryItem}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer transition-colors shadow-sm"
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 cursor-pointer transition-colors"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Add New Item</span>
@@ -2210,12 +2183,12 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 </div>
 
                 {/* Dynamic Gallery Section Header Settings Card */}
-                <div className={`p-4 rounded-2xl border space-y-3 ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                <div className={`p-4 rounded-lg border space-y-3 ${
+                  darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                 }`}>
                   <div className="flex items-center gap-2">
-                    <Camera className="w-4 h-4 text-indigo-400" />
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-400">
+                    <Camera className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
                       গ্যালারি পেজ ও সেকশন হেডার টেক্সট (Page Header &amp; Subtitle)
                     </h4>
                   </div>
@@ -2237,7 +2210,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -2258,7 +2231,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs font-bold border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -2280,7 +2253,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         }
                       })}
                       className={`w-full px-3 py-2 rounded-xl text-xs border outline-none resize-none ${
-                        darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -2288,11 +2261,11 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
 
                 <div className="space-y-6">
                   {formData.gallery.map((item, idx) => (
-                    <div key={item.id} className={`p-5 rounded-2xl border space-y-4 ${
-                      darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200'
+                    <div key={item.id} className={`p-5 rounded-lg border space-y-4 ${
+                      darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
                     }`}>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-indigo-400">Photo #{idx + 1}</span>
+                        <span className="text-xs font-bold text-neutral-700 dark:text-neutral-300">Photo #{idx + 1}</span>
                         <button
                           type="button"
                           onClick={() => removeGalleryItem(item.id)}
@@ -2321,7 +2294,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             value={item.title}
                             onChange={(e) => updateGalleryItem(item.id, (photo) => ({ ...photo, title: e.target.value }))}
                             className={`w-full px-3 py-1.5 rounded-lg text-xs font-semibold border ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -2332,7 +2305,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             value={item.category}
                             onChange={(e: any) => updateGalleryItem(item.id, (photo) => ({ ...photo, category: e.target.value }))}
                             className={`w-full px-3 py-1.5 rounded-lg text-xs border ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           >
                             <option value="Projects">Projects</option>
@@ -2352,7 +2325,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             value={item.date || ''}
                             onChange={(e) => updateGalleryItem(item.id, (photo) => ({ ...photo, date: e.target.value }))}
                             className={`w-full px-3 py-1.5 rounded-lg text-xs border ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -2380,7 +2353,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             value={item.caption}
                             onChange={(e) => updateGalleryItem(item.id, (photo) => ({ ...photo, caption: e.target.value }))}
                             className={`w-full px-3 py-1.5 rounded-lg text-xs border ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -2392,7 +2365,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             value={item.alt || ''}
                             onChange={(e) => updateGalleryItem(item.id, (photo) => ({ ...photo, alt: e.target.value }))}
                             className={`w-full px-3 py-1.5 rounded-lg text-xs border ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -2408,16 +2381,16 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
               <div className="space-y-6 max-w-3xl">
                 <div>
                   <h3 className="text-xl font-bold">Contact Information</h3>
-                  <p className="text-xs text-slate-400">Direct contact channels, timezone settings, and calendar scheduling.</p>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">Direct contact channels, timezone settings, and calendar scheduling.</p>
                 </div>
 
                 {/* Dynamic Contact Section Header Settings Card */}
-                <div className={`p-4 rounded-2xl border space-y-3 ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                <div className={`p-4 rounded-lg border space-y-3 ${
+                  darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                 }`}>
                   <div className="flex items-center gap-2">
-                    <Mail className="w-4 h-4 text-indigo-400" />
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-400">
+                    <Mail className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
                       কন্টাক্ট পেজ ও সেকশন হেডার টেক্সট (Page Header &amp; Subtitle)
                     </h4>
                   </div>
@@ -2439,7 +2412,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -2460,7 +2433,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs font-bold border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -2482,7 +2455,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         }
                       })}
                       className={`w-full px-3 py-2 rounded-xl text-xs border outline-none resize-none ${
-                        darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -2499,7 +2472,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         contact: { ...formData.contact, email: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -2514,7 +2487,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         contact: { ...formData.contact, phone: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -2531,7 +2504,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         contact: { ...formData.contact, location: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -2546,7 +2519,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         contact: { ...formData.contact, timezone: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -2563,7 +2536,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         contact: { ...formData.contact, workingHours: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -2578,7 +2551,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         contact: { ...formData.contact, calendlyUrl: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -2592,7 +2565,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <h3 className="text-xl font-bold">Social Media Profiles (সোশ্যাল মিডিয়া ও কানেক্ট লিঙ্ক)</h3>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
                       ফেসবুক, ইন্সটাগ্রাম, হোয়াটসঅ্যাপ, টেলিগ্রাম ইত্যাদি যুক্ত করুন এবং যেকোনোটি অন/অফ (Active/Inactive) করুন।
                     </p>
                   </div>
@@ -2610,7 +2583,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       };
                       setFormData({ ...formData, socials: [...formData.socials, newSocial] });
                     }}
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-xs cursor-pointer shrink-0 transition-all"
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 cursor-pointer shrink-0 transition-all"
                   >
                     <Plus className="w-4 h-4" />
                     <span>নতুন লিঙ্ক যোগ করুন</span>
@@ -2618,10 +2591,10 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 </div>
 
                 {/* Quick Add Presets Bar */}
-                <div className={`p-4 rounded-2xl border space-y-2 ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                <div className={`p-4 rounded-lg border space-y-2 ${
+                  darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                 }`}>
-                  <p className="text-xs font-semibold text-slate-400">কুইক অ্যাড (Quick Add Popular Platforms):</p>
+                  <p className="text-xs font-semibold text-neutral-500 dark:text-neutral-400">কুইক অ্যাড (Quick Add Popular Platforms):</p>
                   <div className="flex flex-wrap gap-2">
                     {[
                       { platform: 'Facebook', iconName: 'Facebook', defaultUrl: 'https://facebook.com/', defaultUser: 'facebook.com/username' },
@@ -2654,15 +2627,15 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }}
                           className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition-all cursor-pointer ${
                             alreadyExists
-                              ? 'opacity-40 cursor-not-allowed border-slate-700 bg-slate-800/40 text-slate-500'
+                              ? 'opacity-40 cursor-not-allowed border-neutral-700 bg-neutral-800/40 text-neutral-500'
                               : darkMode
-                                ? 'border-slate-750 bg-slate-850 hover:bg-slate-800 text-slate-300 hover:text-white hover:border-indigo-500'
-                                : 'border-slate-300 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 hover:border-indigo-300 shadow-xs'
+                                ? 'border-neutral-750 bg-neutral-900 hover:bg-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-400 dark:hover:border-neutral-600'
+                                : 'border-neutral-300 bg-white hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-700 hover:text-neutral-900 dark:hover:text-neutral-100 hover:border-neutral-400 dark:hover:border-neutral-600'
                           }`}
                         >
                           <SocialIcon platformOrIcon={preset.iconName} className="w-3.5 h-3.5" />
                           <span>{preset.platform}</span>
-                          {alreadyExists ? <CheckCircle2 className="w-3 h-3 text-emerald-400 ml-0.5" /> : <Plus className="w-3 h-3 text-indigo-400 ml-0.5" />}
+                          {alreadyExists ? <CheckCircle2 className="w-3 h-3 text-emerald-400 ml-0.5" /> : <Plus className="w-3 h-3 text-neutral-700 dark:text-neutral-300 ml-0.5" />}
                         </button>
                       );
                     })}
@@ -2674,24 +2647,24 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                   {formData.socials.map((social, idx) => (
                     <div 
                       key={social.id} 
-                      className={`p-4 sm:p-5 rounded-2xl border transition-all ${
+                      className={`p-4 sm:p-5 rounded-lg border transition-all ${
                         social.enabled 
                           ? darkMode 
-                            ? 'bg-slate-900 border-indigo-500/40 shadow-sm' 
-                            : 'bg-white border-indigo-200 shadow-sm'
+                            ? 'bg-neutral-900 border-neutral-300 dark:border-neutral-700' 
+                            : 'bg-white border-neutral-300 dark:border-neutral-700'
                           : darkMode 
-                            ? 'bg-slate-950/60 border-slate-800/80 opacity-75' 
-                            : 'bg-slate-100/60 border-slate-200 opacity-75'
+                            ? 'bg-neutral-950/60 border-neutral-800/80 opacity-75' 
+                            : 'bg-neutral-100/60 border-neutral-200 opacity-75'
                       }`}
                     >
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800/40">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-neutral-200 dark:border-neutral-800">
                         
                         {/* Icon & Name Preview */}
                         <div className="flex items-center gap-3">
-                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center border shadow-xs transition-colors ${
+                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center border transition-colors ${
                             social.enabled
-                              ? 'bg-indigo-600 text-white border-indigo-500'
-                              : darkMode ? 'bg-slate-800 text-slate-500 border-slate-700' : 'bg-slate-200 text-slate-500 border-slate-300'
+                              ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white border-neutral-300 dark:border-neutral-700'
+                              : darkMode ? 'bg-neutral-800 text-neutral-500 border-neutral-700' : 'bg-neutral-200 text-neutral-500 border-neutral-300'
                           }`}>
                             <SocialIcon platformOrIcon={social.iconName || social.platform} className="w-5 h-5" />
                           </div>
@@ -2703,12 +2676,12 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                                   সক্রিয় (Active)
                                 </span>
                               ) : (
-                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-500/10 border border-slate-500/30 text-slate-400">
+                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-500/10 border border-neutral-500/30 text-neutral-500 dark:text-neutral-400">
                                   নিষ্ক্রিয় (Inactive)
                                 </span>
                               )}
                             </p>
-                            <p className="text-xs text-slate-400">{social.username || 'No handle'}</p>
+                            <p className="text-xs text-neutral-500 dark:text-neutral-400">{social.username || 'No handle'}</p>
                           </div>
                         </div>
 
@@ -2728,17 +2701,17 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           >
                             <div
                               className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out ${
-                                social.enabled ? 'bg-emerald-600' : 'bg-slate-700'
+                                social.enabled ? 'bg-emerald-600' : 'bg-neutral-700'
                               }`}
                             >
                               <span
-                                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow-md ring-0 transition duration-200 ease-in-out ${
+                                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white ring-0 transition duration-200 ease-in-out ${
                                   social.enabled ? 'translate-x-5' : 'translate-x-0'
                                 }`}
                               />
                             </div>
                             <span className={`text-xs font-semibold ${
-                              social.enabled ? 'text-emerald-400' : 'text-slate-400'
+                              social.enabled ? 'text-emerald-400' : 'text-neutral-400'
                             }`}>
                               {social.enabled ? 'Active' : 'Inactive'}
                             </span>
@@ -2761,7 +2734,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       {/* Inputs Grid */}
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3">
                         <div>
-                          <label className="block text-[11px] font-semibold text-slate-400 mb-1">প্ল্যাটফর্ম নাম (Platform Name)</label>
+                          <label className="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 mb-1">প্ল্যাটফর্ম নাম (Platform Name)</label>
                           <input
                             type="text"
                             value={social.platform}
@@ -2771,13 +2744,13 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                               setFormData({ ...formData, socials: updated });
                             }}
                             className={`w-full px-3 py-1.5 rounded-xl text-xs border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-semibold text-slate-400 mb-1">ইউজারনেম / হ্যান্ডেল (Username/Handle)</label>
+                          <label className="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 mb-1">ইউজারনেম / হ্যান্ডেল (Username/Handle)</label>
                           <input
                             type="text"
                             value={social.username}
@@ -2787,13 +2760,13 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                               setFormData({ ...formData, socials: updated });
                             }}
                             className={`w-full px-3 py-1.5 rounded-xl text-xs border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
 
                         <div>
-                          <label className="block text-[11px] font-semibold text-slate-400 mb-1">প্রোফাইল লিংক (Full URL)</label>
+                          <label className="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 mb-1">প্রোফাইল লিংক (Full URL)</label>
                           <input
                             type="text"
                             value={social.url}
@@ -2803,7 +2776,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                               setFormData({ ...formData, socials: updated });
                             }}
                             className={`w-full px-3 py-1.5 rounded-xl text-xs border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -2821,25 +2794,25 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
                     <h3 className="text-xl font-bold flex items-center gap-2">
-                      <Globe className="w-5 h-5 text-indigo-500" />
+                      <Globe className="w-5 h-5 text-neutral-700 dark:text-neutral-300" />
                       <span>SEO & Google Search Indexing Suite</span>
                     </h3>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
                       সার্চ ইঞ্জিন অপটিমাইজেশন, গুগল ইনডেক্সিং, সোশ্যাল শেয়ার প্রিভিউ এবং সাইটম্যাপ ম্যানেজমেন্ট।
                     </p>
                   </div>
 
                   <div className="flex items-center gap-2">
                     <span className="text-[11px] font-semibold px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 flex items-center gap-1.5">
-                      <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                      <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
                       SEO Engine Active
                     </span>
                   </div>
                 </div>
 
                 {/* Sub-tabs Navigation */}
-                <div className={`flex flex-wrap items-center gap-1.5 p-1 rounded-2xl border ${
-                  darkMode ? 'bg-slate-900/90 border-slate-800' : 'bg-slate-100 border-slate-200'
+                <div className={`flex flex-wrap items-center gap-1.5 p-1 rounded-lg border ${
+                  darkMode ? 'bg-neutral-900/90 border-neutral-800' : 'bg-neutral-100 border-neutral-200'
                 }`}>
                   {[
                     { id: 'metadata', label: '1. Meta & Titles', icon: FileText },
@@ -2858,10 +2831,10 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         onClick={() => setSeoSubTab(tab.id as any)}
                         className={`flex items-center gap-2 px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
                           isActive
-                            ? 'bg-indigo-600 text-white shadow-sm'
+                            ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white'
                             : darkMode
-                            ? 'text-slate-400 hover:text-white hover:bg-slate-800/50'
-                            : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'
+                            ? 'text-neutral-400 hover:text-white hover:bg-neutral-800/50'
+                            : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-200/60'
                         }`}
                       >
                         <Icon className="w-3.5 h-3.5" />
@@ -2875,14 +2848,14 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 {seoSubTab === 'metadata' && (
                   <div className="space-y-5">
                     {/* SEO Health Quick Audit */}
-                    <div className={`p-4 rounded-2xl border ${
-                      darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-indigo-50/50 border-indigo-100'
+                    <div className={`p-4 rounded-lg border ${
+                      darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-100 dark:bg-neutral-800/70 border-indigo-100'
                     }`}>
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-xs font-bold uppercase tracking-wider text-indigo-500">
+                        <span className="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
                           SEO Readiness Audit
                         </span>
-                        <span className="text-xs font-mono font-bold text-slate-400">
+                        <span className="text-xs font-mono font-bold text-neutral-500 dark:text-neutral-400">
                           Title: {(formData.seo.metaTitle || '').length}/60 chars | Desc: {(formData.seo.metaDescription || '').length}/160 chars
                         </span>
                       </div>
@@ -2912,7 +2885,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           Meta Title (Google Search Result Heading)
                         </label>
                         <span className={`text-[11px] font-mono ${
-                          (formData.seo.metaTitle || '').length > 60 ? 'text-amber-400' : 'text-slate-400'
+                          (formData.seo.metaTitle || '').length > 60 ? 'text-amber-400' : 'text-neutral-400'
                         }`}>
                           {(formData.seo.metaTitle || '').length} / 60 characters (Optimal: 50-60)
                         </span>
@@ -2926,7 +2899,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         })}
                         placeholder="e.g. Alex Vance | Senior Solutions Architect & Staff Engineer"
                         className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                          darkMode ? 'bg-slate-900 border-slate-700 text-white focus:border-indigo-500' : 'bg-white border-slate-300 text-slate-900 focus:border-indigo-500'
+                          darkMode ? 'bg-neutral-900 border-neutral-700 text-white focus:border-neutral-900 dark:focus:border-neutral-300' : 'bg-white border-neutral-300 text-neutral-900 focus:border-neutral-900 dark:focus:border-neutral-300'
                         }`}
                       />
                     </div>
@@ -2937,7 +2910,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           Meta Description (Google Search Snippet)
                         </label>
                         <span className={`text-[11px] font-mono ${
-                          (formData.seo.metaDescription || '').length > 160 ? 'text-amber-400' : 'text-slate-400'
+                          (formData.seo.metaDescription || '').length > 160 ? 'text-amber-400' : 'text-neutral-400'
                         }`}>
                           {(formData.seo.metaDescription || '').length} / 160 characters (Optimal: 140-160)
                         </span>
@@ -2951,7 +2924,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         })}
                         placeholder="Comprehensive 1-2 sentence overview of your skillset, background, and enterprise achievements."
                         className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none resize-none ${
-                          darkMode ? 'bg-slate-900 border-slate-700 text-white focus:border-indigo-500' : 'bg-white border-slate-300 text-slate-900 focus:border-indigo-500'
+                          darkMode ? 'bg-neutral-900 border-neutral-700 text-white focus:border-neutral-900 dark:focus:border-neutral-300' : 'bg-white border-neutral-300 text-neutral-900 focus:border-neutral-900 dark:focus:border-neutral-300'
                         }`}
                       />
                     </div>
@@ -2970,10 +2943,10 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             seo: { ...formData.seo, canonicalUrl: e.target.value }
                           })}
                           className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                            darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                            darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                           }`}
                         />
-                        <span className="block text-[11px] text-slate-400 mt-1">
+                        <span className="block text-[11px] text-neutral-500 dark:text-neutral-400 mt-1">
                           সাইটম্যাপ এবং ক্যানোনিকাল ট্যাগ তৈরিতে ব্যবহৃত হবে।
                         </span>
                       </div>
@@ -2998,8 +2971,8 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                     </div>
 
                     {/* Directives Toggles */}
-                    <div className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
-                      darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                    <div className={`p-4 rounded-lg border flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                      darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                     }`}>
                       <div className="flex items-center gap-3">
                         <input
@@ -3010,13 +2983,13 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             ...formData,
                             seo: { ...formData.seo, indexFollow: e.target.checked }
                           })}
-                          className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                          className="w-4 h-4 rounded text-neutral-700 dark:text-neutral-300 focus:ring-0 cursor-pointer"
                         />
                         <div>
                           <label htmlFor="index-follow-toggle" className="text-xs font-bold cursor-pointer">
                             Search Engine Indexing & Robot Following (index, follow)
                           </label>
-                          <p className="text-[11px] text-slate-400">
+                          <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                             গুগল ও বিং সার্চ ইঞ্জিনকে সাইটের সব পেজ ক্রল ও ইনডেক্স করার অনুমতি দেয়।
                           </p>
                         </div>
@@ -3031,13 +3004,13 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             ...formData,
                             seo: { ...formData.seo, structuredDataEnabled: e.target.checked }
                           })}
-                          className="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer"
+                          className="w-4 h-4 rounded text-neutral-700 dark:text-neutral-300 focus:ring-0 cursor-pointer"
                         />
                         <div>
                           <label htmlFor="structured-data-toggle" className="text-xs font-bold cursor-pointer">
                             Schema.org JSON-LD Structured Data
                           </label>
-                          <p className="text-[11px] text-slate-400">
+                          <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
                             গুগল সার্চে Rich Snippet ও Person Card পাওয়ার জন্য।
                           </p>
                         </div>
@@ -3052,7 +3025,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {/* Left: Uploader */}
                       <div className="space-y-4">
-                        <div className={`p-5 rounded-2xl border ${darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+                        <div className={`p-5 rounded-lg border ${darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'}`}>
                           <ImageUploader
                             label="সোশ্যাল শেয়ার ইমেজ / Open Graph Share Image (1200x630)"
                             sublabel="লিংক ফেসবুকে, হোয়াটসঅ্যাপে বা লিঙ্কডইনে শেয়ার করার সময় যে ব্যানার ছবি দেখাবে"
@@ -3077,7 +3050,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                               seo: { ...formData.seo, twitterHandle: e.target.value }
                             })}
                             className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                              darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -3085,12 +3058,12 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
 
                       {/* Right: Live Social Card Simulator */}
                       <div className="space-y-3">
-                        <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
                           Live Social Share Card Preview (Facebook, LinkedIn, Discord)
                         </span>
 
-                        <div className="rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden shadow-xl max-w-sm mx-auto">
-                          <div className="aspect-[1.91/1] w-full bg-slate-900 relative overflow-hidden flex items-center justify-center">
+                        <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-950 overflow-hidden max-w-sm mx-auto">
+                          <div className="aspect-[1.91/1] w-full bg-neutral-50 dark:bg-neutral-900 relative overflow-hidden flex items-center justify-center">
                             {formData.seo.ogImageUrl ? (
                               <img
                                 src={formData.seo.ogImageUrl}
@@ -3100,19 +3073,19 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                               />
                             ) : (
                               <div className="p-4 text-center">
-                                <Share2 className="w-8 h-8 mx-auto text-slate-600 mb-2" />
-                                <span className="text-xs text-slate-500">No OG image selected</span>
+                                <Share2 className="w-8 h-8 mx-auto text-neutral-600 mb-2" />
+                                <span className="text-xs text-neutral-500">No OG image selected</span>
                               </div>
                             )}
                           </div>
-                          <div className="p-4 bg-slate-900/90 border-t border-slate-800 space-y-1">
-                            <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
+                          <div className="p-4 bg-neutral-900/90 border-t border-neutral-200 dark:border-neutral-800 space-y-1">
+                            <span className="text-[10px] uppercase font-bold text-neutral-500 dark:text-neutral-400 tracking-wider">
                               {formData.seo.canonicalUrl ? new URL(formData.seo.canonicalUrl.startsWith('http') ? formData.seo.canonicalUrl : `https://${formData.seo.canonicalUrl}`).hostname : 'alexvance.dev'}
                             </span>
                             <h4 className="text-xs font-bold text-white line-clamp-1">
                               {formData.seo.metaTitle || `${formData.personal.fullName} - Portfolio`}
                             </h4>
-                            <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed">
+                            <p className="text-[11px] text-neutral-500 dark:text-neutral-400 line-clamp-2 leading-relaxed">
                               {formData.seo.metaDescription || formData.personal.tagline}
                             </p>
                           </div>
@@ -3127,8 +3100,8 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                   <div className="space-y-6">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {/* Google Site Verification */}
-                      <div className={`p-5 rounded-2xl border space-y-3 ${
-                        darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                      <div className={`p-5 rounded-lg border space-y-3 ${
+                        darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                       }`}>
                         <div className="flex items-center gap-2">
                           <div className="w-8 h-8 rounded-lg bg-red-500/10 text-red-500 flex items-center justify-center">
@@ -3136,7 +3109,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           </div>
                           <div>
                             <h4 className="text-xs font-bold">Google Search Console</h4>
-                            <span className="text-[10px] text-slate-400">Site Verification Token</span>
+                            <span className="text-[10px] text-neutral-500 dark:text-neutral-400">Site Verification Token</span>
                           </div>
                         </div>
                         <div>
@@ -3158,18 +3131,18 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                               });
                             }}
                             className={`w-full px-3 py-2 rounded-xl text-xs font-mono border outline-none ${
-                              darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                             }`}
                           />
-                          <span className="block text-[10px] text-slate-400 mt-1">
+                          <span className="block text-[10px] text-neutral-500 dark:text-neutral-400 mt-1">
                             গুগল সার্চ কনসোল থেকে প্রাপ্ত HTML Tag এর <code>content="..."</code> টোকেন এখানে দিন।
                           </span>
                         </div>
                       </div>
 
                       {/* Google Analytics 4 */}
-                      <div className={`p-5 rounded-2xl border space-y-3 ${
-                        darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                      <div className={`p-5 rounded-lg border space-y-3 ${
+                        darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                       }`}>
                         <div className="flex items-center gap-2">
                           <div className="w-8 h-8 rounded-lg bg-amber-500/10 text-amber-500 flex items-center justify-center">
@@ -3177,7 +3150,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           </div>
                           <div>
                             <h4 className="text-xs font-bold">Google Analytics 4 (GA4)</h4>
-                            <span className="text-[10px] text-slate-400">Measurement ID</span>
+                            <span className="text-[10px] text-neutral-500 dark:text-neutral-400">Measurement ID</span>
                           </div>
                         </div>
                         <div>
@@ -3193,10 +3166,10 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                               seo: { ...formData.seo, googleAnalyticsId: e.target.value.trim() }
                             })}
                             className={`w-full px-3 py-2 rounded-xl text-xs font-mono border outline-none ${
-                              darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                             }`}
                           />
-                          <span className="block text-[10px] text-slate-400 mt-1">
+                          <span className="block text-[10px] text-neutral-500 dark:text-neutral-400 mt-1">
                             গুগল অ্যানালিটিক্স প্রোপার্টি থেকে <code>G-XXXXXX</code> আইডি দিলে স্বয়ংক্রিয়ভাবে ট্র্যাকিং চালু হবে।
                           </span>
                         </div>
@@ -3204,16 +3177,16 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                     </div>
 
                     {/* Submission Guidelines in Bengali & English */}
-                    <div className={`p-5 rounded-2xl border space-y-3 ${
-                      darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200'
+                    <div className={`p-5 rounded-lg border space-y-3 ${
+                      darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
                     }`}>
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-400 flex items-center gap-1.5">
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300 flex items-center gap-1.5">
                         <HelpCircle className="w-4 h-4" />
                         <span>গুগল সার্চে আপনার সাইট দ্রুত ইনডেক্স করার উপায় / Google Indexing Guide</span>
                       </h4>
-                      <ol className="list-decimal list-inside text-xs space-y-2 text-slate-300 leading-relaxed">
+                      <ol className="list-decimal list-inside text-xs space-y-2 text-neutral-700 dark:text-neutral-300 leading-relaxed">
                         <li>
-                          <strong>Google Search Console</strong> (<a href="https://search.google.com/search-console" target="_blank" rel="noreferrer" className="text-indigo-400 underline">search.google.com</a>)-এ যান এবং আপনার ডোমেইন যুক্ত করুন।
+                          <strong>Google Search Console</strong> (<a href="https://search.google.com/search-console" target="_blank" rel="noreferrer" className="text-neutral-700 dark:text-neutral-300 underline">search.google.com</a>)-এ যান এবং আপনার ডোমেইন যুক্ত করুন।
                         </li>
                         <li>
                           যাচাইকরণের (Verification) জন্য <strong>HTML Tag</strong> অপশন বেছে নিন এবং টোকেনটি উপরের ঘরে পেস্ট করুন।
@@ -3235,10 +3208,10 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
                         <h4 className="text-sm font-bold flex items-center gap-2">
-                          <FileCode className="w-4 h-4 text-indigo-400" />
+                          <FileCode className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
                           <span>Live Dynamic XML Sitemap</span>
                         </h4>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-neutral-500 dark:text-neutral-400">
                           আপনার সব পেজ, {formData.projects?.length || 0} টি প্রজেক্ট এবং {formData.blogs?.length || 0} টি ব্লগের ইউআরএল সহ তৈরি।
                         </p>
                       </div>
@@ -3254,8 +3227,8 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }}
                           className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
                             copiedSitemap
-                              ? 'bg-emerald-600 text-white border-emerald-500'
-                              : 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700'
+                              ? 'bg-emerald-600 text-white border-neutral-900 dark:border-neutral-100'
+                              : 'bg-neutral-800 text-neutral-200 border-neutral-700 hover:bg-neutral-700'
                           }`}
                         >
                           {copiedSitemap ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -3268,7 +3241,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             const xml = generateSitemapXml(formData);
                             downloadTextFile(xml, 'sitemap.xml', 'application/xml');
                           }}
-                          className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white flex items-center gap-1.5 shadow-sm cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 flex items-center gap-1.5 cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>Download sitemap.xml</span>
@@ -3276,7 +3249,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl border border-slate-800 bg-slate-950 font-mono text-[11px] text-slate-300 max-h-72 overflow-y-auto">
+                    <div className="p-4 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-950 font-mono text-[11px] text-neutral-700 dark:text-neutral-300 max-h-72 overflow-y-auto">
                       <pre className="whitespace-pre-wrap">{generateSitemapXml(formData)}</pre>
                     </div>
                   </div>
@@ -3291,7 +3264,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           <Code2 className="w-4 h-4 text-emerald-400" />
                           <span>Live robots.txt Configuration</span>
                         </h4>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-neutral-500 dark:text-neutral-400">
                           Crawler directives for Googlebot, Bingbot, and other verified web crawlers.
                         </p>
                       </div>
@@ -3307,8 +3280,8 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           }}
                           className={`px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 border transition-all cursor-pointer ${
                             copiedRobots
-                              ? 'bg-emerald-600 text-white border-emerald-500'
-                              : 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700'
+                              ? 'bg-emerald-600 text-white border-neutral-900 dark:border-neutral-100'
+                              : 'bg-neutral-800 text-neutral-200 border-neutral-700 hover:bg-neutral-700'
                           }`}
                         >
                           {copiedRobots ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
@@ -3321,7 +3294,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             const txt = generateRobotsTxt(formData);
                             downloadTextFile(txt, 'robots.txt', 'text/plain');
                           }}
-                          className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 shadow-sm cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 flex items-center gap-1.5 cursor-pointer"
                         >
                           <Download className="w-3.5 h-3.5" />
                           <span>Download robots.txt</span>
@@ -3329,7 +3302,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl border border-slate-800 bg-slate-950 font-mono text-xs text-emerald-400">
+                    <div className="p-4 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-950 font-mono text-xs text-emerald-400">
                       <pre className="whitespace-pre-wrap">{generateRobotsTxt(formData)}</pre>
                     </div>
                   </div>
@@ -3344,7 +3317,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           <Sparkles className="w-4 h-4 text-amber-400" />
                           <span>Schema.org JSON-LD Structured Data Preview</span>
                         </h4>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-xs text-neutral-500 dark:text-neutral-400">
                           Person, Profile, and WebSite schemas automatically injected on all pages.
                         </p>
                       </div>
@@ -3354,7 +3327,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           href="https://search.google.com/test/rich-results"
                           target="_blank"
                           rel="noreferrer"
-                          className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-600 hover:bg-amber-500 text-white flex items-center gap-1.5 shadow-sm cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 flex items-center gap-1.5 cursor-pointer"
                         >
                           <ExternalLink className="w-3.5 h-3.5" />
                           <span>Test in Google Rich Results</span>
@@ -3368,7 +3341,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             setCopiedSchema(true);
                             setTimeout(() => setCopiedSchema(false), 2500);
                           }}
-                          className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700 flex items-center gap-1.5 cursor-pointer"
+                          className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-700 flex items-center gap-1.5 cursor-pointer"
                         >
                           {copiedSchema ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                           <span>{copiedSchema ? 'Copied JSON!' : 'Copy Schema'}</span>
@@ -3376,7 +3349,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-2xl border border-slate-800 bg-slate-950 font-mono text-[11px] text-amber-300 max-h-72 overflow-y-auto">
+                    <div className="p-4 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-950 font-mono text-[11px] text-amber-300 max-h-72 overflow-y-auto">
                       <pre className="whitespace-pre-wrap">{JSON.stringify(generatePersonSchema(formData), null, 2)}</pre>
                     </div>
                   </div>
@@ -3389,18 +3362,18 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
               <div className="space-y-6 max-w-3xl">
                 <div>
                   <h3 className="text-xl font-bold">Site Settings & Branding</h3>
-                  <p className="text-xs text-slate-400">ন্যাভবার লোগো, ব্র্যান্ড নাম, ট্যাগলাইন এবং ফুটার টেক্সট কাস্টমাইজ করুন।</p>
+                  <p className="text-xs text-neutral-500 dark:text-neutral-400">ন্যাভবার লোগো, ব্র্যান্ড নাম, ট্যাগলাইন এবং ফুটার টেক্সট কাস্টমাইজ করুন।</p>
                 </div>
 
                 {/* Direct Device Logo Upload */}
-                <div className={`p-5 rounded-2xl border space-y-3 ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                <div className={`p-5 rounded-lg border space-y-3 ${
+                  darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                 }`}>
                   <div>
-                    <label className="block text-xs font-bold text-indigo-400 uppercase tracking-wider mb-1">
+                    <label className="block text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider mb-1">
                       ন্যাভবার ব্র্যান্ড লোগো / Navbar Brand Logo
                     </label>
-                    <p className="text-xs text-slate-400 mb-2">
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400 mb-2">
                       সরাসরি আপনার কম্পিউটার বা মোবাইল ডিভাইস থেকে লোগো ছবি আপলোড করুন অথবা ইমেজ লিঙ্ক দিন।
                     </p>
                   </div>
@@ -3430,7 +3403,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         siteSettings: { ...formData.siteSettings, brandName: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -3446,7 +3419,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         siteSettings: { ...formData.siteSettings, brandSubtitle: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -3463,7 +3436,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         siteSettings: { ...formData.siteSettings, footerText: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -3481,25 +3454,25 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         siteSettings: { ...formData.siteSettings, loadingText: e.target.value }
                       })}
                       className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                        darkMode ? 'bg-slate-900 border-slate-700 text-white focus:border-indigo-500' : 'bg-white border-slate-300 text-slate-900 focus:border-indigo-500'
+                        darkMode ? 'bg-neutral-900 border-neutral-700 text-white focus:border-neutral-900 dark:focus:border-neutral-300' : 'bg-white border-neutral-300 text-neutral-900 focus:border-neutral-900 dark:focus:border-neutral-300'
                       }`}
                     />
-                    <span className="block text-[11px] text-slate-400 mt-1">
+                    <span className="block text-[11px] text-neutral-500 dark:text-neutral-400 mt-1">
                       সাইট প্রথমবার ওপেন হওয়ার সময় এই লেখাটি স্পিনারের সাথে প্রদর্শিত হবে।
                     </span>
                   </div>
                 </div>
 
                 {/* Dynamic Navbar Menu Labels Customizer */}
-                <div className={`p-6 rounded-3xl border space-y-4 ${
-                  darkMode ? 'bg-indigo-950/20 border-indigo-500/30' : 'bg-indigo-50/60 border-indigo-200'
+                <div className={`p-6 rounded-xl border space-y-4 ${
+                  darkMode ? 'bg-neutral-100 dark:bg-neutral-800/70 border-neutral-300 dark:border-neutral-700' : 'bg-neutral-100 dark:bg-neutral-800/70 border-neutral-300 dark:border-neutral-700'
                 }`}>
                   <div>
                     <h4 className="text-sm font-bold flex items-center gap-2">
-                      <Sliders className="w-4 h-4 text-indigo-400" />
+                      <Sliders className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
                       <span>ন্যাভবার মেনু কাস্টমাইজেশন / Navbar Menu Labels</span>
                     </h4>
-                    <p className="text-xs text-slate-400 mt-0.5">
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
                       ওয়েবসাইটের সকল নেভিগেশন মেনুর নাম (Home, About, Projects, Blog ইত্যাদি) আপনার পছন্দমতো বাংলায় বা ইংরেজিতে পরিবর্তন করুন।
                     </p>
                   </div>
@@ -3518,7 +3491,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       const currentVal = formData.siteSettings.navCustomLabels?.[navItem.key] ?? '';
                       return (
                         <div key={navItem.key} className="space-y-1">
-                          <label className="block text-xs font-semibold text-slate-300">
+                          <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
                             {navItem.defaultLabel} ({navItem.bengaliHint})
                           </label>
                           <input
@@ -3538,8 +3511,8 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                                 }
                               });
                             }}
-                            className={`w-full px-3 py-2 rounded-xl text-xs border outline-none focus:ring-1 focus:ring-indigo-500 ${
-                              darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                            className={`w-full px-3 py-2 rounded-xl text-xs border outline-none focus:ring-1 focus:ring-0 ${
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                             }`}
                           />
                         </div>
@@ -3549,16 +3522,16 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 </div>
 
                 {/* Sanity Cloud Project Connection Box */}
-                <div className={`p-6 rounded-3xl border space-y-4 ${
-                  darkMode ? 'bg-indigo-950/20 border-indigo-500/30' : 'bg-indigo-50/60 border-indigo-200'
+                <div className={`p-6 rounded-xl border space-y-4 ${
+                  darkMode ? 'bg-neutral-100 dark:bg-neutral-800/70 border-neutral-300 dark:border-neutral-700' : 'bg-neutral-100 dark:bg-neutral-800/70 border-neutral-300 dark:border-neutral-700'
                 }`}>
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-xs">
+                    <div className="w-8 h-8 rounded-xl bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white flex items-center justify-center font-bold text-xs">
                       S
                     </div>
                     <div>
                       <h4 className="text-sm font-bold">Sanity.io Cloud CMS Link (Optional)</h4>
-                      <p className="text-xs text-slate-400">Connect to your real Sanity studio for team collaboration.</p>
+                      <p className="text-xs text-neutral-500 dark:text-neutral-400">Connect to your real Sanity studio for team collaboration.</p>
                     </div>
                   </div>
 
@@ -3574,7 +3547,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           cmsConfig: { ...formData.cmsConfig, sanityProjectId: e.target.value }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs border font-mono ${
-                          darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -3590,7 +3563,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           cmsConfig: { ...formData.cmsConfig, sanityDataset: e.target.value }
                         })}
                         className={`w-full px-3 py-2 rounded-xl text-xs border font-mono ${
-                          darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -3600,7 +3573,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                     <button
                       onClick={handleTestSanitySync}
                       disabled={sanitySyncing}
-                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-xs cursor-pointer"
+                      className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 cursor-pointer"
                     >
                       <RefreshCw className={`w-3.5 h-3.5 ${sanitySyncing ? 'animate-spin' : ''}`} />
                       <span>Test Sanity.io Query</span>
@@ -3629,7 +3602,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       <KeyRound className="w-5 h-5 text-amber-400" />
                       <span>ইউজারনেম ও পাসওয়ার্ড সিকিউরিটি / Admin Credentials Security</span>
                     </h3>
-                    <p className="text-xs text-slate-400">
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">
                       এডমিন প্যানেলে প্রবেশের ইউজারনেম এবং পাসওয়ার্ড উভয়ই এখান থেকে নিরাপদভাবে পরিবর্তন করুন।
                     </p>
                   </div>
@@ -3639,12 +3612,12 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                   </div>
                 </div>
 
-                <form onSubmit={handleUpdateCredentials} className={`p-6 rounded-3xl border space-y-5 ${
-                  darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200'
+                <form onSubmit={handleUpdateCredentials} className={`p-6 rounded-xl border space-y-5 ${
+                  darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
                 }`}>
                   
                   {/* Current Credentials Verification */}
-                  <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/20 space-y-3">
+                  <div className="p-4 rounded-lg bg-amber-500/10 border border-amber-500/20 space-y-3">
                     <div className="flex items-center justify-between">
                       <div className="text-xs font-bold text-amber-400 uppercase tracking-wider">
                         বর্তমান লগইন তথ্য যাচাই / Verify Current Credentials
@@ -3654,7 +3627,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                     
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-semibold text-slate-300 mb-1">
+                        <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
                           বর্তমান ইউজারনেম / Current Username *
                         </label>
                         <input
@@ -3663,14 +3636,14 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           value={currentUsername}
                           onChange={(e) => setCurrentUsername(e.target.value)}
                           className={`w-full px-3 py-2 rounded-xl text-xs border outline-none ${
-                            darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                            darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                           }`}
                           required
                         />
                       </div>
 
                       <div>
-                        <label className="block text-xs font-semibold text-slate-300 mb-1">
+                        <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300 mb-1">
                           বর্তমান পাসওয়ার্ড / Current Password *
                         </label>
                         <div className="relative">
@@ -3680,14 +3653,14 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             value={currentPassword}
                             onChange={(e) => setCurrentPassword(e.target.value)}
                             className={`w-full px-3 py-2 pr-9 rounded-xl text-xs border outline-none ${
-                              darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                             }`}
                             required
                           />
                           <button
                             type="button"
                             onClick={() => setShowCurrentPass(!showCurrentPass)}
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200"
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:text-neutral-200"
                           >
                             {showCurrentPass ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
                           </button>
@@ -3698,12 +3671,12 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
 
                   {/* New Credentials to Update */}
                   <div className="space-y-4 pt-1">
-                    <div className="text-xs font-bold text-indigo-400 uppercase tracking-wider">
+                    <div className="text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
                       নতুন লগইন তথ্য (যা পরিবর্তন করতে চান) / New Credentials to Set
                     </div>
 
                     <div className="space-y-1">
-                      <label className="block text-xs font-semibold text-slate-300">
+                      <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
                         নতুন ইউজারনেম / New Username (ঐচ্ছিক / অপরিবর্তিত রাখতে ফাঁকা রাখুন)
                       </label>
                       <input
@@ -3712,14 +3685,14 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         value={newUsername}
                         onChange={(e) => setNewUsername(e.target.value)}
                         className={`w-full px-3.5 py-2.5 rounded-xl text-sm border outline-none ${
-                          darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div className="space-y-1">
-                        <label className="block text-xs font-semibold text-slate-300">
+                        <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
                           নতুন পাসওয়ার্ড / New Password (ঐচ্ছিক)
                         </label>
                         <div className="relative">
@@ -3729,13 +3702,13 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             value={newPassword}
                             onChange={(e) => setNewPassword(e.target.value)}
                             className={`w-full px-3.5 py-2.5 pr-9 rounded-xl text-sm border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                           <button
                             type="button"
                             onClick={() => setShowNewPass(!showNewPass)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:text-neutral-200"
                           >
                             {showNewPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                           </button>
@@ -3743,7 +3716,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                       </div>
 
                       <div className="space-y-1">
-                        <label className="block text-xs font-semibold text-slate-300">
+                        <label className="block text-xs font-semibold text-neutral-700 dark:text-neutral-300">
                           নতুন পাসওয়ার্ড নিশ্চিতকরণ / Confirm Password
                         </label>
                         <div className="relative">
@@ -3753,13 +3726,13 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                             value={confirmPassword}
                             onChange={(e) => setConfirmPassword(e.target.value)}
                             className={`w-full px-3.5 py-2.5 pr-9 rounded-xl text-sm border outline-none ${
-                              darkMode ? 'bg-slate-850 border-slate-700 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                              darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                             }`}
                           />
                           <button
                             type="button"
                             onClick={() => setShowConfirmPass(!showConfirmPass)}
-                            className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200"
+                            className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:text-neutral-200"
                           >
                             {showConfirmPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                           </button>
@@ -3786,7 +3759,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                   <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-3">
                     <button
                       type="submit"
-                      className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-md cursor-pointer transition-all"
+                      className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 cursor-pointer transition-all"
                     >
                       <ShieldCheck className="w-4 h-4" />
                       <span>পরিবর্তন সংরক্ষণ করুন / Save Changes</span>
@@ -3795,7 +3768,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                     <button
                       type="button"
                       onClick={handleResetCredentials}
-                      className="text-xs text-slate-400 hover:text-red-400 hover:underline cursor-pointer"
+                      className="text-xs text-neutral-500 dark:text-neutral-400 hover:text-red-400 hover:underline cursor-pointer"
                     >
                       ডিফল্ট রিসেট (admin / admin)
                     </button>
@@ -3803,17 +3776,17 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 </form>
 
                 {/* Session Logout card */}
-                <div className={`p-5 rounded-2xl border flex items-center justify-between gap-4 ${
+                <div className={`p-5 rounded-lg border flex items-center justify-between gap-4 ${
                   darkMode ? 'bg-red-950/20 border-red-500/20' : 'bg-red-50/80 border-red-200'
                 }`}>
                   <div className="space-y-0.5">
                     <h4 className="text-sm font-bold text-red-400">অ্যাডমিন সেশন লগআউট</h4>
-                    <p className="text-xs text-slate-400">বর্তমান ব্রাউজার সেশন থেকে বের হয়ে এডমিন প্যানেল সুরক্ষিত করুন।</p>
+                    <p className="text-xs text-neutral-500 dark:text-neutral-400">বর্তমান ব্রাউজার সেশন থেকে বের হয়ে এডমিন প্যানেল সুরক্ষিত করুন।</p>
                   </div>
                   <button
                     type="button"
                     onClick={handleLogoutAction}
-                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-500 text-white shadow-sm cursor-pointer shrink-0"
+                    className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-500 text-white cursor-pointer shrink-0"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>লগআউট করুন</span>
@@ -3845,12 +3818,12 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
             {activeTab === 'projects' && (
               <div className="space-y-6">
                 {/* Dynamic Projects Section Header Settings Card */}
-                <div className={`p-4 rounded-2xl border space-y-3 ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                <div className={`p-4 rounded-lg border space-y-3 ${
+                  darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                 }`}>
                   <div className="flex items-center gap-2">
-                    <Briefcase className="w-4 h-4 text-indigo-400" />
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-400">
+                    <Briefcase className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
                       প্রজেক্টস পেজ ও সেকশন হেডার টেক্সট (Projects Page Header &amp; Subtitle)
                     </h4>
                   </div>
@@ -3875,7 +3848,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           setFormData(updated);
                         }}
                         className={`w-full px-3 py-2 rounded-xl text-xs border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -3899,7 +3872,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           setFormData(updated);
                         }}
                         className={`w-full px-3 py-2 rounded-xl text-xs font-bold border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -3924,7 +3897,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         setFormData(updated);
                       }}
                       className={`w-full px-3 py-2 rounded-xl text-xs border outline-none resize-none ${
-                        darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -3947,12 +3920,12 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
             {activeTab === 'blogs' && (
               <div className="space-y-6">
                 {/* Dynamic Blogs Section Header Settings Card */}
-                <div className={`p-4 rounded-2xl border space-y-3 ${
-                  darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                <div className={`p-4 rounded-lg border space-y-3 ${
+                  darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                 }`}>
                   <div className="flex items-center gap-2">
-                    <BookOpen className="w-4 h-4 text-sky-400" />
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-sky-400">
+                    <BookOpen className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
+                    <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
                       ব্লগ পেজ ও সেকশন হেডার টেক্সট (Blogs Page Header &amp; Subtitle)
                     </h4>
                   </div>
@@ -3977,7 +3950,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           setFormData(updated);
                         }}
                         className={`w-full px-3 py-2 rounded-xl text-xs border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -4001,7 +3974,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                           setFormData(updated);
                         }}
                         className={`w-full px-3 py-2 rounded-xl text-xs font-bold border outline-none ${
-                          darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                          darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                         }`}
                       />
                     </div>
@@ -4026,7 +3999,7 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                         setFormData(updated);
                       }}
                       className={`w-full px-3 py-2 rounded-xl text-xs border outline-none resize-none ${
-                        darkMode ? 'bg-slate-950 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                        darkMode ? 'bg-neutral-950 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -4044,34 +4017,6 @@ export const CmsStudioModal: React.FC<CmsStudioModalProps> = ({
                 />
               </div>
             )}
-
-            {/* Sticky Bottom Save Action Bar */}
-            <div className={`sticky bottom-0 mt-8 -mx-4 -mb-4 sm:-mx-6 sm:-mb-6 p-4 border-t flex flex-wrap items-center justify-between gap-3 backdrop-blur-md z-20 ${
-              darkMode ? 'bg-slate-900/90 border-slate-800' : 'bg-white/90 border-slate-200'
-            }`}>
-              <div className="flex items-center gap-2">
-                {saveStatus ? (
-                  <span className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400 animate-pulse">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    <span>{saveStatus}</span>
-                  </span>
-                ) : (
-                  <span className="text-xs text-slate-400">
-                    💡 পরিবর্তন করার পর &quot;Save &amp; Publish&quot; বাটনে চাপুন।
-                  </span>
-                )}
-              </div>
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleSave}
-                  className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer transition-all shadow-md shadow-indigo-600/25 hover:shadow-indigo-600/40"
-                >
-                  <Save className="w-4 h-4" />
-                  <span>Save &amp; Publish / সংরক্ষণ করুন</span>
-                </button>
-              </div>
-            </div>
 
           </main>
         </div>

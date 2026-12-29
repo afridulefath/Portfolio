@@ -207,55 +207,55 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
       
       {/* 1. Storage & Statistics Summary Bar */}
       {!isPickerMode && (
-        <div className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 p-4 rounded-3xl border shrink-0 ${
-          darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200 shadow-xs'
+        <div className={`grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 p-4 rounded-xl border shrink-0 ${
+          darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
         }`}>
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-indigo-500/10 text-indigo-400">
+            <div className="p-2.5 rounded-lg bg-neutral-100 dark:bg-neutral-800/70 text-neutral-700 dark:text-neutral-300">
               <Layers className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[11px] text-slate-400 font-medium block">Total Files</span>
+              <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium block">Total Files</span>
               <strong className="text-base font-bold">{stats.totalFiles}</strong>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-sky-500/10 text-sky-400">
+            <div className="p-2.5 rounded-lg bg-neutral-100 dark:bg-neutral-800/70 text-neutral-700 dark:text-neutral-300">
               <ImageIcon className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[11px] text-slate-400 font-medium block">Images</span>
+              <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium block">Images</span>
               <strong className="text-base font-bold">{stats.totalImages}</strong>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-rose-500/10 text-rose-400">
+            <div className="p-2.5 rounded-lg bg-rose-500/10 text-rose-400">
               <FileText className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[11px] text-slate-400 font-medium block">Documents & PDFs</span>
+              <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium block">Documents & PDFs</span>
               <strong className="text-base font-bold">{stats.totalDocuments}</strong>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-amber-500/10 text-amber-400">
+            <div className="p-2.5 rounded-lg bg-amber-500/10 text-amber-400">
               <Film className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[11px] text-slate-400 font-medium block">Videos</span>
+              <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium block">Videos</span>
               <strong className="text-base font-bold">{stats.totalVideos}</strong>
             </div>
           </div>
 
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-2xl bg-emerald-500/10 text-emerald-400">
+            <div className="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400">
               <HardDrive className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[11px] text-slate-400 font-medium block">Storage Size</span>
+              <span className="text-[11px] text-neutral-500 dark:text-neutral-400 font-medium block">Storage Size</span>
               <strong className="text-base font-bold">{stats.formattedStorage}</strong>
             </div>
           </div>
@@ -263,7 +263,7 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
           <div className="flex items-center justify-end">
             <button
               onClick={() => setUploadModalOpen(true)}
-              className="w-full sm:w-auto px-4 py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 cursor-pointer transition-all hover:scale-102"
+              className="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 font-semibold text-xs flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-102"
             >
               <Upload className="w-4 h-4" />
               <span>Upload Media</span>
@@ -273,21 +273,21 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
       )}
 
       {/* Main Workspace: Left Folder Tree + Center Grid/List + Right Details Sidebar */}
-      <div className="flex-1 flex overflow-hidden rounded-3xl border border-slate-800 bg-slate-950/40">
+      <div className="flex-1 flex overflow-hidden rounded-xl border border-neutral-200 dark:border-neutral-800 bg-neutral-950/40">
         
         {/* LEFT: Folder Navigation Tree */}
         <div className={`w-56 sm:w-64 border-r flex flex-col shrink-0 overflow-y-auto ${
-          darkMode ? 'bg-slate-900/70 border-slate-800' : 'bg-slate-50/80 border-slate-200'
+          darkMode ? 'bg-neutral-900/70 border-neutral-800' : 'bg-neutral-50/80 border-neutral-200'
         }`}>
-          <div className="p-3.5 border-b border-slate-800 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-              <Folder className="w-3.5 h-3.5 text-indigo-400" />
+          <div className="p-3.5 border-b border-neutral-200 dark:border-neutral-800 flex items-center justify-between">
+            <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5">
+              <Folder className="w-3.5 h-3.5 text-neutral-700 dark:text-neutral-300" />
               <span>Media Folders</span>
             </span>
 
             <button
               onClick={() => setShowNewFolderInput(true)}
-              className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-400 hover:text-indigo-400 transition-colors"
+              className="p-1.5 rounded-lg hover:bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors"
               title="Create New Folder"
             >
               <FolderPlus className="w-4 h-4" />
@@ -296,28 +296,28 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
 
           {/* New Folder Form */}
           {showNewFolderInput && (
-            <form onSubmit={handleCreateFolder} className="p-3 border-b border-slate-800 bg-indigo-950/20 space-y-2">
+            <form onSubmit={handleCreateFolder} className="p-3 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-800/70 space-y-2">
               <input
                 type="text"
                 placeholder="Folder Name..."
                 value={newFolderName}
                 onChange={(e) => setNewFolderName(e.target.value)}
                 autoFocus
-                className={`w-full px-2.5 py-1.5 rounded-lg text-xs border outline-none focus:ring-1 focus:ring-indigo-500 ${
-                  darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                className={`w-full px-2.5 py-1.5 rounded-lg text-xs border outline-none focus:ring-1 focus:ring-0 ${
+                  darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                 }`}
               />
               <div className="flex gap-1.5">
                 <button
                   type="submit"
-                  className="flex-1 py-1 rounded-md bg-indigo-600 text-white text-[11px] font-semibold"
+                  className="flex-1 py-1 rounded-md bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white text-[11px] font-semibold"
                 >
                   Create
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowNewFolderInput(false)}
-                  className="px-2 py-1 rounded-md bg-slate-800 text-slate-400 text-[11px]"
+                  className="px-2 py-1 rounded-md bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400 text-[11px]"
                 >
                   Cancel
                 </button>
@@ -338,10 +338,10 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                   onClick={() => !isEditing && setSelectedFolderId(f.id)}
                   className={`group px-3 py-2 rounded-xl text-xs font-medium flex items-center justify-between transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-indigo-600 text-white shadow-md'
+                      ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white'
                       : darkMode
-                        ? 'text-slate-300 hover:bg-slate-800/80'
-                        : 'text-slate-700 hover:bg-slate-200/70'
+                        ? 'text-neutral-300 hover:bg-neutral-800/80'
+                        : 'text-neutral-700 hover:bg-neutral-200/70'
                   }`}
                 >
                   {isEditing ? (
@@ -351,7 +351,7 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                         value={editingFolderName}
                         onChange={(e) => setEditingFolderName(e.target.value)}
                         autoFocus
-                        className="w-full px-2 py-1 rounded bg-slate-800 text-white text-xs border border-indigo-500"
+                        className="w-full px-2 py-1 rounded bg-neutral-100 dark:bg-neutral-800 text-white text-xs border border-neutral-300 dark:border-neutral-700"
                       />
                       <button
                         onClick={() => handleRenameFolder(f.id)}
@@ -363,13 +363,13 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                   ) : (
                     <>
                       <div className="flex items-center gap-2 truncate">
-                        <Folder className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-white' : 'text-indigo-400'}`} />
+                        <Folder className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-white' : 'text-neutral-700 dark:text-neutral-300'}`} />
                         <span className="truncate">{f.name}</span>
                       </div>
 
                       <div className="flex items-center gap-1">
                         <span className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono ${
-                          isSelected ? 'bg-indigo-700/80 text-white' : 'bg-slate-800 text-slate-400'
+                          isSelected ? 'bg-indigo-700/80 text-white' : 'bg-neutral-800 text-neutral-400'
                         }`}>
                           {count}
                         </span>
@@ -381,14 +381,14 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                                 setEditingFolderId(f.id);
                                 setEditingFolderName(f.name);
                               }}
-                              className="p-1 text-slate-400 hover:text-white"
+                              className="p-1 text-neutral-500 dark:text-neutral-400 hover:text-white"
                               title="Rename"
                             >
                               <Edit3 className="w-3 h-3" />
                             </button>
                             <button
                               onClick={() => handleDeleteFolder(f.id, f.name)}
-                              className="p-1 text-slate-400 hover:text-red-400"
+                              className="p-1 text-neutral-500 dark:text-neutral-400 hover:text-red-400"
                               title="Delete"
                             >
                               <Trash2 className="w-3 h-3" />
@@ -404,10 +404,10 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
           </div>
 
           {/* Quick upload drop trigger */}
-          <div className="p-3 border-t border-slate-800">
+          <div className="p-3 border-t border-neutral-200 dark:border-neutral-800">
             <button
               onClick={() => setUploadModalOpen(true)}
-              className="w-full py-2 px-3 rounded-xl border border-dashed border-indigo-500/30 bg-indigo-500/5 hover:bg-indigo-500/10 text-indigo-400 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
+              className="w-full py-2 px-3 rounded-xl border border-dashed border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800/70 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer transition-colors"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add to this Folder</span>
@@ -420,19 +420,19 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
           
           {/* Top Search & Filter Bar */}
           <div className={`p-3.5 border-b flex flex-wrap items-center justify-between gap-3 shrink-0 ${
-            darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200'
+            darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
           }`}>
             
             {/* Search input */}
             <div className="relative flex-1 min-w-[200px] max-w-md">
-              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+              <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 dark:text-neutral-400" />
               <input
                 type="text"
                 placeholder="Search media by name, tag, or format..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className={`w-full pl-9 pr-4 py-2 rounded-xl text-xs border outline-none focus:ring-2 focus:ring-indigo-500 ${
-                  darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                className={`w-full pl-9 pr-4 py-2 rounded-xl text-xs border outline-none focus:ring-2 focus:ring-0 ${
+                  darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-300 text-neutral-900'
                 }`}
               />
             </div>
@@ -451,10 +451,10 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                   onClick={() => setTypeFilter(pill.id as any)}
                   className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
                     typeFilter === pill.id
-                      ? 'bg-indigo-600 text-white font-semibold shadow-xs'
+                      ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white font-semibold'
                       : darkMode
-                        ? 'bg-slate-800/60 text-slate-400 hover:text-white hover:bg-slate-800'
-                        : 'bg-slate-100 text-slate-600 hover:text-slate-900'
+                        ? 'bg-neutral-800/60 text-neutral-400 hover:text-white hover:bg-neutral-800'
+                        : 'bg-neutral-100 text-neutral-600 hover:text-neutral-900'
                   }`}
                 >
                   {pill.label}
@@ -468,7 +468,7 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
                 className={`px-3 py-1.5 rounded-xl border text-xs outline-none ${
-                  darkMode ? 'bg-slate-950 border-slate-800 text-slate-300' : 'bg-slate-50 border-slate-300 text-slate-700'
+                  darkMode ? 'bg-neutral-950 border-neutral-800 text-neutral-300' : 'bg-neutral-50 border-neutral-300 text-neutral-700'
                 }`}
               >
                 <option value="date_desc">Newest First</option>
@@ -479,11 +479,11 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                 <option value="size_asc">Size (Smallest)</option>
               </select>
 
-              <div className="flex items-center bg-slate-800/60 p-0.5 rounded-xl border border-slate-700">
+              <div className="flex items-center bg-neutral-100 dark:bg-neutral-900 p-0.5 rounded-xl border border-neutral-300 dark:border-neutral-700">
                 <button
                   onClick={() => setViewMode('grid')}
                   className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                    viewMode === 'grid' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+                    viewMode === 'grid' ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white' : 'text-neutral-400 hover:text-white'
                   }`}
                   title="Grid View"
                 >
@@ -492,7 +492,7 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                 <button
                   onClick={() => setViewMode('list')}
                   className={`p-1.5 rounded-lg transition-colors cursor-pointer ${
-                    viewMode === 'list' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-white'
+                    viewMode === 'list' ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white' : 'text-neutral-400 hover:text-white'
                   }`}
                   title="List View"
                 >
@@ -504,13 +504,13 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
 
           {/* Bulk Selection Action Bar */}
           {selectedFileIds.length > 0 && (
-            <div className="px-4 py-2 bg-indigo-950/60 border-b border-indigo-500/30 flex items-center justify-between text-xs animate-fade-in">
-              <div className="flex items-center gap-2 text-indigo-300 font-semibold">
-                <CheckSquare className="w-4 h-4 text-indigo-400" />
+            <div className="px-4 py-2 bg-neutral-100 dark:bg-neutral-800/70 border-b border-neutral-300 dark:border-neutral-700 flex items-center justify-between text-xs animate-fade-in">
+              <div className="flex items-center gap-2 text-neutral-700 dark:text-neutral-300 font-semibold">
+                <CheckSquare className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
                 <span>{selectedFileIds.length} items selected</span>
                 <button
                   onClick={() => setSelectedFileIds([])}
-                  className="text-slate-400 hover:text-slate-200 underline ml-2"
+                  className="text-neutral-500 dark:text-neutral-400 hover:text-neutral-800 dark:text-neutral-200 underline ml-2"
                 >
                   Deselect all
                 </button>
@@ -519,7 +519,7 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setMoveModalOpen(true)}
-                  className="px-3 py-1 rounded-lg bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-200 border border-indigo-500/40 flex items-center gap-1.5 font-medium cursor-pointer"
+                  className="px-3 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800/70 hover:bg-neutral-100 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 border border-neutral-300 dark:border-neutral-700 flex items-center gap-1.5 font-medium cursor-pointer"
                 >
                   <Folder className="w-3.5 h-3.5" />
                   <span>Move to Folder</span>
@@ -539,17 +539,17 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
           {/* Media Content Grid / List */}
           <div className="flex-1 overflow-y-auto p-4">
             {files.length === 0 ? (
-              <div className="h-full flex flex-col items-center justify-center text-center p-8 text-slate-400 space-y-3">
-                <div className="w-16 h-16 rounded-3xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-500">
+              <div className="h-full flex flex-col items-center justify-center text-center p-8 text-neutral-500 dark:text-neutral-400 space-y-3">
+                <div className="w-16 h-16 rounded-xl bg-neutral-50 dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center text-neutral-500">
                   <ImageIcon className="w-8 h-8" />
                 </div>
-                <h4 className="text-base font-bold text-slate-300">No media files found</h4>
+                <h4 className="text-base font-bold text-neutral-700 dark:text-neutral-300">No media files found</h4>
                 <p className="text-xs max-w-sm">
                   {searchQuery ? 'No media matching your search terms.' : 'Upload photos, PDFs, documents or embed YouTube videos to populate your Media Library.'}
                 </p>
                 <button
                   onClick={() => setUploadModalOpen(true)}
-                  className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md inline-flex items-center gap-2 cursor-pointer mt-2"
+                  className="px-5 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 text-xs font-semibold inline-flex items-center gap-2 cursor-pointer mt-2"
                 >
                   <Upload className="w-4 h-4" />
                   <span>Upload Now</span>
@@ -573,12 +573,12 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                           onSelectMedia(file);
                         }
                       }}
-                      className={`group relative rounded-2xl border overflow-hidden transition-all duration-200 flex flex-col cursor-pointer ${
+                      className={`group relative rounded-lg border overflow-hidden transition-all duration-200 flex flex-col cursor-pointer ${
                         isSelected
-                          ? 'ring-2 ring-indigo-500 border-transparent shadow-xl scale-[1.01]'
+                          ? 'ring-2 ring-neutral-900 dark:ring-neutral-100 border-transparent scale-[1.01]'
                           : darkMode
-                            ? 'bg-slate-900/60 border-slate-800/80 hover:border-indigo-500/40 hover:bg-slate-900'
-                            : 'bg-white border-slate-200 hover:border-indigo-400 hover:shadow-md'
+                            ? 'bg-neutral-900/60 border-neutral-800/80 hover:border-neutral-400 dark:hover:border-neutral-600 hover:bg-neutral-900'
+                            : 'bg-white border-neutral-200 hover:border-neutral-400 dark:hover:border-neutral-600 hover:'
                       }`}
                     >
                       {/* Checkbox overlay for bulk selection */}
@@ -587,8 +587,8 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                         onClick={(e) => handleToggleSelectFile(file.id, e)}
                         className={`absolute top-2 left-2 z-20 p-1 rounded-lg backdrop-blur-md transition-all ${
                           isChecked
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-slate-950/60 text-slate-400 opacity-0 group-hover:opacity-100 hover:text-white'
+                            ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white'
+                            : 'bg-neutral-950/60 text-neutral-400 opacity-0 group-hover:opacity-100 hover:text-white'
                         }`}
                       >
                         {isChecked ? <CheckSquare className="w-3.5 h-3.5" /> : <Square className="w-3.5 h-3.5" />}
@@ -596,13 +596,13 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
 
                       {/* Usage Count Badge */}
                       {usageCount > 0 && (
-                        <div className="absolute top-2 right-2 z-20 px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-950/80 backdrop-blur-md border border-indigo-500/30 text-indigo-300">
+                        <div className="absolute top-2 right-2 z-20 px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 dark:bg-neutral-800/70 backdrop-blur-md border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300">
                           {usageCount} {usageCount === 1 ? 'use' : 'uses'}
                         </div>
                       )}
 
                       {/* Media Thumbnail */}
-                      <div className="aspect-square w-full bg-slate-950 flex items-center justify-center overflow-hidden relative">
+                      <div className="aspect-square w-full bg-neutral-950 flex items-center justify-center overflow-hidden relative">
                         {file.fileType === 'image' && (
                           <img
                             src={file.url}
@@ -613,7 +613,7 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                         )}
 
                         {file.fileType === 'video' && (
-                          <div className="flex flex-col items-center justify-center text-indigo-400">
+                          <div className="flex flex-col items-center justify-center text-neutral-700 dark:text-neutral-300">
                             <Film className="w-8 h-8 mb-1" />
                             <span className="text-[10px] font-mono">{file.isExternalVideo ? 'YouTube' : 'Video'}</span>
                           </div>
@@ -627,27 +627,27 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                         )}
 
                         {file.fileType === 'document' && (
-                          <div className="flex flex-col items-center justify-center text-blue-400">
+                          <div className="flex flex-col items-center justify-center text-neutral-700 dark:text-neutral-300">
                             <File className="w-8 h-8 mb-1" />
                             <span className="text-[10px] font-mono">DOC</span>
                           </div>
                         )}
 
                         {/* Quick action buttons on hover */}
-                        <div className="absolute inset-0 bg-slate-950/75 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 z-10">
+                        <div className="absolute inset-0 bg-neutral-950/75 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-1.5 z-10">
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
                               setPreviewFile(file);
                             }}
-                            className="p-1.5 rounded-lg bg-indigo-600 text-white hover:bg-indigo-500"
+                            className="p-1.5 rounded-lg bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white hover:bg-neutral-800 dark:hover:bg-neutral-200"
                             title="Preview"
                           >
                             <Maximize2 className="w-3.5 h-3.5" />
                           </button>
                           <button
                             onClick={(e) => handleCopyUrl(file, e)}
-                            className="p-1.5 rounded-lg bg-slate-800 text-slate-200 hover:bg-slate-700"
+                            className="p-1.5 rounded-lg bg-neutral-100 dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200 hover:bg-neutral-700"
                             title="Copy URL"
                           >
                             {isCopied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -657,11 +657,11 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
 
                       {/* File Details footer */}
                       <div className="p-2.5 flex flex-col justify-between flex-1">
-                        <span className="text-xs font-semibold truncate text-slate-200 group-hover:text-indigo-400 transition-colors">
+                        <span className="text-xs font-semibold truncate text-neutral-800 dark:text-neutral-200 group-hover:text-neutral-900 dark:hover:text-neutral-100 transition-colors">
                           {file.name}
                         </span>
 
-                        <div className="flex items-center justify-between text-[10px] text-slate-400 mt-1">
+                        <div className="flex items-center justify-between text-[10px] text-neutral-500 dark:text-neutral-400 mt-1">
                           <span>{formatBytes(file.sizeBytes)}</span>
                           <span className="uppercase font-mono">{file.fileType}</span>
                         </div>
@@ -672,16 +672,16 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
               </div>
             ) : (
               /* LIST / TABLE VIEW */
-              <div className="rounded-2xl border border-slate-800 overflow-hidden bg-slate-900/40">
+              <div className="rounded-lg border border-neutral-200 dark:border-neutral-800 overflow-hidden bg-neutral-900/40">
                 <table className="w-full text-left text-xs">
-                  <thead className="bg-slate-900 border-b border-slate-800 text-slate-400 font-semibold">
+                  <thead className="bg-neutral-50 dark:bg-neutral-900 border-b border-neutral-200 dark:border-neutral-800 text-neutral-500 dark:text-neutral-400 font-semibold">
                     <tr>
                       <th className="p-3 w-10">
                         <button onClick={handleSelectAll}>
                           {selectedFileIds.length === files.length && files.length > 0 ? (
-                            <CheckSquare className="w-4 h-4 text-indigo-400" />
+                            <CheckSquare className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
                           ) : (
-                            <Square className="w-4 h-4 text-slate-400" />
+                            <Square className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />
                           )}
                         </button>
                       </th>
@@ -693,7 +693,7 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                       <th className="p-3 text-right">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/60">
+                  <tbody className="divide-y divide-neutral-800/60">
                     {files.map((file) => {
                       const isSelected = selectedFile?.id === file.id;
                       const isChecked = selectedFileIds.includes(file.id);
@@ -705,40 +705,40 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                           onClick={() => setSelectedFile(file)}
                           className={`cursor-pointer transition-colors ${
                             isSelected 
-                              ? 'bg-indigo-950/40' 
+                              ? 'bg-neutral-100 dark:bg-neutral-800/70' 
                               : darkMode 
-                                ? 'hover:bg-slate-800/40' 
-                                : 'hover:bg-slate-100'
+                                ? 'hover:bg-neutral-800/40' 
+                                : 'hover:bg-neutral-100'
                           }`}
                         >
                           <td className="p-3" onClick={(e) => e.stopPropagation()}>
                             <button onClick={(e) => handleToggleSelectFile(file.id, e)}>
-                              {isChecked ? <CheckSquare className="w-4 h-4 text-indigo-400" /> : <Square className="w-4 h-4 text-slate-400" />}
+                              {isChecked ? <CheckSquare className="w-4 h-4 text-neutral-700 dark:text-neutral-300" /> : <Square className="w-4 h-4 text-neutral-500 dark:text-neutral-400" />}
                             </button>
                           </td>
                           <td className="p-3 flex items-center gap-3">
-                            <div className="w-8 h-8 rounded-lg overflow-hidden bg-slate-950 shrink-0 border border-slate-800 flex items-center justify-center">
+                            <div className="w-8 h-8 rounded-lg overflow-hidden bg-neutral-950 shrink-0 border border-neutral-200 dark:border-neutral-800 flex items-center justify-center">
                               {file.fileType === 'image' ? (
                                 <img src={file.url} alt="" className="w-full h-full object-cover" />
                               ) : (
-                                <FileText className="w-4 h-4 text-indigo-400" />
+                                <FileText className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
                               )}
                             </div>
                             <div className="overflow-hidden">
                               <span className="font-semibold block truncate">{file.name}</span>
-                              <span className="text-[10px] text-slate-400 font-mono block truncate">{file.mimeType}</span>
+                              <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-mono block truncate">{file.mimeType}</span>
                             </div>
                           </td>
-                          <td className="p-3 capitalize text-slate-400">{file.folderId}</td>
+                          <td className="p-3 capitalize text-neutral-500 dark:text-neutral-400">{file.folderId}</td>
                           <td className="p-3 uppercase font-mono text-[11px]">{file.fileType}</td>
-                          <td className="p-3 text-slate-300">{formatBytes(file.sizeBytes)}</td>
+                          <td className="p-3 text-neutral-700 dark:text-neutral-300">{formatBytes(file.sizeBytes)}</td>
                           <td className="p-3">
                             {usages > 0 ? (
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300">
+                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 dark:bg-neutral-800/70 text-neutral-700 dark:text-neutral-300">
                                 {usages} uses
                               </span>
                             ) : (
-                              <span className="text-slate-500 text-[11px]">Unused</span>
+                              <span className="text-neutral-500 text-[11px]">Unused</span>
                             )}
                           </td>
                           <td className="p-3 text-right">
@@ -748,14 +748,14 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
                                   e.stopPropagation();
                                   setPreviewFile(file);
                                 }}
-                                className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300"
+                                className="p-1.5 rounded-lg hover:bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300"
                                 title="Preview"
                               >
                                 <Maximize2 className="w-3.5 h-3.5" />
                               </button>
                               <button
                                 onClick={(e) => handleCopyUrl(file, e)}
-                                className="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300"
+                                className="p-1.5 rounded-lg hover:bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300"
                                 title="Copy URL"
                               >
                                 <Copy className="w-3.5 h-3.5" />
@@ -826,21 +826,21 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
       {/* Move Files Modal */}
       {moveModalOpen && (
         <div className="fixed inset-0 z-70 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className={`w-full max-w-md p-6 rounded-3xl border shadow-2xl space-y-4 ${
-            darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+          <div className={`w-full max-w-md p-6 rounded-xl border space-y-4 ${
+            darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-white border-neutral-200 text-neutral-900'
           }`}>
             <h4 className="text-base font-bold flex items-center gap-2">
-              <Folder className="w-4 h-4 text-indigo-400" />
+              <Folder className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
               <span>Move {selectedFileIds.length} Selected Files</span>
             </h4>
 
             <div className="space-y-1.5">
-              <label className="text-xs text-slate-400">Select Target Folder:</label>
+              <label className="text-xs text-neutral-500 dark:text-neutral-400">Select Target Folder:</label>
               <select
                 value={targetMoveFolder}
                 onChange={(e) => setTargetMoveFolder(e.target.value)}
                 className={`w-full px-3.5 py-2 rounded-xl border text-xs outline-none ${
-                  darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-slate-50 border-slate-300'
+                  darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-neutral-50 border-neutral-300'
                 }`}
               >
                 {folders.filter(f => f.id !== 'all').map(f => (
@@ -852,13 +852,13 @@ export const MediaLibraryTab: React.FC<MediaLibraryTabProps> = ({
             <div className="flex justify-end gap-2 pt-2">
               <button
                 onClick={() => setMoveModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-xs font-semibold border border-slate-700 text-slate-400 hover:text-white"
+                className="px-4 py-2 rounded-xl text-xs font-semibold border border-neutral-300 dark:border-neutral-700 text-neutral-500 dark:text-neutral-400 hover:text-white"
               >
                 Cancel
               </button>
               <button
                 onClick={handleBulkMove}
-                className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white"
+                className="px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
               >
                 Confirm Move
               </button>

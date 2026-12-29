@@ -154,18 +154,18 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/80 backdrop-blur-md animate-fade-in overflow-y-auto">
       <div 
-        className={`w-full max-w-3xl rounded-3xl border shadow-2xl overflow-hidden my-6 transition-all ${
-          darkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+        className={`w-full max-w-3xl rounded-xl border overflow-hidden my-6 transition-all ${
+          darkMode ? 'bg-neutral-900 border-neutral-800 text-white' : 'bg-white border-neutral-200 text-neutral-900'
         }`}
       >
         {/* Modal Header */}
         <div className={`p-5 sm:p-6 border-b flex items-center justify-between gap-4 ${
-          darkMode ? 'border-slate-800 bg-slate-900/80' : 'border-slate-100 bg-slate-50/80'
+          darkMode ? 'border-neutral-800 bg-neutral-900/80' : 'border-neutral-100 bg-neutral-50/80'
         }`}>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-600/15 text-indigo-400 flex items-center justify-center border border-indigo-500/20">
+            <div className="w-10 h-10 rounded-lg bg-neutral-100 dark:bg-neutral-800/70 text-neutral-700 dark:text-neutral-300 flex items-center justify-center border border-neutral-300 dark:border-neutral-700">
               <Mail className="w-5 h-5" />
             </div>
             <div>
@@ -176,8 +176,8 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
                   <span>Gmail SMTP & Supabase</span>
                 </span>
               </h3>
-              <p className="text-xs text-slate-400">
-                প্রাপক: <strong className="text-indigo-400">{message.name}</strong> &lt;{message.email}&gt;
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                প্রাপক: <strong className="text-neutral-700 dark:text-neutral-300">{message.name}</strong> &lt;{message.email}&gt;
               </p>
             </div>
           </div>
@@ -187,7 +187,7 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
               <button
                 type="button"
                 onClick={onOpenSettings}
-                className="p-2 rounded-xl border border-slate-700/60 bg-slate-800/60 text-slate-300 hover:text-white hover:border-slate-600 transition-colors cursor-pointer"
+                className="p-2 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:text-white hover:border-neutral-600 transition-colors cursor-pointer"
                 title="ইমেইল সার্ভার কনফিগারেশন (Email Settings)"
               >
                 <Settings className="w-4 h-4" />
@@ -196,7 +196,7 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="p-2 rounded-xl border border-slate-700/60 bg-slate-800/60 text-slate-300 hover:text-white hover:border-slate-600 transition-colors cursor-pointer"
+              className="p-2 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:text-white hover:border-neutral-600 transition-colors cursor-pointer"
               title="বন্ধ করুন"
             >
               <X className="w-4 h-4" />
@@ -217,7 +217,7 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="px-3 py-1 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold transition-all cursor-pointer"
+              className="px-3 py-1 bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 rounded-lg text-xs font-bold transition-all cursor-pointer"
             >
               সম্পন্ন / Close
             </button>
@@ -240,8 +240,8 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
           {/* Quick Snippet Templates */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
+              <label className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400 flex items-center gap-1.5">
+                <Sparkles className="w-3.5 h-3.5 text-neutral-700 dark:text-neutral-300" />
                 <span>দ্রুত উত্তর টেমপ্লেট (Quick Templates)</span>
               </label>
               <div className="flex items-center gap-1">
@@ -249,7 +249,7 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
                   type="button"
                   onClick={() => setActiveTab('compose')}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
-                    activeTab === 'compose' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
+                    activeTab === 'compose' ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white' : 'text-neutral-400 hover:text-neutral-200'
                   }`}
                 >
                   Edit
@@ -258,7 +258,7 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
                   type="button"
                   onClick={() => setActiveTab('preview')}
                   className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
-                    activeTab === 'preview' ? 'bg-indigo-600 text-white' : 'text-slate-400 hover:text-slate-200'
+                    activeTab === 'preview' ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white' : 'text-neutral-400 hover:text-neutral-200'
                   }`}
                 >
                   Preview HTML
@@ -274,8 +274,8 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
                   onClick={() => handleApplyTemplate(tmpl.body(message.name))}
                   className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer ${
                     darkMode
-                      ? 'bg-slate-800/80 border-slate-700 hover:border-indigo-500 hover:bg-slate-800 text-slate-200'
-                      : 'bg-slate-100 border-slate-200 hover:border-indigo-500 text-slate-700'
+                      ? 'bg-neutral-800/80 border-neutral-700 hover:border-neutral-400 dark:hover:border-neutral-600 hover:bg-neutral-800 text-neutral-200'
+                      : 'bg-neutral-100 border-neutral-200 hover:border-neutral-400 dark:hover:border-neutral-600 text-neutral-700'
                   }`}
                 >
                   {tmpl.title}
@@ -289,20 +289,20 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
             
             {/* Recipient info (Readonly) */}
             <div className="space-y-1">
-              <label className="block text-xs font-semibold text-slate-400">
+              <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 To (প্রাপক)
               </label>
               <div className={`px-3.5 py-2.5 rounded-xl text-xs border font-mono truncate flex items-center gap-2 ${
-                darkMode ? 'bg-slate-950/80 border-slate-800 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'
+                darkMode ? 'bg-neutral-950/80 border-neutral-800 text-neutral-300' : 'bg-neutral-50 border-neutral-200 text-neutral-700'
               }`}>
-                <User className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
+                <User className="w-3.5 h-3.5 text-neutral-700 dark:text-neutral-300 shrink-0" />
                 <span>{message.name} &lt;{message.email}&gt;</span>
               </div>
             </div>
 
             {/* Sender info */}
             <div className="space-y-1">
-              <label className="block text-xs font-semibold text-slate-400">
+              <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 From (প্রেরক নাম ও ঠিকানা)
               </label>
               <input
@@ -320,7 +320,7 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
                 }}
                 placeholder="Alex Vance <alex.vance@architect.io>"
                 className={`w-full px-3.5 py-2.5 rounded-xl text-xs border outline-none font-mono ${
-                  darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                  darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                 }`}
               />
             </div>
@@ -329,7 +329,7 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
 
           {/* Subject Field */}
           <div className="space-y-1">
-            <label className="block text-xs font-semibold text-slate-400">
+            <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400">
               Subject (ইমেইল বিষয়)
             </label>
             <input
@@ -338,7 +338,7 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
               onChange={(e) => setSubject(e.target.value)}
               placeholder="Re: Inquiries..."
               className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold border outline-none ${
-                darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
               }`}
             />
           </div>
@@ -347,10 +347,10 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
           {activeTab === 'compose' ? (
             <div className="space-y-2">
               <div className="flex items-center justify-between">
-                <label className="block text-xs font-semibold text-slate-400">
+                <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                   Message Body (উত্তরের বার্তা বিবরণী)
                 </label>
-                <span className="text-[11px] text-slate-500">
+                <span className="text-[11px] text-neutral-500">
                   {replyBody.length} characters
                 </span>
               </div>
@@ -360,19 +360,19 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
                 onChange={(e) => setReplyBody(e.target.value)}
                 placeholder="Write your email reply here..."
                 className={`w-full p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border outline-none resize-y font-sans ${
-                  darkMode ? 'bg-slate-950/80 border-slate-700 text-slate-200' : 'bg-white border-slate-300 text-slate-800'
+                  darkMode ? 'bg-neutral-950/80 border-neutral-700 text-neutral-200' : 'bg-white border-neutral-300 text-neutral-800'
                 }`}
               />
             </div>
           ) : (
             <div className="space-y-2">
-              <label className="block text-xs font-semibold text-slate-400">
+              <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 HTML Email Preview (প্রাপক যেভাবে দেখতে পাবেন)
               </label>
               <div className={`p-4 rounded-xl border max-h-[260px] overflow-y-auto text-xs sm:text-sm space-y-3 ${
-                darkMode ? 'bg-slate-950 border-slate-800 text-slate-200' : 'bg-slate-50 border-slate-200 text-slate-800'
+                darkMode ? 'bg-neutral-950 border-neutral-800 text-neutral-200' : 'bg-neutral-50 border-neutral-200 text-neutral-800'
               }`}>
-                <div className="p-3 bg-indigo-600 text-white rounded-lg font-bold text-xs">
+                <div className="p-3 bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white rounded-lg font-bold text-xs">
                   {senderName} — Response to inquiry
                 </div>
                 <div className="whitespace-pre-wrap leading-relaxed">
@@ -380,8 +380,8 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
                   {emailConfig.defaultSignature && `\n\n${emailConfig.defaultSignature}`}
                 </div>
                 {includeQuote && (
-                  <div className="p-3 border-l-2 border-indigo-500 bg-slate-800/40 rounded text-slate-400 text-xs italic">
-                    <p className="font-bold text-[10px] text-slate-300 uppercase">Original Message from {message.name}:</p>
+                  <div className="p-3 border-l-2 border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 rounded text-neutral-500 dark:text-neutral-400 text-xs italic">
+                    <p className="font-bold text-[10px] text-neutral-700 dark:text-neutral-300 uppercase">Original Message from {message.name}:</p>
                     <p className="mt-1">{message.message}</p>
                   </div>
                 )}
@@ -391,32 +391,32 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
 
           {/* Include Quote & Security Notice */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
-            <label className="flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+            <label className="flex items-center gap-2 text-xs text-neutral-700 dark:text-neutral-300 cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={includeQuote}
                 onChange={(e) => setIncludeQuote(e.target.checked)}
-                className="rounded border-slate-700 text-indigo-600 focus:ring-0 w-4 h-4 cursor-pointer"
+                className="rounded border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 focus:ring-0 w-4 h-4 cursor-pointer"
               />
               <span className="flex items-center gap-1">
-                <Quote className="w-3.5 h-3.5 text-indigo-400" />
+                <Quote className="w-3.5 h-3.5 text-neutral-700 dark:text-neutral-300" />
                 <span>মূল বার্তার উক্তি সংযুক্ত করুন (Include Original Message Quote)</span>
               </span>
             </label>
 
-            <div className="flex items-center gap-1.5 text-[11px] text-slate-400">
+            <div className="flex items-center gap-1.5 text-[11px] text-neutral-500 dark:text-neutral-400">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
               <span>Anti-Spam & Injection Protected</span>
             </div>
           </div>
 
           {/* Modal Action Buttons */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800/60">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-neutral-200 dark:border-neutral-800">
             <button
               type="button"
               onClick={onClose}
               disabled={isSending}
-              className="px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-800/60 text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="px-4 py-2.5 rounded-xl text-xs font-semibold border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:text-white transition-colors cursor-pointer"
             >
               বাতিল / Cancel
             </button>
@@ -424,7 +424,7 @@ export const EmailReplyModal: React.FC<EmailReplyModalProps> = ({
             <button
               type="submit"
               disabled={isSending}
-              className="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed shadow-md shadow-indigo-600/30 transition-all flex items-center gap-2 cursor-pointer"
+              className="px-6 py-2.5 rounded-xl text-xs font-bold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all flex items-center gap-2 cursor-pointer"
             >
               {isSending ? (
                 <>

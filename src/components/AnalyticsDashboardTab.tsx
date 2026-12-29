@@ -44,8 +44,8 @@ interface AnalyticsDashboardTabProps {
   darkMode: boolean;
 }
 
-const DEVICE_COLORS = ['#6366f1', '#38bdf8', '#a855f7'];
-const SOURCE_COLORS = ['#3b82f6', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6', '#64748b'];
+const DEVICE_COLORS = ['#171717', '#737373', '#d4d4d4'];
+const SOURCE_COLORS = ['#171717', '#404040', '#737373', '#a3a3a3', '#d4d4d4', '#e5e5e5'];
 
 export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ darkMode }) => {
   const [timeFilter, setTimeFilter] = useState<'all' | 'today' | '7d' | '30d'>('all');
@@ -167,23 +167,19 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
     <div className="space-y-6 max-w-5xl">
       {/* Top Header & Range Switcher */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <div className="flex items-center gap-2 flex-wrap">
-            <h3 className="text-xl font-bold">Visitor Analytics & Real Traffic</h3>
-            <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              100% Real Live Traffic
-            </span>
+          <div>
+            <h3 className="text-lg font-semibold tracking-tight text-neutral-900 dark:text-neutral-100">
+              Visitor Analytics
+            </h3>
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+              Unique visitors, page views, locations, and device breakdown.
+            </p>
           </div>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Verified telemetry: Real unique visitors, authentic page views, live geo IP locations & device breakdown.
-          </p>
-        </div>
 
         <div className="flex items-center flex-wrap gap-2">
           {/* Time Filter Pills */}
           <div className={`p-1 rounded-xl border flex items-center gap-1 ${
-            darkMode ? 'bg-slate-900 border-slate-800' : 'bg-slate-100 border-slate-200'
+            darkMode ? 'bg-neutral-900 border-neutral-800' : 'bg-neutral-100 border-neutral-200'
           }`}>
             {(['all', 'today', '7d', '30d'] as const).map((range) => (
               <button
@@ -192,10 +188,10 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
                 onClick={() => setTimeFilter(range)}
                 className={`px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
                   timeFilter === range
-                    ? 'bg-indigo-600 text-white shadow-xs'
+                    ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white'
                     : darkMode
-                      ? 'text-slate-400 hover:text-slate-200'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'text-neutral-400 hover:text-neutral-200'
+                      : 'text-neutral-600 hover:text-neutral-900'
                 }`}
               >
                 {range === 'all' ? 'All Time' : range === 'today' ? 'Today' : range === '7d' ? '7 Days' : '30 Days'}
@@ -210,10 +206,10 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
             disabled={isSyncing}
             title="Sync Live Global Telemetry"
             className={`p-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
-              darkMode ? 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+              darkMode ? 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:text-white' : 'bg-white border-neutral-200 text-neutral-700 hover:bg-neutral-50'
             }`}
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-indigo-400' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? 'animate-spin text-neutral-700 dark:text-neutral-300' : ''}`} />
             <span className="hidden sm:inline">{isSyncing ? 'Syncing...' : 'Sync'}</span>
           </button>
 
@@ -222,7 +218,7 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
             type="button"
             onClick={handleSimulateTestVisit}
             title="Trigger a live visit event to test tracking instantly"
-            className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white flex items-center gap-1.5 shadow-xs transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span className="whitespace-nowrap">টেস্ট ভিজিট যোগ করুন</span>
@@ -234,7 +230,7 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
             onClick={handleExportJson}
             title="Export JSON Report"
             className={`p-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
-              darkMode ? 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+              darkMode ? 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:text-white' : 'bg-white border-neutral-200 text-neutral-700 hover:bg-neutral-50'
             }`}
           >
             <Download className="w-3.5 h-3.5" />
@@ -246,7 +242,7 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
             onClick={handleExportCsv}
             title="Export CSV Raw Telemetry"
             className={`p-2 rounded-xl border text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
-              darkMode ? 'bg-slate-900 border-slate-800 text-slate-300 hover:text-white' : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+              darkMode ? 'bg-neutral-900 border-neutral-800 text-neutral-300 hover:text-white' : 'bg-white border-neutral-200 text-neutral-700 hover:bg-neutral-50'
             }`}
           >
             <FileText className="w-3.5 h-3.5" />
@@ -257,8 +253,8 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
             type="button"
             onClick={handleResetData}
             title="Clear Analytics Data"
-            className={`p-2 rounded-xl border text-xs text-slate-400 hover:text-red-400 transition-colors cursor-pointer ${
-              darkMode ? 'bg-slate-900 border-slate-800' : 'bg-white border-slate-200'
+            className={`p-2 rounded-xl border text-xs text-neutral-400 hover:text-red-400 transition-colors cursor-pointer ${
+              darkMode ? 'bg-neutral-900 border-neutral-800' : 'bg-white border-neutral-200'
             }`}
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -267,7 +263,7 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
       </div>
 
       {exportNotice && (
-        <div className="flex items-center gap-2 p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs">
+        <div className="flex items-center gap-2 p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{exportNotice}</span>
         </div>
@@ -276,33 +272,33 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
       {/* 1. KEY METRICS CARDS */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
         {/* Total Visitors */}
-        <div className={`p-4 rounded-2xl border transition-all ${
-          darkMode ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+        <div className={`p-4 rounded-lg border transition-all ${
+          darkMode ? 'bg-neutral-900/90 border-neutral-800' : 'bg-white border-neutral-200'
         }`}>
-          <div className="flex items-center justify-between text-slate-400 mb-2">
+          <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400 mb-2">
             <span className="text-xs font-semibold">Unique Visitors</span>
-            <Users className="w-4 h-4 text-indigo-400" />
+            <Users className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold tracking-tight">
             {summary.uniqueVisitors.toLocaleString()}
           </div>
-          <div className="mt-1 flex items-center gap-1 text-[11px] text-indigo-400 font-medium">
+          <div className="mt-1 flex items-center gap-1 text-[11px] text-neutral-700 dark:text-neutral-300 font-medium">
             <span>{summary.totalVisitors.toLocaleString()} Total Sessions</span>
           </div>
         </div>
 
         {/* Total Pageviews */}
-        <div className={`p-4 rounded-2xl border transition-all ${
-          darkMode ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+        <div className={`p-4 rounded-lg border transition-all ${
+          darkMode ? 'bg-neutral-900/90 border-neutral-800' : 'bg-white border-neutral-200'
         }`}>
-          <div className="flex items-center justify-between text-slate-400 mb-2">
+          <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400 mb-2">
             <span className="text-xs font-semibold">Total Page Views</span>
-            <Eye className="w-4 h-4 text-sky-400" />
+            <Eye className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
           </div>
-          <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-sky-400">
+          <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-700 dark:text-neutral-300">
             {summary.totalPageViews.toLocaleString()}
           </div>
-          <div className="mt-1 flex items-center gap-1 text-[11px] text-slate-400">
+          <div className="mt-1 flex items-center gap-1 text-[11px] text-neutral-500 dark:text-neutral-400">
             <span>
               {summary.uniqueVisitors > 0 
                 ? `${(summary.totalPageViews / summary.uniqueVisitors).toFixed(1)} views/visitor` 
@@ -312,53 +308,53 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
         </div>
 
         {/* Today & Weekly Visitors */}
-        <div className={`p-4 rounded-2xl border transition-all ${
-          darkMode ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+        <div className={`p-4 rounded-lg border transition-all ${
+          darkMode ? 'bg-neutral-900/90 border-neutral-800' : 'bg-white border-neutral-200'
         }`}>
-          <div className="flex items-center justify-between text-slate-400 mb-2">
+          <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400 mb-2">
             <span className="text-xs font-semibold">Today's Visitors</span>
             <Calendar className="w-4 h-4 text-amber-400" />
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-400">
             {summary.todayVisitors.toLocaleString()}
           </div>
-          <div className="mt-1 flex items-center gap-1 text-[11px] text-slate-400">
+          <div className="mt-1 flex items-center gap-1 text-[11px] text-neutral-500 dark:text-neutral-400">
             <span>{summary.weeklyVisitors.toLocaleString()} this week</span>
           </div>
         </div>
 
         {/* Avg Duration & Returning */}
-        <div className={`p-4 rounded-2xl border transition-all ${
-          darkMode ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+        <div className={`p-4 rounded-lg border transition-all ${
+          darkMode ? 'bg-neutral-900/90 border-neutral-800' : 'bg-white border-neutral-200'
         }`}>
-          <div className="flex items-center justify-between text-slate-400 mb-2">
+          <div className="flex items-center justify-between text-neutral-500 dark:text-neutral-400 mb-2">
             <span className="text-xs font-semibold">Avg Session Duration</span>
             <Clock className="w-4 h-4 text-emerald-400" />
           </div>
           <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-emerald-400">
             {formatDuration(summary.avgSessionDuration)}
           </div>
-          <div className="mt-1 flex items-center gap-1 text-[11px] text-slate-400">
+          <div className="mt-1 flex items-center gap-1 text-[11px] text-neutral-500 dark:text-neutral-400">
             <span>{summary.returningVisitors} Returning sessions</span>
           </div>
         </div>
       </div>
 
       {/* 2. INTERACTIVE VISITOR TIMELINE CHART */}
-      <div className={`p-5 rounded-3xl border ${
-        darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+      <div className={`p-5 rounded-xl border ${
+        darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
       }`}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
           <div>
             <h4 className="text-sm font-bold flex items-center gap-2">
-              <TrendingUp className="w-4 h-4 text-indigo-400" />
+              <TrendingUp className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
               <span>Visitor & Page View Traffic Trends (Actual Data)</span>
             </h4>
-            <p className="text-xs text-slate-400">Real counts recorded over time</p>
+            <p className="text-xs text-neutral-500 dark:text-neutral-400">Real counts recorded over time</p>
           </div>
 
           <div className={`p-0.5 rounded-xl border flex items-center gap-1 w-fit ${
-            darkMode ? 'bg-slate-950 border-slate-800' : 'bg-slate-100 border-slate-200'
+            darkMode ? 'bg-neutral-950 border-neutral-800' : 'bg-neutral-100 border-neutral-200'
           }`}>
             {(['daily', 'weekly', 'monthly'] as const).map((view) => (
               <button
@@ -367,10 +363,10 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
                 onClick={() => setChartView(view)}
                 className={`px-3 py-1 rounded-lg text-xs font-medium capitalize transition-all cursor-pointer ${
                   chartView === view
-                    ? 'bg-indigo-600 text-white font-semibold shadow-xs'
+                    ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white font-semibold'
                     : darkMode
-                      ? 'text-slate-400 hover:text-slate-200'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'text-neutral-400 hover:text-neutral-200'
+                      : 'text-neutral-600 hover:text-neutral-900'
                 }`}
               >
                 {view}
@@ -384,12 +380,12 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
             <AreaChart data={chartData as any} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
               <defs>
                 <linearGradient id="colorViews" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#38bdf8" stopOpacity={0.4} />
-                  <stop offset="95%" stopColor="#38bdf8" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="#a3a3a3" stopOpacity={0.4} />
+                  <stop offset="95%" stopColor="#a3a3a3" stopOpacity={0.0} />
                 </linearGradient>
                 <linearGradient id="colorVisitors" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#6366f1" stopOpacity={0.6} />
-                  <stop offset="95%" stopColor="#6366f1" stopOpacity={0.0} />
+                  <stop offset="5%" stopColor="#525252" stopOpacity={0.6} />
+                  <stop offset="95%" stopColor="#525252" stopOpacity={0.0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke={darkMode ? '#334155' : '#e2e8f0'} opacity={0.5} />
@@ -419,7 +415,7 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
                 type="monotone" 
                 dataKey="pageViews" 
                 name="Page Views" 
-                stroke="#38bdf8" 
+                stroke="#a3a3a3" 
                 strokeWidth={2}
                 fillOpacity={1} 
                 fill="url(#colorViews)" 
@@ -428,7 +424,7 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
                 type="monotone" 
                 dataKey="visitors" 
                 name="Unique Visitors" 
-                stroke="#6366f1" 
+                stroke="#525252" 
                 strokeWidth={2.5}
                 fillOpacity={1} 
                 fill="url(#colorVisitors)" 
@@ -441,8 +437,8 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
       {/* 3. SOURCES & DEVICES BREAKDOWN */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Traffic Sources */}
-        <div className={`p-5 rounded-3xl border ${
-          darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+        <div className={`p-5 rounded-xl border ${
+          darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
         }`}>
           <h4 className="text-sm font-bold flex items-center gap-2 mb-3">
             <Share2 className="w-4 h-4 text-emerald-400" />
@@ -450,7 +446,7 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
           </h4>
           <div className="space-y-2.5">
             {summary.sources.length === 0 ? (
-              <p className="text-xs text-slate-400 italic py-2">No traffic source recorded yet.</p>
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 italic py-2">No traffic source recorded yet.</p>
             ) : (
               summary.sources.map((src, i) => (
                 <div key={src.name} className="space-y-1">
@@ -462,11 +458,11 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
                       />
                       <span>{src.name}</span>
                     </span>
-                    <span className="font-mono text-slate-400">
+                    <span className="font-mono text-neutral-500 dark:text-neutral-400">
                       {src.count} ({src.percentage}%)
                     </span>
                   </div>
-                  <div className={`w-full h-1.5 rounded-full overflow-hidden ${darkMode ? 'bg-slate-800' : 'bg-slate-100'}`}>
+                  <div className={`w-full h-1.5 rounded-full overflow-hidden ${darkMode ? 'bg-neutral-800' : 'bg-neutral-100'}`}>
                     <div 
                       className="h-full rounded-full transition-all duration-500" 
                       style={{ 
@@ -482,46 +478,46 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
         </div>
 
         {/* Device Statistics */}
-        <div className={`p-5 rounded-3xl border ${
-          darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+        <div className={`p-5 rounded-xl border ${
+          darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
         }`}>
           <h4 className="text-sm font-bold flex items-center gap-2 mb-3">
-            <Smartphone className="w-4 h-4 text-indigo-400" />
+            <Smartphone className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
             <span>Device Breakdown & Screen Types</span>
           </h4>
           <div className="grid grid-cols-3 gap-3 mb-4 text-center">
             {summary.devices.map((dev) => (
               <div 
                 key={dev.name} 
-                className={`p-3 rounded-2xl border ${
-                  darkMode ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200'
+                className={`p-3 rounded-lg border ${
+                  darkMode ? 'bg-neutral-950/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
                 }`}
               >
-                <div className="flex justify-center mb-1.5 text-indigo-400">
+                <div className="flex justify-center mb-1.5 text-neutral-700 dark:text-neutral-300">
                   {dev.name === 'Desktop' ? <Monitor className="w-5 h-5" /> : dev.name === 'Mobile' ? <Smartphone className="w-5 h-5" /> : <Tablet className="w-5 h-5" />}
                 </div>
                 <div className="text-xs font-semibold">{dev.name}</div>
                 <div className="text-sm font-extrabold mt-0.5">{dev.percentage}%</div>
-                <div className="text-[10px] text-slate-400">{dev.count} visits</div>
+                <div className="text-[10px] text-neutral-500 dark:text-neutral-400">{dev.count} visits</div>
               </div>
             ))}
           </div>
 
           {/* Browser list */}
-          <div className="space-y-1.5 pt-2 border-t border-slate-800">
-            <span className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Browsers:</span>
+          <div className="space-y-1.5 pt-2 border-t border-neutral-200 dark:border-neutral-800">
+            <span className="text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Browsers:</span>
             <div className="flex flex-wrap gap-2">
               {summary.browsers.length === 0 ? (
-                <span className="text-xs text-slate-400">No browser data yet</span>
+                <span className="text-xs text-neutral-500 dark:text-neutral-400">No browser data yet</span>
               ) : (
                 summary.browsers.slice(0, 5).map((b) => (
                   <span 
                     key={b.name}
                     className={`px-2.5 py-1 rounded-lg text-xs font-medium border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-slate-300' : 'bg-slate-100 border-slate-200 text-slate-700'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-neutral-300' : 'bg-neutral-100 border-neutral-200 text-neutral-700'
                     }`}
                   >
-                    {b.name}: <strong className="font-mono text-indigo-400">{b.count}</strong>
+                    {b.name}: <strong className="font-mono text-neutral-700 dark:text-neutral-300">{b.count}</strong>
                   </span>
                 ))
               )}
@@ -533,31 +529,31 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
       {/* 4. MOST VIEWED PAGES & PROJECTS */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Most Viewed Pages */}
-        <div className={`p-5 rounded-3xl border ${
-          darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+        <div className={`p-5 rounded-xl border ${
+          darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
         }`}>
           <h4 className="text-sm font-bold flex items-center gap-2 mb-3">
-            <Layers className="w-4 h-4 text-sky-400" />
+            <Layers className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
             <span>Most Viewed Pages</span>
           </h4>
-          <div className="divide-y divide-slate-800/40">
+          <div className="divide-y divide-neutral-800/40">
             {summary.topPages.length === 0 ? (
-              <p className="text-xs text-slate-400 italic py-3 text-center">No page views recorded for this filter yet.</p>
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 italic py-3 text-center">No page views recorded for this filter yet.</p>
             ) : (
               summary.topPages.map((page, idx) => (
                 <div key={page.path} className="py-2.5 flex items-center justify-between gap-3 text-xs">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-5 h-5 rounded-full bg-slate-800 text-slate-400 font-mono text-[11px] flex items-center justify-center shrink-0">
+                    <span className="w-5 h-5 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400 font-mono text-[11px] flex items-center justify-center shrink-0">
                       {idx + 1}
                     </span>
                     <div className="truncate">
                       <p className="font-semibold truncate">{page.title || page.path}</p>
-                      <code className="text-[11px] text-slate-400 truncate block">{page.path}</code>
+                      <code className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate block">{page.path}</code>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 shrink-0 font-mono font-bold text-sky-400">
+                  <div className="flex items-center gap-1 shrink-0 font-mono font-bold text-neutral-700 dark:text-neutral-300">
                     <span>{page.views}</span>
-                    <span className="text-[10px] text-slate-400 font-sans">views</span>
+                    <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-sans">views</span>
                   </div>
                 </div>
               ))
@@ -566,16 +562,16 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
         </div>
 
         {/* Most Viewed Projects */}
-        <div className={`p-5 rounded-3xl border ${
-          darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+        <div className={`p-5 rounded-xl border ${
+          darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
         }`}>
           <h4 className="text-sm font-bold flex items-center gap-2 mb-3">
             <Sparkles className="w-4 h-4 text-amber-400" />
             <span>Top Engaging Projects</span>
           </h4>
-          <div className="divide-y divide-slate-800/40">
+          <div className="divide-y divide-neutral-800/40">
             {summary.topProjects.length === 0 ? (
-              <p className="text-xs text-slate-400 italic py-3 text-center">No project case studies viewed yet. Live tracking active.</p>
+              <p className="text-xs text-neutral-500 dark:text-neutral-400 italic py-3 text-center">No project case studies viewed yet. Live tracking active.</p>
             ) : (
               summary.topProjects.map((proj, idx) => (
                 <div key={proj.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
@@ -587,7 +583,7 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
                   </div>
                   <div className="flex items-center gap-1 shrink-0 font-mono font-bold text-amber-400">
                     <span>{proj.views}</span>
-                    <span className="text-[10px] text-slate-400 font-sans">views</span>
+                    <span className="text-[10px] text-neutral-500 dark:text-neutral-400 font-sans">views</span>
                   </div>
                 </div>
               ))
@@ -597,30 +593,30 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
       </div>
 
       {/* 5. GEOGRAPHIC INTELLIGENCE (COUNTRIES & CITIES) */}
-      <div className={`p-5 rounded-3xl border ${
-        darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+      <div className={`p-5 rounded-xl border ${
+        darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
       }`}>
         <h4 className="text-sm font-bold flex items-center gap-2 mb-3">
-          <Globe className="w-4 h-4 text-indigo-400" />
+          <Globe className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
           <span>Geographic Distribution (Real Countries & Cities)</span>
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
           {/* Top Countries */}
           <div className="space-y-2">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Top Countries:</span>
+            <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Top Countries:</span>
             <div className="space-y-2">
               {summary.countries.length === 0 ? (
-                <p className="text-xs text-slate-400 italic">No geographic location captured yet.</p>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 italic">No geographic location captured yet.</p>
               ) : (
                 summary.countries.map((c) => (
                   <div key={c.name} className="flex items-center justify-between text-xs">
                     <span className="flex items-center gap-2 font-medium">
-                      <span className="px-1.5 py-0.5 rounded bg-indigo-950 text-indigo-300 font-mono text-[10px] uppercase">
+                      <span className="px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 font-mono text-[10px] uppercase">
                         {c.code}
                       </span>
                       <span>{c.name}</span>
                     </span>
-                    <span className="font-mono text-slate-400">{c.count} visits</span>
+                    <span className="font-mono text-neutral-500 dark:text-neutral-400">{c.count} visits</span>
                   </div>
                 ))
               )}
@@ -629,18 +625,18 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
 
           {/* Top Cities */}
           <div className="space-y-2">
-            <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Top Cities:</span>
+            <span className="text-xs font-semibold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider">Top Cities:</span>
             <div className="space-y-2">
               {summary.cities.length === 0 ? (
-                <p className="text-xs text-slate-400 italic">No city location captured yet.</p>
+                <p className="text-xs text-neutral-500 dark:text-neutral-400 italic">No city location captured yet.</p>
               ) : (
                 summary.cities.map((city) => (
                   <div key={`${city.name}-${city.country}`} className="flex items-center justify-between text-xs">
                     <span className="flex items-center gap-2 font-medium">
-                      <Compass className="w-3.5 h-3.5 text-sky-400" />
+                      <Compass className="w-3.5 h-3.5 text-neutral-700 dark:text-neutral-300" />
                       <span>{city.name}, {city.country}</span>
                     </span>
-                    <span className="font-mono text-slate-400">{city.count} visits</span>
+                    <span className="font-mono text-neutral-500 dark:text-neutral-400">{city.count} visits</span>
                   </div>
                 ))
               )}
@@ -650,24 +646,24 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
       </div>
 
       {/* 6. REAL-TIME ACTIVITY LOG */}
-      <div className={`p-5 rounded-3xl border ${
-        darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+      <div className={`p-5 rounded-xl border ${
+        darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
       }`}>
         <div className="flex items-center justify-between mb-3">
           <h4 className="text-sm font-bold flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-500"></span>
             <span>Real-Time Live Event Stream</span>
           </h4>
-          <span className="text-xs text-slate-400">Latest Recorded Visits ({recentEvents.length})</span>
+          <span className="text-xs text-neutral-500 dark:text-neutral-400">Latest Recorded Visits ({recentEvents.length})</span>
         </div>
 
         <div className="overflow-x-auto">
           {recentEvents.length === 0 ? (
-            <p className="text-xs text-slate-400 italic py-6 text-center">No visitor events recorded yet. Browse any page to see live events appear here instantly!</p>
+            <p className="text-xs text-neutral-500 dark:text-neutral-400 italic py-6 text-center">No visitor events recorded yet. Browse any page to see live events appear here instantly!</p>
           ) : (
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className={`border-b ${darkMode ? 'border-slate-800 text-slate-400' : 'border-slate-200 text-slate-600'}`}>
+                <tr className={`border-b ${darkMode ? 'border-neutral-800 text-neutral-400' : 'border-neutral-200 text-neutral-600'}`}>
                   <th className="pb-2 font-semibold">Time</th>
                   <th className="pb-2 font-semibold">Page Path</th>
                   <th className="pb-2 font-semibold">Source</th>
@@ -676,23 +672,23 @@ export const AnalyticsDashboardTab: React.FC<AnalyticsDashboardTabProps> = ({ da
                   <th className="pb-2 font-semibold">Location</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/30">
+              <tbody className="divide-y divide-neutral-800/30">
                 {recentEvents.map((evt) => {
                   const timeStr = new Date(evt.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
                   return (
-                    <tr key={evt.id} className="hover:bg-indigo-500/5 transition-colors">
-                      <td className="py-2.5 font-mono text-slate-400 whitespace-nowrap">{timeStr}</td>
-                      <td className="py-2.5 font-semibold text-indigo-400 truncate max-w-[160px]">
+                    <tr key={evt.id} className="hover:bg-neutral-100 dark:hover:bg-neutral-100 dark:bg-neutral-800 transition-colors">
+                      <td className="py-2.5 font-mono text-neutral-500 dark:text-neutral-400 whitespace-nowrap">{timeStr}</td>
+                      <td className="py-2.5 font-semibold text-neutral-700 dark:text-neutral-300 truncate max-w-[160px]">
                         {evt.path}
                       </td>
                       <td className="py-2.5">
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-800 text-slate-300">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300">
                           {evt.source}
                         </span>
                       </td>
-                      <td className="py-2.5 text-slate-300">{evt.deviceType}</td>
-                      <td className="py-2.5 text-slate-300">{evt.browser}</td>
-                      <td className="py-2.5 text-slate-400">{evt.city}, {evt.countryCode}</td>
+                      <td className="py-2.5 text-neutral-700 dark:text-neutral-300">{evt.deviceType}</td>
+                      <td className="py-2.5 text-neutral-700 dark:text-neutral-300">{evt.browser}</td>
+                      <td className="py-2.5 text-neutral-500 dark:text-neutral-400">{evt.city}, {evt.countryCode}</td>
                     </tr>
                   );
                 })}

@@ -1,15 +1,13 @@
 import React, { useState, useRef } from 'react';
-import { 
-  Upload, 
-  FileText, 
-  Link as LinkIcon, 
-  Trash2, 
-  Download, 
-  Eye, 
-  Check, 
+import {
+  Upload,
+  FileText,
+  Link as LinkIcon,
+  Trash2,
+  Download,
+  Check,
   AlertCircle,
   RefreshCw,
-  FileCheck
 } from 'lucide-react';
 
 interface ResumeUploaderProps {
@@ -23,7 +21,6 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
   value,
   fileName,
   onChange,
-  darkMode = true,
 }) => {
   const [mode, setMode] = useState<'device' | 'url'>('device');
   const [urlInput, setUrlInput] = useState<string>(value && !value.startsWith('data:') ? value : '');
@@ -35,18 +32,19 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
   const hasResume = Boolean(value && value.trim() && value !== '#contact' && value !== '#');
 
   const processFile = (file: File) => {
-    // Validate file type (PDF, DOC, DOCX, images, text)
     const allowedExtensions = ['.pdf', '.doc', '.docx', '.png', '.jpg', '.jpeg'];
     const nameLower = file.name.toLowerCase();
-    const isAllowed = allowedExtensions.some(ext => nameLower.endsWith(ext)) || file.type === 'application/pdf';
+    const isAllowed =
+      allowedExtensions.some((ext) => nameLower.endsWith(ext)) ||
+      file.type === 'application/pdf';
 
     if (!isAllowed) {
-      setError('অনুগ্রহ করে PDF, DOC, DOCX বা ছবি ফাইল আপলোড করুন');
+      setError('Please upload a PDF, DOC, DOCX, or image file.');
       return;
     }
 
     if (file.size > 8 * 1024 * 1024) {
-      setError('ফাইলের আকার সর্বোচ্চ ৮MB হতে পারবে');
+      setError('File size must be under 8 MB.');
       return;
     }
 
@@ -60,7 +58,7 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
       setIsProcessing(false);
     };
     reader.onerror = () => {
-      setError('ফাইল পড়তে সমস্যা হয়েছে। অন্য একটি ফাইল চেষ্টা করুন।');
+      setError('Could not read the selected file.');
       setIsProcessing(false);
     };
     reader.readAsDataURL(file);
@@ -68,9 +66,7 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      processFile(file);
-    }
+    if (file) processFile(file);
   };
 
   const handleDragOver = (e: React.DragEvent) => {
@@ -87,9 +83,7 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
     e.preventDefault();
     setIsDragging(false);
     const file = e.dataTransfer.files?.[0];
-    if (file) {
-      processFile(file);
-    }
+    if (file) processFile(file);
   };
 
   const handleApplyUrl = () => {
@@ -103,93 +97,79 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
   const handleClear = () => {
     onChange('', '');
     setUrlInput('');
-    if (fileInputRef.current) {
-      fileInputRef.current.value = '';
-    }
+    if (fileInputRef.current) fileInputRef.current.value = '';
   };
 
   return (
     <div className="space-y-3">
-      {/* Current File Status Card if file exists */}
       {hasResume && (
-        <div className={`p-4 rounded-2xl border flex items-center justify-between gap-4 transition-all ${
-          darkMode ? 'bg-indigo-950/40 border-indigo-500/30' : 'bg-indigo-50/80 border-indigo-200'
-        }`}>
+        <div className="p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/60 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md">
-              <FileCheck className="w-5 h-5" />
-            </div>
+            <FileText className="w-4 h-4 text-neutral-500 shrink-0" />
             <div className="min-w-0">
-              <p className={`text-xs font-bold truncate ${darkMode ? 'text-white' : 'text-slate-900'}`}>
-                {fileName || (value.startsWith('data:') ? 'Uploaded_CV.pdf' : 'External_Resume_Link')}
+              <p className="text-xs font-medium text-neutral-900 dark:text-neutral-100 truncate">
+                {fileName || (value.startsWith('data:') ? 'Uploaded_CV.pdf' : 'External Resume Link')}
               </p>
-              <p className="text-[11px] text-emerald-400 font-semibold flex items-center gap-1">
+              <p className="text-[11px] text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
                 <Check className="w-3 h-3" />
-                <span>সিভি সংযুক্ত আছে / CV Ready</span>
+                <span>Ready</span>
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center gap-1.5 shrink-0">
             <a
               href={value}
               download={fileName || 'Resume.pdf'}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-xs cursor-pointer transition-all"
-              title="টেস্ট ডাউনলোড বা ভিউ করুন"
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium border border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">ডাউনলোড টেস্ট</span>
+              <span className="hidden sm:inline">Download</span>
             </a>
 
             <button
               type="button"
               onClick={handleClear}
-              className="p-1.5 rounded-lg border border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20 transition-colors cursor-pointer"
-              title="সিভি মুছে ফেলুন / Remove CV"
+              aria-label="Remove resume"
+              className="p-1.5 rounded-md text-neutral-500 hover:text-red-600 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors cursor-pointer"
             >
-              <Trash2 className="w-4 h-4" />
+              <Trash2 className="w-3.5 h-3.5" />
             </button>
           </div>
         </div>
       )}
 
-      {/* Mode Selector */}
-      <div className="flex items-center gap-2">
+      <div className="inline-flex items-center p-0.5 rounded-md border border-neutral-200 dark:border-neutral-800 bg-neutral-100 dark:bg-neutral-900">
         <button
           type="button"
           onClick={() => setMode('device')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium transition-colors cursor-pointer ${
             mode === 'device'
-              ? 'bg-indigo-600 text-white shadow-xs'
-              : darkMode 
-                ? 'bg-slate-800 text-slate-400 hover:text-slate-200' 
-                : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+              ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100'
+              : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
           }`}
         >
-          <Upload className="w-3.5 h-3.5" />
-          <span>ডিভাইস থেকে আপলোড (PDF/DOC)</span>
+          <Upload className="w-3 h-3" />
+          <span>Upload file</span>
         </button>
 
         <button
           type="button"
           onClick={() => setMode('url')}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-medium transition-colors cursor-pointer ${
             mode === 'url'
-              ? 'bg-indigo-600 text-white shadow-xs'
-              : darkMode 
-                ? 'bg-slate-800 text-slate-400 hover:text-slate-200' 
-                : 'bg-slate-200 text-slate-700 hover:bg-slate-300'
+              ? 'bg-white dark:bg-neutral-800 text-neutral-900 dark:text-neutral-100'
+              : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
           }`}
         >
-          <LinkIcon className="w-3.5 h-3.5" />
-          <span>ড্রাইভ বা অনলাইন লিঙ্ক</span>
+          <LinkIcon className="w-3 h-3" />
+          <span>External URL</span>
         </button>
       </div>
 
-      {/* Device Mode: Drag & Drop Zone */}
-      {mode === 'device' && (
+      {mode === 'device' ? (
         <div>
           <input
             ref={fileInputRef}
@@ -204,61 +184,49 @@ export const ResumeUploader: React.FC<ResumeUploaderProps> = ({
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
-            className={`border-2 border-dashed rounded-2xl p-6 text-center transition-all cursor-pointer ${
+            className={`border border-dashed rounded-lg px-4 py-5 text-center transition-colors cursor-pointer ${
               isDragging
-                ? 'border-indigo-500 bg-indigo-500/10 scale-[1.01]'
-                : darkMode
-                  ? 'border-slate-700 hover:border-indigo-500/60 bg-slate-900/50 hover:bg-slate-900'
-                  : 'border-slate-300 hover:border-indigo-400 bg-white hover:bg-slate-50'
+                ? 'border-neutral-900 dark:border-neutral-200 bg-neutral-100 dark:bg-neutral-900'
+                : 'border-neutral-300 dark:border-neutral-700 bg-neutral-50/70 dark:bg-neutral-900/40 hover:border-neutral-500'
             }`}
           >
             {isProcessing ? (
-              <div className="flex flex-col items-center justify-center gap-2 py-4 text-indigo-400">
-                <RefreshCw className="w-8 h-8 animate-spin" />
-                <p className="text-xs font-semibold">ফাইল প্রসেসিং হচ্ছে...</p>
+              <div className="flex items-center justify-center gap-2 py-2 text-xs text-neutral-600 dark:text-neutral-300">
+                <RefreshCw className="w-4 h-4 animate-spin" />
+                <span>Processing file...</span>
               </div>
             ) : (
-              <div className="flex flex-col items-center justify-center gap-2 py-2">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
-                  <FileText className="w-6 h-6" />
-                </div>
-                <p className={`text-xs sm:text-sm font-semibold ${darkMode ? 'text-slate-200' : 'text-slate-700'}`}>
-                  এখানে ক্লিক করে আপনার <span className="text-indigo-400 font-bold">সিভি (PDF / DOCX)</span> সিলেক্ট করুন
+              <div className="flex flex-col items-center justify-center gap-1">
+                <FileText className="w-5 h-5 text-neutral-400" />
+                <p className="text-xs font-medium text-neutral-700 dark:text-neutral-300">
+                  Click to choose your CV (PDF / DOCX) or drag and drop
                 </p>
-                <p className="text-[11px] text-slate-400">
-                  বা ফাইল ড্র্যাগ করে এখানে এনে ছেড়ে দিন (Max 8MB)
-                </p>
+                <p className="text-[11px] text-neutral-500 dark:text-neutral-400">Max 8 MB</p>
               </div>
             )}
           </div>
         </div>
-      )}
-
-      {/* URL Mode */}
-      {mode === 'url' && (
+      ) : (
         <div className="flex items-center gap-2">
           <input
             type="text"
-            placeholder="https://drive.google.com/file/d/... বা https://mywebsite.com/resume.pdf"
+            placeholder="https://drive.google.com/file/d/..."
             value={urlInput}
             onChange={(e) => setUrlInput(e.target.value)}
-            className={`flex-1 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm border outline-none ${
-              darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
-            }`}
+            className="flex-1 px-3 py-2 rounded-lg text-xs border border-neutral-300 dark:border-neutral-700 bg-transparent text-neutral-900 dark:text-neutral-100 focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-300"
           />
           <button
             type="button"
             onClick={handleApplyUrl}
-            className="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md cursor-pointer transition-all shrink-0"
+            className="px-3.5 py-2 rounded-lg text-xs font-medium bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 transition-colors cursor-pointer shrink-0"
           >
-            লিংক যুক্ত করুন
+            Apply
           </button>
         </div>
       )}
 
-      {/* Error display */}
       {error && (
-        <p className="text-xs text-red-400 flex items-center gap-1">
+        <p className="text-xs text-red-600 dark:text-red-400 flex items-center gap-1">
           <AlertCircle className="w-3.5 h-3.5 shrink-0" />
           <span>{error}</span>
         </p>

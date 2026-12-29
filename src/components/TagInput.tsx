@@ -1,5 +1,5 @@
 import React, { useState, KeyboardEvent } from 'react';
-import { Plus, X, Tag as TagIcon, Sparkles } from 'lucide-react';
+import { Plus, X } from 'lucide-react';
 
 export interface TagInputProps {
   id?: string;
@@ -18,11 +18,9 @@ export const TagInput: React.FC<TagInputProps> = ({
   id,
   label,
   sublabel,
-  placeholder = 'একটি আইটেম লিখে যোগ করুন...',
+  placeholder = 'Type an item and press Enter...',
   items = [],
   onChange,
-  darkMode,
-  colorScheme = 'indigo',
   suggestions = [],
   maxItems,
 }) => {
@@ -32,9 +30,8 @@ export const TagInput: React.FC<TagInputProps> = ({
     const text = (valueToAdd !== undefined ? valueToAdd : inputValue).trim();
     if (!text) return;
 
-    // Support comma or newline splitting if user pastes a bulk text
     const splitItems = text
-      .split(/[,,\n]/)
+      .split(/[,\n]/)
       .map((s) => s.trim())
       .filter((s) => s.length > 0);
 
@@ -58,7 +55,6 @@ export const TagInput: React.FC<TagInputProps> = ({
       e.preventDefault();
       handleAddItem();
     } else if (e.key === 'Backspace' && !inputValue && items.length > 0) {
-      // Remove last item on backspace when input is empty
       handleRemoveItem(items.length - 1);
     }
   };
@@ -67,62 +63,24 @@ export const TagInput: React.FC<TagInputProps> = ({
     onChange(items.filter((_, idx) => idx !== indexToRemove));
   };
 
-  // Color mappings
-  const themeColors = {
-    indigo: {
-      badge: darkMode 
-        ? 'bg-indigo-950/70 border-indigo-500/30 text-indigo-300 hover:border-indigo-400' 
-        : 'bg-indigo-50 border-indigo-200 text-indigo-700 hover:border-indigo-300',
-      btn: 'bg-indigo-600 hover:bg-indigo-500 text-white',
-      accent: 'text-indigo-400',
-    },
-    sky: {
-      badge: darkMode 
-        ? 'bg-sky-950/70 border-sky-500/30 text-sky-300 hover:border-sky-400' 
-        : 'bg-sky-50 border-sky-200 text-sky-700 hover:border-sky-300',
-      btn: 'bg-sky-600 hover:bg-sky-500 text-white',
-      accent: 'text-sky-400',
-    },
-    emerald: {
-      badge: darkMode 
-        ? 'bg-emerald-950/70 border-emerald-500/30 text-emerald-300 hover:border-emerald-400' 
-        : 'bg-emerald-50 border-emerald-200 text-emerald-700 hover:border-emerald-300',
-      btn: 'bg-emerald-600 hover:bg-emerald-500 text-white',
-      accent: 'text-emerald-400',
-    },
-    purple: {
-      badge: darkMode 
-        ? 'bg-purple-950/70 border-purple-500/30 text-purple-300 hover:border-purple-400' 
-        : 'bg-purple-50 border-purple-200 text-purple-700 hover:border-purple-300',
-      btn: 'bg-purple-600 hover:bg-purple-500 text-white',
-      accent: 'text-purple-400',
-    },
-    amber: {
-      badge: darkMode 
-        ? 'bg-amber-950/70 border-amber-500/30 text-amber-300 hover:border-amber-400' 
-        : 'bg-amber-50 border-amber-200 text-amber-700 hover:border-amber-300',
-      btn: 'bg-amber-600 hover:bg-amber-500 text-white',
-      accent: 'text-amber-400',
-    },
-  }[colorScheme];
-
   const filteredSuggestions = suggestions.filter((s) => !items.includes(s));
 
   return (
     <div id={id} className="space-y-2">
       {label && (
-        <div className="flex items-center justify-between">
-          <label className="block text-xs font-semibold mb-0.5">
+        <div className="flex items-center justify-between gap-2">
+          <label className="block text-xs font-medium text-neutral-900 dark:text-neutral-100">
             {label}
           </label>
-          <span className="text-[11px] text-slate-400">
-            {items.length} টি যুক্ত করা হয়েছে
+          <span className="text-[11px] tabular-nums text-neutral-500 dark:text-neutral-400">
+            {items.length} added
           </span>
         </div>
       )}
-      {sublabel && <p className="text-[11px] text-slate-400">{sublabel}</p>}
+      {sublabel && (
+        <p className="text-xs text-neutral-500 dark:text-neutral-400">{sublabel}</p>
+      )}
 
-      {/* Input Field + Add Button */}
       <div className="flex items-center gap-2">
         <div className="relative flex-1">
           <input
@@ -131,17 +89,14 @@ export const TagInput: React.FC<TagInputProps> = ({
             onChange={(e) => setInputValue(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder}
-            className={`w-full pl-3.5 pr-8 py-2 rounded-xl text-xs sm:text-sm border outline-none transition-colors ${
-              darkMode 
-                ? 'bg-slate-900 border-slate-700 text-white focus:border-indigo-500' 
-                : 'bg-white border-slate-300 text-slate-900 focus:border-indigo-500'
-            }`}
+            className="w-full pl-3 pr-8 py-2 rounded-lg text-xs border border-neutral-300 dark:border-neutral-700 bg-transparent text-neutral-900 dark:text-neutral-100 placeholder:text-neutral-400 focus:outline-none focus:border-neutral-900 dark:focus:border-neutral-300 transition-colors"
           />
           {inputValue && (
             <button
               type="button"
               onClick={() => setInputValue('')}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-200 cursor-pointer p-0.5"
+              aria-label="Clear input"
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 cursor-pointer p-0.5"
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -152,54 +107,44 @@ export const TagInput: React.FC<TagInputProps> = ({
           type="button"
           onClick={() => handleAddItem()}
           disabled={!inputValue.trim()}
-          className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition-all cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0 ${themeColors.btn}`}
+          className="inline-flex items-center gap-1 px-3 py-2 rounded-lg text-xs font-medium bg-neutral-900 text-white hover:bg-neutral-800 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer shrink-0"
         >
-          <Plus className="w-4 h-4" />
-          <span>যোগ করুন</span>
+          <Plus className="w-3.5 h-3.5" />
+          <span>Add</span>
         </button>
       </div>
 
-      {/* Suggested Quick Add Chips */}
       {filteredSuggestions.length > 0 && (
-        <div className="flex flex-wrap items-center gap-1.5 pt-1">
-          <span className="text-[10px] uppercase font-bold text-slate-400 flex items-center gap-1">
-            <Sparkles className="w-3 h-3" /> সাজেশন:
-          </span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] text-neutral-500 dark:text-neutral-400">Suggestions:</span>
           {filteredSuggestions.slice(0, 6).map((suggestion, sIdx) => (
             <button
               key={sIdx}
               type="button"
               onClick={() => handleAddItem(suggestion)}
-              className={`text-[11px] px-2 py-0.5 rounded-lg border font-medium transition-all cursor-pointer flex items-center gap-1 ${
-                darkMode
-                  ? 'bg-slate-800/80 border-slate-700 text-slate-300 hover:border-indigo-400 hover:text-white'
-                  : 'bg-slate-100 border-slate-200 text-slate-700 hover:border-indigo-300 hover:text-indigo-600'
-              }`}
+              className="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md border border-neutral-200 dark:border-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors cursor-pointer"
             >
-              <Plus className="w-3 h-3" />
+              <Plus className="w-2.5 h-2.5" />
               <span>{suggestion}</span>
             </button>
           ))}
         </div>
       )}
 
-      {/* Rendered Chips / Badges */}
       {items.length > 0 ? (
-        <div className={`p-2.5 rounded-xl border flex flex-wrap gap-1.5 items-center min-h-[42px] ${
-          darkMode ? 'bg-slate-950/60 border-slate-800' : 'bg-slate-50 border-slate-200'
-        }`}>
+        <div className="p-2.5 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/50 flex flex-wrap gap-1.5 items-center min-h-[40px]">
           {items.map((item, index) => (
             <span
               key={index}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all ${themeColors.badge}`}
+              className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-medium border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-800 text-neutral-800 dark:text-neutral-200"
             >
-              <TagIcon className="w-3 h-3 opacity-60 shrink-0" />
               <span className="break-all">{item}</span>
               <button
                 type="button"
                 onClick={() => handleRemoveItem(index)}
-                className="p-0.5 rounded hover:bg-black/20 text-slate-400 hover:text-red-400 transition-colors cursor-pointer ml-0.5"
+                className="text-neutral-400 hover:text-red-600 dark:hover:text-red-400 transition-colors cursor-pointer"
                 title={`Remove ${item}`}
+                aria-label={`Remove ${item}`}
               >
                 <X className="w-3 h-3" />
               </button>
@@ -210,16 +155,16 @@ export const TagInput: React.FC<TagInputProps> = ({
             <button
               type="button"
               onClick={() => onChange([])}
-              className="text-[11px] text-slate-400 hover:text-red-400 hover:underline px-2 py-1 ml-auto cursor-pointer"
+              className="text-[11px] text-neutral-500 hover:text-red-600 dark:hover:text-red-400 px-1.5 py-0.5 ml-auto cursor-pointer"
             >
-              সব মুছুন
+              Clear all
             </button>
           )}
         </div>
       ) : (
-        <div className="text-[11px] text-slate-400 italic px-1">
-          কোনো আইটেম যোগ করা হয়নি। উপরে টাইপ করে Enter চাপুন বা 'যোগ করুন' এ ক্লিক করুন।
-        </div>
+        <p className="text-[11px] text-neutral-500 dark:text-neutral-400">
+          No items yet. Type above and press Enter to add.
+        </p>
       )}
     </div>
   );

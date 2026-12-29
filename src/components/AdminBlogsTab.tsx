@@ -154,10 +154,10 @@ Summarize key takeaways for readers.`,
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h3 className="text-xl font-bold flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-sky-400" />
+            <BookOpen className="w-5 h-5 text-neutral-700 dark:text-neutral-300" />
             <span>Blog & Technical Articles Management</span>
           </h3>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
             Write, edit, schedule and manage articles with rich markdown, images, and SEO configuration.
           </p>
         </div>
@@ -166,7 +166,7 @@ Summarize key takeaways for readers.`,
           <button
             type="button"
             onClick={handleStartCreate}
-            className="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-sky-600 hover:bg-sky-500 text-white shadow-md shadow-sky-600/20 flex items-center gap-2 transition-all cursor-pointer"
+            className="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 flex items-center gap-2 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Write New Article</span>
@@ -175,7 +175,7 @@ Summarize key takeaways for readers.`,
       </div>
 
       {saveSuccessMsg && (
-        <div className="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-2 animate-fade-in shadow-xs">
+        <div className="p-3.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-2 animate-fade-in">
           <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
           <span>{saveSuccessMsg}</span>
         </div>
@@ -183,13 +183,13 @@ Summarize key takeaways for readers.`,
 
       {/* EDITING FORM */}
       {editingBlog ? (
-        <div className={`p-6 rounded-3xl border ${
-          darkMode ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200 shadow-md'
+        <div className={`p-6 rounded-xl border ${
+          darkMode ? 'bg-neutral-900/90 border-neutral-800' : 'bg-white border-neutral-200'
         } space-y-6`}>
           
-          <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+          <div className="flex items-center justify-between pb-4 border-b border-neutral-200 dark:border-neutral-800">
             <div>
-              <span className="text-xs font-bold text-sky-400 uppercase tracking-wider">
+              <span className="text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
                 {isCreating ? 'Draft New Article' : 'Edit Article'}
               </span>
               <h4 className="text-lg font-bold">{editingBlog.title || 'Untitled Article'}</h4>
@@ -200,7 +200,7 @@ Summarize key takeaways for readers.`,
                 type="button"
                 onClick={() => { setEditingBlog(null); setIsCreating(false); }}
                 className={`px-3 py-1.5 rounded-xl border text-xs font-semibold ${
-                  darkMode ? 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white' : 'bg-slate-100 border-slate-200'
+                  darkMode ? 'bg-neutral-950 border-neutral-800 text-neutral-400 hover:text-white' : 'bg-neutral-100 border-neutral-200'
                 } cursor-pointer`}
               >
                 Cancel
@@ -208,7 +208,7 @@ Summarize key takeaways for readers.`,
               <button
                 type="button"
                 onClick={handleSaveBlog}
-                className="px-4 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                className="px-4 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>Save Article</span>
@@ -217,7 +217,7 @@ Summarize key takeaways for readers.`,
           </div>
 
           {/* Form Tabs */}
-          <div className="flex items-center gap-1 overflow-x-auto pb-2 border-b border-slate-800 no-scrollbar">
+          <div className="flex items-center gap-1 overflow-x-auto pb-2 border-b border-neutral-200 dark:border-neutral-800 no-scrollbar">
             {[
               { id: 'content', label: 'Article Content' },
               { id: 'metadata', label: 'Metadata & Author' },
@@ -230,8 +230,8 @@ Summarize key takeaways for readers.`,
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   activeTab === tab.id
-                    ? 'bg-sky-600 text-white'
-                    : darkMode ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white'
+                    : darkMode ? 'text-neutral-400 hover:text-neutral-200' : 'text-neutral-600 hover:text-neutral-900'
                 }`}
               >
                 {tab.label}
@@ -250,7 +250,7 @@ Summarize key takeaways for readers.`,
                     value={editingBlog.title}
                     onChange={(e) => setEditingBlog({ ...editingBlog, title: e.target.value })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -261,7 +261,7 @@ Summarize key takeaways for readers.`,
                     value={editingBlog.slug}
                     onChange={(e) => setEditingBlog({ ...editingBlog, slug: e.target.value })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -274,7 +274,7 @@ Summarize key takeaways for readers.`,
                   value={editingBlog.subtitle || ''}
                   onChange={(e) => setEditingBlog({ ...editingBlog, subtitle: e.target.value })}
                   className={`w-full p-2.5 rounded-xl text-xs border ${
-                    darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                    darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                   }`}
                 />
               </div>
@@ -286,7 +286,7 @@ Summarize key takeaways for readers.`,
                   value={editingBlog.summary}
                   onChange={(e) => setEditingBlog({ ...editingBlog, summary: e.target.value })}
                   className={`w-full p-2.5 rounded-xl text-xs border ${
-                    darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                    darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                   }`}
                 />
               </div>
@@ -295,12 +295,12 @@ Summarize key takeaways for readers.`,
               <div>
                 <div className="flex items-center justify-between mb-1.5">
                   <label className="text-xs font-semibold">Rich Markdown Content</label>
-                  <div className="flex items-center gap-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
+                  <div className="flex items-center gap-1 bg-neutral-950 p-0.5 rounded-lg border border-neutral-200 dark:border-neutral-800">
                     <button
                       type="button"
                       onClick={() => setPreviewMarkdown(false)}
                       className={`px-2.5 py-0.5 rounded text-[11px] font-semibold cursor-pointer ${
-                        !previewMarkdown ? 'bg-sky-600 text-white' : 'text-slate-400'
+                        !previewMarkdown ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white' : 'text-neutral-400'
                       }`}
                     >
                       Editor
@@ -309,7 +309,7 @@ Summarize key takeaways for readers.`,
                       type="button"
                       onClick={() => setPreviewMarkdown(true)}
                       className={`px-2.5 py-0.5 rounded text-[11px] font-semibold cursor-pointer ${
-                        previewMarkdown ? 'bg-sky-600 text-white' : 'text-slate-400'
+                        previewMarkdown ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white' : 'text-neutral-400'
                       }`}
                     >
                       Live Preview
@@ -318,8 +318,8 @@ Summarize key takeaways for readers.`,
                 </div>
 
                 {previewMarkdown ? (
-                  <div className="p-4 rounded-2xl border border-slate-800 bg-slate-950 min-h-[280px] max-h-[400px] overflow-y-auto">
-                    <div className="markdown-body prose prose-invert text-xs text-slate-200">
+                  <div className="p-4 rounded-lg border border-neutral-200 dark:border-neutral-800 bg-neutral-950 min-h-[280px] max-h-[400px] overflow-y-auto">
+                    <div className="markdown-body prose prose-invert text-xs text-neutral-800 dark:text-neutral-200">
                       <Markdown>{editingBlog.content}</Markdown>
                     </div>
                   </div>
@@ -328,8 +328,8 @@ Summarize key takeaways for readers.`,
                     rows={12}
                     value={editingBlog.content}
                     onChange={(e) => setEditingBlog({ ...editingBlog, content: e.target.value })}
-                    className={`w-full p-3 rounded-2xl text-xs font-mono border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                    className={`w-full p-3 rounded-lg text-xs font-mono border ${
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 )}
@@ -348,7 +348,7 @@ Summarize key takeaways for readers.`,
                     value={editingBlog.category}
                     onChange={(e) => setEditingBlog({ ...editingBlog, category: e.target.value })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -358,7 +358,7 @@ Summarize key takeaways for readers.`,
                     value={editingBlog.status}
                     onChange={(e) => setEditingBlog({ ...editingBlog, status: e.target.value as any })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   >
                     <option value="published">Published</option>
@@ -373,13 +373,13 @@ Summarize key takeaways for readers.`,
                     value={editingBlog.publishDate}
                     onChange={(e) => setEditingBlog({ ...editingBlog, publishDate: e.target.value })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
               </div>
 
-              <div className={`p-4 rounded-2xl border space-y-2.5 ${darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+              <div className={`p-4 rounded-lg border space-y-2.5 ${darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'}`}>
                 <ImageUploader
                   label="আর্টিকেল কভার ছবি / Cover Image"
                   sublabel="ডিভাইস থেকে ফাইল নির্বাচন করুন অথবা ড্রপ করুন"
@@ -389,7 +389,7 @@ Summarize key takeaways for readers.`,
                   aspectRatio="wide"
                 />
                 <div>
-                  <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                  <label className="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 mb-1">
                     কভার ছবি Alt Text (Google SEO ও স্ক্রিন রিডার)
                   </label>
                   <input
@@ -398,7 +398,7 @@ Summarize key takeaways for readers.`,
                     value={editingBlog.coverImageAlt || ''}
                     onChange={(e) => setEditingBlog({ ...editingBlog, coverImageAlt: e.target.value })}
                     className={`w-full p-2 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-white border-neutral-200 text-neutral-900'
                     }`}
                   />
                 </div>
@@ -420,7 +420,7 @@ Summarize key takeaways for readers.`,
                 />
               </div>
 
-              <div className="pt-2 border-t border-slate-800 grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="pt-2 border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-xs font-semibold mb-1">Author Name</label>
                   <input
@@ -428,7 +428,7 @@ Summarize key takeaways for readers.`,
                     value={editingBlog.authorName}
                     onChange={(e) => setEditingBlog({ ...editingBlog, authorName: e.target.value })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -439,7 +439,7 @@ Summarize key takeaways for readers.`,
                     value={editingBlog.authorRole || ''}
                     onChange={(e) => setEditingBlog({ ...editingBlog, authorRole: e.target.value })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -450,7 +450,7 @@ Summarize key takeaways for readers.`,
                     value={editingBlog.readTimeMinutes || 5}
                     onChange={(e) => setEditingBlog({ ...editingBlog, readTimeMinutes: Number(e.target.value) })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -462,7 +462,7 @@ Summarize key takeaways for readers.`,
                   id="featured-blog-check"
                   checked={editingBlog.featured}
                   onChange={(e) => setEditingBlog({ ...editingBlog, featured: e.target.checked })}
-                  className="rounded text-sky-600 focus:ring-sky-500 w-4 h-4 cursor-pointer"
+                  className="rounded text-neutral-700 dark:text-neutral-300 focus:ring-0 w-4 h-4 cursor-pointer"
                 />
                 <label htmlFor="featured-blog-check" className="text-xs font-semibold cursor-pointer">
                   Featured Top Hero Article
@@ -475,7 +475,7 @@ Summarize key takeaways for readers.`,
           {activeTab === 'gallery' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-400">Supplementary Architecture Diagrams</span>
+                <span className="text-xs font-bold text-neutral-500 dark:text-neutral-400">Supplementary Architecture Diagrams</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -490,7 +490,7 @@ Summarize key takeaways for readers.`,
                       galleryImages: [...(editingBlog.galleryImages || []), newImg],
                     });
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-sky-600/20 text-sky-400 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800/70 text-neutral-700 dark:text-neutral-300 text-xs font-semibold flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Diagram</span>
@@ -499,9 +499,9 @@ Summarize key takeaways for readers.`,
 
               <div className="space-y-2">
                 {(editingBlog.galleryImages || []).map((img, idx) => (
-                  <div key={img.id} className="p-3 rounded-2xl border border-slate-800 space-y-2 bg-slate-950/40">
+                  <div key={img.id} className="p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 space-y-2 bg-neutral-950/40">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-sky-400">Diagram #{idx + 1}</span>
+                      <span className="text-xs font-bold text-neutral-700 dark:text-neutral-300">Diagram #{idx + 1}</span>
                       <button
                         type="button"
                         onClick={() => {
@@ -530,7 +530,7 @@ Summarize key takeaways for readers.`,
                       />
                     </div>
                     <div>
-                      <label className="block text-[10px] text-slate-400">Caption / Description</label>
+                      <label className="block text-[10px] text-neutral-500 dark:text-neutral-400">Caption / Description</label>
                       <input
                         type="text"
                         value={img.caption || ''}
@@ -539,7 +539,7 @@ Summarize key takeaways for readers.`,
                           updated[idx].caption = e.target.value;
                           setEditingBlog({ ...editingBlog, galleryImages: updated });
                         }}
-                        className="w-full p-1.5 rounded-lg text-xs bg-slate-950 border border-slate-800 text-white"
+                        className="w-full p-1.5 rounded-lg text-xs bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-white"
                       />
                     </div>
                   </div>
@@ -560,7 +560,7 @@ Summarize key takeaways for readers.`,
                     onChange={(e) => setEditingBlog({ ...editingBlog, seoTitle: e.target.value })}
                     placeholder="Custom Meta Title for search engine listings"
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -572,7 +572,7 @@ Summarize key takeaways for readers.`,
                     onChange={(e) => setEditingBlog({ ...editingBlog, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-_]/g, '-') })}
                     placeholder="e.g. distributed-cloud-architecture"
                     className={`w-full p-2.5 rounded-xl text-xs border font-mono ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-sky-400' : 'bg-slate-50 border-slate-200 text-sky-600'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-neutral-700 dark:text-neutral-300' : 'bg-neutral-50 border-neutral-200 text-neutral-700 dark:text-neutral-300'
                     }`}
                   />
                 </div>
@@ -586,7 +586,7 @@ Summarize key takeaways for readers.`,
                   onChange={(e) => setEditingBlog({ ...editingBlog, seoDescription: e.target.value })}
                   placeholder="Meta description (150-160 characters)"
                   className={`w-full p-2.5 rounded-xl text-xs border ${
-                    darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                    darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                   }`}
                 />
               </div>
@@ -607,7 +607,7 @@ Summarize key takeaways for readers.`,
                 />
               </div>
 
-              <div className={`p-4 rounded-2xl border ${darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+              <div className={`p-4 rounded-lg border ${darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'}`}>
                 <ImageUploader
                   label="সোশ্যাল শেয়ার ইমেজ / Open Graph Share Image"
                   sublabel="এই আর্টিকেলের লিংক শেয়ার করার সময় যে প্রিভিউ ছবি দেখাবে"
@@ -627,8 +627,8 @@ Summarize key takeaways for readers.`,
           {blogs.map((b) => (
             <div
               key={b.id}
-              className={`p-4 rounded-2xl border flex items-center justify-between gap-4 transition-all ${
-                darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+              className={`p-4 rounded-lg border flex items-center justify-between gap-4 transition-all ${
+                darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
               }`}
             >
               <div className="flex items-center gap-3.5 min-w-0">
@@ -636,13 +636,13 @@ Summarize key takeaways for readers.`,
                   src={b.coverImageUrl}
                   alt={b.title}
                   referrerPolicy="no-referrer"
-                  className="w-14 h-14 rounded-xl object-cover bg-slate-950 shrink-0 border border-slate-800"
+                  className="w-14 h-14 rounded-xl object-cover bg-neutral-950 shrink-0 border border-neutral-200 dark:border-neutral-800"
                 />
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
                     <h4 className="text-sm font-bold truncate">{b.title}</h4>
                     {b.featured && (
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/10 text-sky-400 border border-sky-500/20 shrink-0">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-neutral-100 dark:bg-neutral-800/70 text-neutral-700 dark:text-neutral-300 border border-neutral-300 dark:border-neutral-700 shrink-0">
                         Featured
                       </span>
                     )}
@@ -654,12 +654,12 @@ Summarize key takeaways for readers.`,
                       {b.status || 'published'}
                     </span>
                   </div>
-                  <div className="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
+                  <div className="text-xs text-neutral-500 dark:text-neutral-400 flex items-center gap-2 mt-0.5">
                     <span>{b.category}</span>
                     <span>•</span>
                     <span>{b.readTimeMinutes || 5} min read</span>
                     <span>•</span>
-                    <span className="font-mono text-sky-400">{b.views || 250} views</span>
+                    <span className="font-mono text-neutral-700 dark:text-neutral-300">{b.views || 250} views</span>
                   </div>
                 </div>
               </div>
@@ -671,8 +671,8 @@ Summarize key takeaways for readers.`,
                   title={b.featured ? 'Remove from Featured' : 'Mark as Featured'}
                   className={`p-2 rounded-xl border text-xs cursor-pointer ${
                     b.featured 
-                      ? 'bg-sky-500/10 border-sky-500/30 text-sky-400' 
-                      : darkMode ? 'bg-slate-950 border-slate-800 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-600'
+                      ? 'bg-neutral-100 dark:bg-neutral-800/70 border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300' 
+                      : darkMode ? 'bg-neutral-950 border-neutral-800 text-neutral-400' : 'bg-neutral-100 border-neutral-200 text-neutral-600'
                   }`}
                 >
                   <Star className="w-3.5 h-3.5" fill={b.featured ? 'currentColor' : 'none'} />
@@ -681,8 +681,8 @@ Summarize key takeaways for readers.`,
                 <button
                   type="button"
                   onClick={() => { setEditingBlog(b); setIsCreating(false); setActiveTab('content'); }}
-                  className={`p-2 rounded-xl border text-xs font-semibold flex items-center gap-1 text-sky-400 cursor-pointer ${
-                    darkMode ? 'bg-slate-950 border-slate-800 hover:border-sky-500/40' : 'bg-slate-100 border-slate-200 hover:bg-slate-200'
+                  className={`p-2 rounded-xl border text-xs font-semibold flex items-center gap-1 text-neutral-700 dark:text-neutral-300 cursor-pointer ${
+                    darkMode ? 'bg-neutral-950 border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600' : 'bg-neutral-100 border-neutral-200 hover:bg-neutral-200'
                   }`}
                   title="Edit Article"
                 >
@@ -693,7 +693,7 @@ Summarize key takeaways for readers.`,
                 <button
                   type="button"
                   onClick={() => handleDeleteBlog(b.id)}
-                  className="p-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                  className="p-2 rounded-xl text-neutral-500 dark:text-neutral-400 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
                   title="Delete Article"
                 >
                   <Trash2 className="w-3.5 h-3.5" />

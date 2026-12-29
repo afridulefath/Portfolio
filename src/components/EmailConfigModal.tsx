@@ -65,25 +65,25 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-neutral-950/80 backdrop-blur-md animate-fade-in overflow-y-auto">
       <div 
-        className={`w-full max-w-2xl rounded-3xl border shadow-2xl overflow-hidden my-6 transition-all ${
-          darkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+        className={`w-full max-w-2xl rounded-xl border overflow-hidden my-6 transition-all ${
+          darkMode ? 'bg-neutral-900 border-neutral-800 text-white' : 'bg-white border-neutral-200 text-neutral-900'
         }`}
       >
         {/* Modal Header */}
         <div className={`p-5 sm:p-6 border-b flex items-center justify-between gap-4 ${
-          darkMode ? 'border-slate-800 bg-slate-900/80' : 'border-slate-100 bg-slate-50/80'
+          darkMode ? 'border-neutral-800 bg-neutral-900/80' : 'border-neutral-100 bg-neutral-50/80'
         }`}>
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-600/15 text-indigo-400 flex items-center justify-center border border-indigo-500/20">
+            <div className="w-10 h-10 rounded-lg bg-neutral-100 dark:bg-neutral-800/70 text-neutral-700 dark:text-neutral-300 flex items-center justify-center border border-neutral-300 dark:border-neutral-700">
               <Mail className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-lg font-bold flex items-center gap-2">
                 <span>Gmail SMTP ও ইমেইল রিপ্লাই কনফিগারেশন</span>
               </h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
                 Gmail App Password এবং Supabase ডাটাবেজ স্ট্যাটাস সিঙ্ক সেটিংস
               </p>
             </div>
@@ -92,7 +92,7 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl border border-slate-700/60 bg-slate-800/60 text-slate-300 hover:text-white hover:border-slate-600 transition-colors cursor-pointer"
+            className="p-2 rounded-xl border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:text-white hover:border-neutral-600 transition-colors cursor-pointer"
             title="বন্ধ করুন"
           >
             <X className="w-4 h-4" />
@@ -102,15 +102,15 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
         {/* Server & Supabase Status Banner */}
         {serverStatus && (
           <div className={`px-6 py-3 border-b text-xs flex items-center justify-between flex-wrap gap-2 ${
-            darkMode ? 'bg-slate-950/60 border-slate-800 text-slate-400' : 'bg-slate-100/70 border-slate-200 text-slate-600'
+            darkMode ? 'bg-neutral-950/60 border-neutral-800 text-neutral-400' : 'bg-neutral-100/70 border-neutral-200 text-neutral-600'
           }`}>
             <span className="flex items-center gap-2">
-              <span className={`w-2 h-2 rounded-full ${serverStatus.hasGmail ? 'bg-emerald-500 animate-pulse' : 'bg-amber-400'}`} />
+              <span className={`w-2 h-2 rounded-full ${serverStatus.hasGmail ? 'bg-emerald-500' : 'bg-amber-400'}`} />
               <span>
                 Gmail SMTP: <strong>{serverStatus.hasGmail ? `Ready (${serverStatus.gmailUser || 'Active'})` : 'Credentials via UI / Env'}</strong>
               </span>
             </span>
-            <span className="flex items-center gap-1.5 text-indigo-400">
+            <span className="flex items-center gap-1.5 text-neutral-700 dark:text-neutral-300">
               <Database className="w-3.5 h-3.5" />
               <span>Supabase Sync: Active</span>
             </span>
@@ -129,53 +129,53 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
           
           {/* Provider Selector: Gmail SMTP vs Custom SMTP */}
           <div className="space-y-2">
-            <label className="block text-xs font-bold uppercase tracking-wider text-slate-400">
+            <label className="block text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
               Email Dispatch Engine (সার্ভার প্রোটোকল)
             </label>
             <div className="grid grid-cols-2 gap-3">
               <button
                 type="button"
                 onClick={() => setConfig({ ...config, provider: 'gmail' })}
-                className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                className={`p-3.5 rounded-lg border text-left transition-all cursor-pointer ${
                   config.provider === 'gmail' || !config.provider
-                    ? 'border-indigo-500 bg-indigo-500/15 text-indigo-400 font-bold shadow-xs'
-                    : darkMode ? 'bg-slate-800/40 border-slate-700/60 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'
+                    ? 'border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800/70 text-neutral-700 dark:text-neutral-300 font-bold'
+                    : darkMode ? 'bg-neutral-800/40 border-neutral-700/60 text-neutral-300' : 'bg-neutral-50 border-neutral-200 text-neutral-700'
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <Mail className="w-4 h-4 text-red-400" />
                   <span className="text-xs font-bold">Gmail SMTP (App Password)</span>
                 </div>
-                <p className="text-[10px] text-slate-400 mt-1">Google একাউন্টের ১৬ অক্ষরের অ্যাপ পাসওয়ার্ড দিয়ে নিরাপদ ডেলিভারি</p>
+                <p className="text-[10px] text-neutral-500 dark:text-neutral-400 mt-1">Google একাউন্টের ১৬ অক্ষরের অ্যাপ পাসওয়ার্ড দিয়ে নিরাপদ ডেলিভারি</p>
               </button>
 
               <button
                 type="button"
                 onClick={() => setConfig({ ...config, provider: 'smtp' })}
-                className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                className={`p-3.5 rounded-lg border text-left transition-all cursor-pointer ${
                   config.provider === 'smtp'
-                    ? 'border-indigo-500 bg-indigo-500/15 text-indigo-400 font-bold shadow-xs'
-                    : darkMode ? 'bg-slate-800/40 border-slate-700/60 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'
+                    ? 'border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-800/70 text-neutral-700 dark:text-neutral-300 font-bold'
+                    : darkMode ? 'bg-neutral-800/40 border-neutral-700/60 text-neutral-300' : 'bg-neutral-50 border-neutral-200 text-neutral-700'
                 }`}
               >
                 <div className="flex items-center gap-2">
                   <Server className="w-4 h-4 text-emerald-400" />
                   <span className="text-xs font-bold">Custom SMTP Server</span>
                 </div>
-                <p className="text-[10px] text-slate-400 mt-1">কাস্টম হোস্ট, পোর্ট ও SSL/TLS মেইল সার্ভার কনফিগারেশন</p>
+                <p className="text-[10px] text-neutral-500 dark:text-neutral-400 mt-1">কাস্টম হোস্ট, পোর্ট ও SSL/TLS মেইল সার্ভার কনফিগারেশন</p>
               </button>
             </div>
           </div>
 
           {/* Gmail SMTP Settings */}
           {(config.provider === 'gmail' || !config.provider) && (
-            <div className={`p-4 rounded-2xl border space-y-4 ${
-              darkMode ? 'bg-slate-950/40 border-slate-800' : 'bg-slate-50 border-slate-200'
+            <div className={`p-4 rounded-lg border space-y-4 ${
+              darkMode ? 'bg-neutral-950/40 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
             }`}>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Lock className="w-4 h-4 text-indigo-400" />
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                  <Lock className="w-4 h-4 text-neutral-700 dark:text-neutral-300" />
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
                     Gmail Credentials (Google App Password)
                   </h4>
                 </div>
@@ -183,7 +183,7 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
                   href="https://myaccount.google.com/apppasswords"
                   target="_blank"
                   rel="noreferrer"
-                  className="text-[11px] text-indigo-400 hover:underline flex items-center gap-1"
+                  className="text-[11px] text-neutral-700 dark:text-neutral-300 hover:underline flex items-center gap-1"
                 >
                   <span>Generate App Password</span>
                   <ExternalLink className="w-3 h-3" />
@@ -192,22 +192,22 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
 
               {/* Instructions Box */}
               <div className={`p-3 rounded-xl border text-[11px] leading-relaxed space-y-1 ${
-                darkMode ? 'bg-indigo-950/20 border-indigo-500/20 text-indigo-200' : 'bg-indigo-50 border-indigo-100 text-indigo-900'
+                darkMode ? 'bg-neutral-100 dark:bg-neutral-800/70 border-neutral-300 dark:border-neutral-700 text-neutral-700 dark:text-neutral-300' : 'bg-neutral-100 dark:bg-neutral-800 border-indigo-100 text-indigo-900'
               }`}>
                 <p className="font-bold flex items-center gap-1">
                   <HelpCircle className="w-3.5 h-3.5" />
                   <span>Google App Password তৈরির সহজ ধাপ:</span>
                 </p>
-                <ol className="list-decimal list-inside space-y-0.5 text-slate-400 pl-1">
+                <ol className="list-decimal list-inside space-y-0.5 text-neutral-500 dark:text-neutral-400 pl-1">
                   <li>Google Account-এ <strong>2-Step Verification</strong> চালু করুন।</li>
-                  <li><a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noreferrer" className="text-indigo-400 underline">myaccount.google.com/apppasswords</a> এ যান।</li>
+                  <li><a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noreferrer" className="text-neutral-700 dark:text-neutral-300 underline">myaccount.google.com/apppasswords</a> এ যান।</li>
                   <li>একটি অ্যাপ নাম দিন (যেমন: "Portfolio Reply") এবং তৈরি হওয়া <strong>১৬ অক্ষরের পাসওয়ার্ডটি</strong> নিচে বসান।</li>
                 </ol>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-[11px] font-semibold text-slate-400">
+                  <label className="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
                     Gmail User (আপনার জিমেইল এড্রেস)
                   </label>
                   <input
@@ -216,13 +216,13 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
                     value={config.gmailUser || ''}
                     onChange={(e) => setConfig({ ...config, gmailUser: e.target.value })}
                     className={`w-full px-3 py-2 rounded-xl text-xs border outline-none font-mono ${
-                      darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                      darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                     }`}
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-[11px] font-semibold text-slate-400">
+                  <label className="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
                     Gmail App Password (১৬ অক্ষরের পাসওয়ার্ড)
                   </label>
                   <input
@@ -231,7 +231,7 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
                     value={config.gmailAppPassword || ''}
                     onChange={(e) => setConfig({ ...config, gmailAppPassword: e.target.value })}
                     className={`w-full px-3 py-2 rounded-xl text-xs border outline-none font-mono ${
-                      darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                      darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                     }`}
                   />
                 </div>
@@ -241,19 +241,19 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
 
           {/* Custom SMTP Settings */}
           {config.provider === 'smtp' && (
-            <div className={`p-4 rounded-2xl border space-y-3 ${
-              darkMode ? 'bg-slate-950/40 border-slate-800' : 'bg-slate-50 border-slate-200'
+            <div className={`p-4 rounded-lg border space-y-3 ${
+              darkMode ? 'bg-neutral-950/40 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
             }`}>
               <div className="flex items-center gap-2">
                 <Server className="w-4 h-4 text-emerald-400" />
-                <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-700 dark:text-neutral-300">
                   Custom SMTP Server Configuration
                 </h4>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="space-y-1 sm:col-span-2">
-                  <label className="block text-[11px] font-semibold text-slate-400">
+                  <label className="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
                     SMTP Host
                   </label>
                   <input
@@ -262,13 +262,13 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
                     value={config.smtpHost || ''}
                     onChange={(e) => setConfig({ ...config, smtpHost: e.target.value })}
                     className={`w-full px-3 py-2 rounded-xl text-xs border outline-none font-mono ${
-                      darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                      darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                     }`}
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-[11px] font-semibold text-slate-400">
+                  <label className="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
                     Port (587 / 465)
                   </label>
                   <input
@@ -277,7 +277,7 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
                     value={config.smtpPort || 587}
                     onChange={(e) => setConfig({ ...config, smtpPort: parseInt(e.target.value) || 587 })}
                     className={`w-full px-3 py-2 rounded-xl text-xs border outline-none font-mono ${
-                      darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                      darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                     }`}
                   />
                 </div>
@@ -285,7 +285,7 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-[11px] font-semibold text-slate-400">
+                  <label className="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
                     SMTP Username / Email
                   </label>
                   <input
@@ -294,13 +294,13 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
                     value={config.smtpUser || ''}
                     onChange={(e) => setConfig({ ...config, smtpUser: e.target.value })}
                     className={`w-full px-3 py-2 rounded-xl text-xs border outline-none font-mono ${
-                      darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                      darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                     }`}
                   />
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-[11px] font-semibold text-slate-400">
+                  <label className="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400">
                     SMTP Password
                   </label>
                   <input
@@ -309,7 +309,7 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
                     value={config.smtpPass || ''}
                     onChange={(e) => setConfig({ ...config, smtpPass: e.target.value })}
                     className={`w-full px-3 py-2 rounded-xl text-xs border outline-none font-mono ${
-                      darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                      darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                     }`}
                   />
                 </div>
@@ -321,7 +321,7 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
           <div className="space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div className="space-y-1">
-                <label className="block text-xs font-semibold text-slate-400">
+                <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                   Default Sender Display Name
                 </label>
                 <input
@@ -330,13 +330,13 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
                   value={config.defaultSenderName || config.gmailFromName || ''}
                   onChange={(e) => setConfig({ ...config, defaultSenderName: e.target.value, gmailFromName: e.target.value })}
                   className={`w-full px-3 py-2.5 rounded-xl text-xs border outline-none ${
-                    darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                    darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                   }`}
                 />
               </div>
 
               <div className="space-y-1">
-                <label className="block text-xs font-semibold text-slate-400">
+                <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                   Default Sender Email Address
                 </label>
                 <input
@@ -345,14 +345,14 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
                   value={config.gmailUser || config.smtpFrom || ''}
                   onChange={(e) => setConfig({ ...config, gmailUser: e.target.value, smtpFrom: e.target.value })}
                   className={`w-full px-3 py-2.5 rounded-xl text-xs border outline-none font-mono ${
-                    darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                    darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                   }`}
                 />
               </div>
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-semibold text-slate-400">
+              <label className="block text-xs font-semibold text-neutral-500 dark:text-neutral-400">
                 Default Email Signature (স্বয়ংক্রিয় স্বাক্ষর)
               </label>
               <textarea
@@ -361,25 +361,25 @@ export const EmailConfigModal: React.FC<EmailConfigModalProps> = ({
                 value={config.defaultSignature || ''}
                 onChange={(e) => setConfig({ ...config, defaultSignature: e.target.value })}
                 className={`w-full p-3 rounded-xl text-xs border outline-none resize-none ${
-                  darkMode ? 'bg-slate-900 border-slate-700 text-white' : 'bg-white border-slate-300 text-slate-900'
+                  darkMode ? 'bg-neutral-900 border-neutral-700 text-white' : 'bg-white border-neutral-300 text-neutral-900'
                 }`}
               />
             </div>
           </div>
 
           {/* Action Buttons */}
-          <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800/60">
+          <div className="flex items-center justify-end gap-3 pt-4 border-t border-neutral-200 dark:border-neutral-800">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2.5 rounded-xl text-xs font-semibold border border-slate-700 bg-slate-800/60 text-slate-300 hover:text-white transition-colors cursor-pointer"
+              className="px-4 py-2.5 rounded-xl text-xs font-semibold border border-neutral-300 dark:border-neutral-700 bg-neutral-100 dark:bg-neutral-900 text-neutral-700 dark:text-neutral-300 hover:text-white transition-colors cursor-pointer"
             >
               বন্ধ করুন / Cancel
             </button>
 
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md shadow-indigo-600/30 transition-all flex items-center gap-2 cursor-pointer"
+              className="px-6 py-2.5 rounded-xl text-xs font-bold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 transition-all flex items-center gap-2 cursor-pointer"
             >
               <Save className="w-3.5 h-3.5" />
               <span>সেটিংস সংরক্ষণ করুন (Save Settings)</span>

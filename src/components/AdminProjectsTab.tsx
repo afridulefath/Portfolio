@@ -124,10 +124,10 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h3 className="text-xl font-bold flex items-center gap-2">
-            <Briefcase className="w-5 h-5 text-indigo-400" />
+            <Briefcase className="w-5 h-5 text-neutral-700 dark:text-neutral-300" />
             <span>Projects & Portfolio Management</span>
           </h3>
-          <p className="text-xs text-slate-400 mt-0.5">
+          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
             Create and edit rich case studies, technical stack tags, metrics, and before/after comparisons.
           </p>
         </div>
@@ -136,7 +136,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
           <button
             type="button"
             onClick={handleStartCreate}
-            className="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/20 flex items-center gap-2 transition-all cursor-pointer"
+            className="px-4 py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 flex items-center gap-2 transition-all cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             <span>Add New Project</span>
@@ -146,13 +146,13 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
 
       {/* EDITING FORM */}
       {editingProject ? (
-        <div className={`p-6 rounded-3xl border ${
-          darkMode ? 'bg-slate-900/90 border-slate-800' : 'bg-white border-slate-200 shadow-md'
+        <div className={`p-6 rounded-xl border ${
+          darkMode ? 'bg-neutral-900/90 border-neutral-800' : 'bg-white border-neutral-200'
         } space-y-6`}>
           
-          <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+          <div className="flex items-center justify-between pb-4 border-b border-neutral-200 dark:border-neutral-800">
             <div>
-              <span className="text-xs font-bold text-indigo-400 uppercase tracking-wider">
+              <span className="text-xs font-bold text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
                 {isCreating ? 'Create New Project' : 'Editing Project'}
               </span>
               <h4 className="text-lg font-bold">{editingProject.title || 'Untitled Project'}</h4>
@@ -163,7 +163,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                 type="button"
                 onClick={() => { setEditingProject(null); setIsCreating(false); }}
                 className={`px-3 py-1.5 rounded-xl border text-xs font-semibold ${
-                  darkMode ? 'bg-slate-950 border-slate-800 text-slate-400 hover:text-white' : 'bg-slate-100 border-slate-200'
+                  darkMode ? 'bg-neutral-950 border-neutral-800 text-neutral-400 hover:text-white' : 'bg-neutral-100 border-neutral-200'
                 } cursor-pointer`}
               >
                 Cancel
@@ -171,7 +171,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
               <button
                 type="button"
                 onClick={handleSaveProject}
-                className="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 shadow-xs cursor-pointer"
+                className="px-4 py-1.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 text-xs font-bold flex items-center gap-1.5 cursor-pointer"
               >
                 <Save className="w-3.5 h-3.5" />
                 <span>Save Project</span>
@@ -180,7 +180,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
           </div>
 
           {/* Form Tabs */}
-          <div className="flex items-center gap-1 overflow-x-auto pb-2 border-b border-slate-800 no-scrollbar">
+          <div className="flex items-center gap-1 overflow-x-auto pb-2 border-b border-neutral-200 dark:border-neutral-800 no-scrollbar">
             {[
               { id: 'basic', label: 'Basic Info' },
               { id: 'role', label: 'Role & Client' },
@@ -197,8 +197,8 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                 onClick={() => setActiveSection(tab.id as any)}
                 className={`px-3 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ${
                   activeSection === tab.id
-                    ? 'bg-indigo-600 text-white'
-                    : darkMode ? 'text-slate-400 hover:text-slate-200' : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white'
+                    : darkMode ? 'text-neutral-400 hover:text-neutral-200' : 'text-neutral-600 hover:text-neutral-900'
                 }`}
               >
                 {tab.label}
@@ -217,7 +217,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     value={editingProject.title}
                     onChange={(e) => setEditingProject({ ...editingProject, title: e.target.value })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -228,7 +228,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     value={editingProject.slug}
                     onChange={(e) => setEditingProject({ ...editingProject, slug: e.target.value })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -241,7 +241,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                   value={editingProject.subtitle || ''}
                   onChange={(e) => setEditingProject({ ...editingProject, subtitle: e.target.value })}
                   className={`w-full p-2.5 rounded-xl text-xs border ${
-                    darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                    darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                   }`}
                 />
               </div>
@@ -255,7 +255,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     onChange={(e) => setEditingProject({ ...editingProject, category: e.target.value })}
                     placeholder="e.g. Cloud Architecture, AI & Full Stack"
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -265,7 +265,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     value={editingProject.status}
                     onChange={(e) => setEditingProject({ ...editingProject, status: e.target.value as any })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   >
                     <option value="Completed">Completed</option>
@@ -282,14 +282,14 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     onChange={(e) => setEditingProject({ ...editingProject, duration: e.target.value })}
                     placeholder="e.g. 4 Months (2024)"
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className={`p-4 rounded-2xl border space-y-2.5 ${darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+                <div className={`p-4 rounded-lg border space-y-2.5 ${darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'}`}>
                   <ImageUploader
                     label="প্রজেক্ট থাম্বনেইল ছবি / Thumbnail Image"
                     sublabel="কার্ডে প্রদর্শনের জন্য ডিভাইস থেকে ছবি আপলোড করুন"
@@ -299,7 +299,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     aspectRatio="video"
                   />
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                    <label className="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 mb-1">
                       ছবি Alt Text (Google SEO ও স্ক্রিন রিডার)
                     </label>
                     <input
@@ -308,12 +308,12 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                       value={editingProject.thumbnailAlt || ''}
                       onChange={(e) => setEditingProject({ ...editingProject, thumbnailAlt: e.target.value })}
                       className={`w-full p-2 rounded-xl text-xs border ${
-                        darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+                        darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-white border-neutral-200 text-neutral-900'
                       }`}
                     />
                   </div>
                 </div>
-                <div className={`p-4 rounded-2xl border space-y-2.5 ${darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+                <div className={`p-4 rounded-lg border space-y-2.5 ${darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'}`}>
                   <ImageUploader
                     label="ব্যানার ছবি / Banner Image (Detail View)"
                     sublabel="ডিটেইল ভিউর হেডারের জন্য ডিভাইস থেকে ছবি আপলোড করুন"
@@ -323,7 +323,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     aspectRatio="wide"
                   />
                   <div>
-                    <label className="block text-[11px] font-semibold text-slate-400 mb-1">
+                    <label className="block text-[11px] font-semibold text-neutral-500 dark:text-neutral-400 mb-1">
                       ব্যানার Alt Text (Google SEO ও স্ক্রিন রিডার)
                     </label>
                     <input
@@ -332,7 +332,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                       value={editingProject.bannerAlt || ''}
                       onChange={(e) => setEditingProject({ ...editingProject, bannerAlt: e.target.value })}
                       className={`w-full p-2 rounded-xl text-xs border ${
-                        darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
+                        darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-white border-neutral-200 text-neutral-900'
                       }`}
                     />
                   </div>
@@ -347,7 +347,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     value={editingProject.liveUrl || ''}
                     onChange={(e) => setEditingProject({ ...editingProject, liveUrl: e.target.value })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -358,7 +358,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     value={editingProject.githubUrl || ''}
                     onChange={(e) => setEditingProject({ ...editingProject, githubUrl: e.target.value })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -370,7 +370,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                   id="featured-check"
                   checked={editingProject.featured}
                   onChange={(e) => setEditingProject({ ...editingProject, featured: e.target.checked })}
-                  className="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer"
+                  className="rounded text-neutral-700 dark:text-neutral-300 focus:ring-0 w-4 h-4 cursor-pointer"
                 />
                 <label htmlFor="featured-check" className="text-xs font-semibold cursor-pointer">
                   Featured on Homepage & Showcase Top
@@ -390,7 +390,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                   onChange={(e) => setEditingProject({ ...editingProject, myRole: e.target.value })}
                   placeholder="e.g. Lead Solutions Architect, Full Stack Developer"
                   className={`w-full p-2.5 rounded-xl text-xs border ${
-                    darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                    darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                   }`}
                 />
               </div>
@@ -405,13 +405,13 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     roleResponsibilities: e.target.value.split('\n').filter(Boolean),
                   })}
                   className={`w-full p-2.5 rounded-xl text-xs border ${
-                    darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                    darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                   }`}
                 />
               </div>
 
-              <div className="pt-2 border-t border-slate-800">
-                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-3">
+              <div className="pt-2 border-t border-neutral-200 dark:border-neutral-800">
+                <span className="text-xs font-bold text-neutral-500 dark:text-neutral-400 uppercase tracking-wider block mb-3">
                   Client Information
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -425,7 +425,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                         client: { ...editingProject.client, name: e.target.value },
                       })}
                       className={`w-full p-2.5 rounded-xl text-xs border ${
-                        darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                        darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                       }`}
                     />
                   </div>
@@ -439,7 +439,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                         client: { ...editingProject.client, company: e.target.value },
                       })}
                       className={`w-full p-2.5 rounded-xl text-xs border ${
-                        darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                        darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                       }`}
                     />
                   </div>
@@ -458,7 +458,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                   value={editingProject.summary}
                   onChange={(e) => setEditingProject({ ...editingProject, summary: e.target.value })}
                   className={`w-full p-2.5 rounded-xl text-xs border ${
-                    darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                    darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                   }`}
                 />
               </div>
@@ -473,7 +473,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     objectives: e.target.value.split('\n').filter(Boolean),
                   })}
                   className={`w-full p-2.5 rounded-xl text-xs border ${
-                    darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                    darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                   }`}
                 />
               </div>
@@ -489,7 +489,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                       challenges: e.target.value.split('\n').filter(Boolean),
                     })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -503,7 +503,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                       solutions: e.target.value.split('\n').filter(Boolean),
                     })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -515,7 +515,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
           {activeSection === 'tech' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-400">Tech Stack Tags</span>
+                <span className="text-xs font-bold text-neutral-500 dark:text-neutral-400">Tech Stack Tags</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -525,7 +525,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                       technologies: [...(editingProject.technologies || []), newTech],
                     });
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-indigo-600/20 text-indigo-400 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800/70 text-neutral-700 dark:text-neutral-300 text-xs font-semibold flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Tech</span>
@@ -545,7 +545,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                       }}
                       placeholder="Tech name (e.g. Next.js, Redis)"
                       className={`flex-1 p-2 rounded-xl text-xs border ${
-                        darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                        darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                       }`}
                     />
                     <input
@@ -558,7 +558,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                       }}
                       placeholder="Category (e.g. Database)"
                       className={`w-32 p-2 rounded-xl text-xs border ${
-                        darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                        darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                       }`}
                     />
                     <button
@@ -569,7 +569,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                           technologies: editingProject.technologies.filter((_, i) => i !== idx),
                         });
                       }}
-                      className="p-2 text-slate-400 hover:text-red-400 cursor-pointer"
+                      className="p-2 text-neutral-500 dark:text-neutral-400 hover:text-red-400 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -583,7 +583,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
           {activeSection === 'metrics' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-400">Key Numeric Metrics & Statistics</span>
+                <span className="text-xs font-bold text-neutral-500 dark:text-neutral-400">Key Numeric Metrics & Statistics</span>
                 <button
                   type="button"
                   onClick={() => {
@@ -593,7 +593,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                       metrics: [...(editingProject.metrics || []), newM],
                     });
                   }}
-                  className="px-2.5 py-1 rounded-lg bg-indigo-600/20 text-indigo-400 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800/70 text-neutral-700 dark:text-neutral-300 text-xs font-semibold flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   <span>Add Metric</span>
@@ -613,7 +613,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                       }}
                       placeholder="Label (e.g. Latency Reduction)"
                       className={`flex-1 p-2 rounded-xl text-xs border ${
-                        darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                        darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                       }`}
                     />
                     <input
@@ -626,7 +626,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                       }}
                       placeholder="Value (e.g. 78%)"
                       className={`w-28 p-2 rounded-xl text-xs border font-mono ${
-                        darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                        darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                       }`}
                     />
                     <button
@@ -637,7 +637,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                           metrics: editingProject.metrics!.filter((_, i) => i !== idx),
                         });
                       }}
-                      className="p-2 text-slate-400 hover:text-red-400 cursor-pointer"
+                      className="p-2 text-neutral-500 dark:text-neutral-400 hover:text-red-400 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -651,7 +651,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
           {activeSection === 'gallery' && (
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-slate-400">Gallery Items & Before/After Comparison</span>
+                <span className="text-xs font-bold text-neutral-500 dark:text-neutral-400">Gallery Items & Before/After Comparison</span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
@@ -667,7 +667,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                         gallery: [...(editingProject.gallery || []), newG],
                       });
                     }}
-                    className="px-2.5 py-1 rounded-lg bg-indigo-600/20 text-indigo-400 text-xs font-semibold flex items-center gap-1 cursor-pointer"
+                    className="px-2.5 py-1 rounded-lg bg-neutral-100 dark:bg-neutral-800/70 text-neutral-700 dark:text-neutral-300 text-xs font-semibold flex items-center gap-1 cursor-pointer"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Image</span>
@@ -698,9 +698,9 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
 
               <div className="space-y-3">
                 {(editingProject.gallery || []).map((item, idx) => (
-                  <div key={item.id} className="p-3 rounded-2xl border border-slate-800 space-y-2 bg-slate-950/40">
+                  <div key={item.id} className="p-3 rounded-lg border border-neutral-200 dark:border-neutral-800 space-y-2 bg-neutral-950/40">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-bold text-indigo-400">
+                      <span className="text-xs font-bold text-neutral-700 dark:text-neutral-300">
                         {item.type === 'before_after' ? 'Before & After Slider' : `Image #${idx + 1}`}
                       </span>
                       <button
@@ -766,7 +766,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     )}
 
                     <div>
-                      <label className="block text-[10px] text-slate-400">Caption</label>
+                      <label className="block text-[10px] text-neutral-500 dark:text-neutral-400">Caption</label>
                       <input
                         type="text"
                         value={item.caption || ''}
@@ -775,7 +775,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                           updated[idx].caption = e.target.value;
                           setEditingProject({ ...editingProject, gallery: updated });
                         }}
-                        className="w-full p-1.5 rounded-lg text-xs bg-slate-950 border border-slate-800 text-white"
+                        className="w-full p-1.5 rounded-lg text-xs bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-white"
                       />
                     </div>
                   </div>
@@ -798,7 +798,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                       testimonial: { ...editingProject.testimonial, clientName: e.target.value, rating: editingProject.testimonial?.rating || 5, comment: editingProject.testimonial?.comment || '' },
                     })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -812,7 +812,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                       testimonial: { ...editingProject.testimonial!, clientRole: e.target.value },
                     })}
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -828,7 +828,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     testimonial: { ...editingProject.testimonial!, comment: e.target.value },
                   })}
                   className={`w-full p-2.5 rounded-xl text-xs border ${
-                    darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                    darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                   }`}
                 />
               </div>
@@ -847,7 +847,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     onChange={(e) => setEditingProject({ ...editingProject, seoTitle: e.target.value })}
                     placeholder="e.g. FinTech Architecture Case Study | Alex Vance"
                     className={`w-full p-2.5 rounded-xl text-xs border ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                     }`}
                   />
                 </div>
@@ -859,7 +859,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                     onChange={(e) => setEditingProject({ ...editingProject, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-_]/g, '-') })}
                     placeholder="e.g. enterprise-cloud-platform"
                     className={`w-full p-2.5 rounded-xl text-xs border font-mono ${
-                      darkMode ? 'bg-slate-950 border-slate-800 text-indigo-400' : 'bg-slate-50 border-slate-200 text-indigo-600'
+                      darkMode ? 'bg-neutral-950 border-neutral-800 text-neutral-700 dark:text-neutral-300' : 'bg-neutral-50 border-neutral-200 text-neutral-700 dark:text-neutral-300'
                     }`}
                   />
                 </div>
@@ -873,7 +873,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                   onChange={(e) => setEditingProject({ ...editingProject, seoDescription: e.target.value })}
                   placeholder="Search engine summary (150-160 characters)"
                   className={`w-full p-2.5 rounded-xl text-xs border ${
-                    darkMode ? 'bg-slate-950 border-slate-800 text-white' : 'bg-slate-50 border-slate-200'
+                    darkMode ? 'bg-neutral-950 border-neutral-800 text-white' : 'bg-neutral-50 border-neutral-200'
                   }`}
                 />
               </div>
@@ -894,7 +894,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                 />
               </div>
 
-              <div className={`p-4 rounded-2xl border ${darkMode ? 'bg-slate-900/60 border-slate-800' : 'bg-slate-50 border-slate-200'}`}>
+              <div className={`p-4 rounded-lg border ${darkMode ? 'bg-neutral-900/60 border-neutral-800' : 'bg-neutral-50 border-neutral-200'}`}>
                 <ImageUploader
                   label="সোশ্যাল শেয়ার ইমেজ / Open Graph Share Image"
                   sublabel="এই প্রজেক্টের লিংক ফেসবুকে বা লিঙ্কডইনে শেয়ার করার সময় যে ছবি প্রিভিউ হবে"
@@ -914,8 +914,8 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
           {projects.map((proj) => (
             <div
               key={proj.id}
-              className={`p-4 rounded-2xl border flex items-center justify-between gap-4 transition-all ${
-                darkMode ? 'bg-slate-900/80 border-slate-800' : 'bg-white border-slate-200 shadow-xs'
+              className={`p-4 rounded-lg border flex items-center justify-between gap-4 transition-all ${
+                darkMode ? 'bg-neutral-900/80 border-neutral-800' : 'bg-white border-neutral-200'
               }`}
             >
               <div className="flex items-center gap-3.5 min-w-0">
@@ -923,7 +923,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                   src={proj.thumbnailUrl}
                   alt={proj.title}
                   referrerPolicy="no-referrer"
-                  className="w-14 h-14 rounded-xl object-cover bg-slate-950 shrink-0 border border-slate-800"
+                  className="w-14 h-14 rounded-xl object-cover bg-neutral-950 shrink-0 border border-neutral-200 dark:border-neutral-800"
                 />
                 <div className="min-w-0">
                   <div className="flex items-center gap-2">
@@ -934,12 +934,12 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                       </span>
                     )}
                   </div>
-                  <div className="text-xs text-slate-400 flex items-center gap-2 mt-0.5">
+                  <div className="text-xs text-neutral-500 dark:text-neutral-400 flex items-center gap-2 mt-0.5">
                     <span>{proj.category}</span>
                     <span>•</span>
-                    <span>Role: <strong className="text-slate-300">{proj.myRole}</strong></span>
+                    <span>Role: <strong className="text-neutral-700 dark:text-neutral-300">{proj.myRole}</strong></span>
                     <span>•</span>
-                    <span className="font-mono text-indigo-400">{proj.views || 350} views</span>
+                    <span className="font-mono text-neutral-700 dark:text-neutral-300">{proj.views || 350} views</span>
                   </div>
                 </div>
               </div>
@@ -952,7 +952,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                   className={`p-2 rounded-xl border text-xs cursor-pointer ${
                     proj.featured 
                       ? 'bg-amber-500/10 border-amber-500/30 text-amber-400' 
-                      : darkMode ? 'bg-slate-950 border-slate-800 text-slate-400' : 'bg-slate-100 border-slate-200 text-slate-600'
+                      : darkMode ? 'bg-neutral-950 border-neutral-800 text-neutral-400' : 'bg-neutral-100 border-neutral-200 text-neutral-600'
                   }`}
                 >
                   <Star className="w-3.5 h-3.5" fill={proj.featured ? 'currentColor' : 'none'} />
@@ -961,8 +961,8 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                 <button
                   type="button"
                   onClick={() => { setEditingProject(proj); setIsCreating(false); setActiveSection('basic'); }}
-                  className={`p-2 rounded-xl border text-xs font-semibold flex items-center gap-1 text-indigo-400 cursor-pointer ${
-                    darkMode ? 'bg-slate-950 border-slate-800 hover:border-indigo-500/40' : 'bg-slate-100 border-slate-200 hover:bg-slate-200'
+                  className={`p-2 rounded-xl border text-xs font-semibold flex items-center gap-1 text-neutral-700 dark:text-neutral-300 cursor-pointer ${
+                    darkMode ? 'bg-neutral-950 border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600' : 'bg-neutral-100 border-neutral-200 hover:bg-neutral-200'
                   }`}
                   title="Edit Project"
                 >
@@ -973,7 +973,7 @@ export const AdminProjectsTab: React.FC<AdminProjectsTabProps> = ({
                 <button
                   type="button"
                   onClick={() => handleDeleteProject(proj.id)}
-                  className="p-2 rounded-xl text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
+                  className="p-2 rounded-xl text-neutral-500 dark:text-neutral-400 hover:text-red-400 hover:bg-red-500/10 transition-colors cursor-pointer"
                   title="Delete Project"
                 >
                   <Trash2 className="w-3.5 h-3.5" />

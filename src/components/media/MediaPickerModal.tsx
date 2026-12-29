@@ -46,21 +46,21 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-70 bg-black/85 backdrop-blur-md flex items-center justify-center p-2 sm:p-6 animate-fade-in">
-      <div className={`w-full max-w-5xl h-[88vh] rounded-3xl border flex flex-col overflow-hidden shadow-2xl ${
-        darkMode ? 'bg-slate-950 border-slate-800 text-slate-100' : 'bg-white border-slate-200 text-slate-900'
+      <div className={`w-full max-w-5xl h-[88vh] rounded-xl border flex flex-col overflow-hidden ${
+        darkMode ? 'bg-neutral-950 border-neutral-800 text-neutral-100' : 'bg-white border-neutral-200 text-neutral-900'
       }`}>
         
         {/* Header */}
         <div className={`px-6 py-4 border-b flex items-center justify-between shrink-0 ${
-          darkMode ? 'bg-slate-900 border-slate-800' : 'bg-slate-50 border-slate-200'
+          darkMode ? 'bg-neutral-900 border-neutral-800' : 'bg-neutral-50 border-neutral-200'
         }`}>
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-indigo-600 text-white shadow-md">
+            <div className="p-2 rounded-xl bg-neutral-900 dark:bg-white dark:text-neutral-900 text-white">
               <Layers className="w-5 h-5" />
             </div>
             <div>
               <h3 className="text-base font-bold">{title}</h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
                 Choose an existing media asset or upload directly to library
               </p>
             </div>
@@ -71,7 +71,7 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
               <button
                 type="button"
                 onClick={handleConfirm}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-md cursor-pointer transition-all"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 font-semibold text-xs cursor-pointer transition-all"
               >
                 <Check className="w-4 h-4" />
                 <span>Insert Selected ({selectedFile.name})</span>
@@ -80,7 +80,7 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl border border-slate-700 hover:bg-slate-800 text-slate-400 hover:text-white transition-colors cursor-pointer"
+              className="p-2 rounded-xl border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400 hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -100,24 +100,24 @@ export const MediaPickerModal: React.FC<MediaPickerModalProps> = ({
         {/* Footer */}
         {selectedFile && (
           <div className={`px-6 py-3 border-t flex items-center justify-between text-xs ${
-            darkMode ? 'bg-slate-900/90 border-slate-800 text-slate-300' : 'bg-slate-50 border-slate-200 text-slate-700'
+            darkMode ? 'bg-neutral-900/90 border-neutral-800 text-neutral-300' : 'bg-neutral-50 border-neutral-200 text-neutral-700'
           }`}>
             <div className="flex items-center gap-3 truncate">
-              <span className="font-semibold text-indigo-400">Selected:</span>
+              <span className="font-semibold text-neutral-700 dark:text-neutral-300">Selected:</span>
               <span className="truncate">{selectedFile.name}</span>
-              <span className="text-slate-500 font-mono text-[11px]">({selectedFile.fileType})</span>
+              <span className="text-neutral-500 font-mono text-[11px]">({selectedFile.fileType})</span>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 onClick={onClose}
-                className="px-3.5 py-1.5 rounded-lg border border-slate-700 hover:bg-slate-800 text-slate-400 text-xs"
+                className="px-3.5 py-1.5 rounded-lg border border-neutral-300 dark:border-neutral-700 hover:bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400 text-xs"
               >
                 Cancel
               </button>
               <button
                 onClick={handleConfirm}
-                className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs shadow-md"
+                className="px-4 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 text-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200 font-semibold text-xs"
               >
                 Use this Media
               </button>
