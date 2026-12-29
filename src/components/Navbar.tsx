@@ -1,12 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { 
-  Sun, 
-  Moon, 
-  Menu, 
-  X, 
-  ChevronRight
-} from 'lucide-react';
+import { Sun, Moon, Menu, X } from 'lucide-react';
 import { PortfolioData } from '../types/portfolio';
 
 interface NavbarProps {
@@ -38,70 +32,50 @@ export const Navbar: React.FC<NavbarProps> = ({
   ];
 
   const brandName = data.siteSettings.brandName || data.personal.fullName || 'Portfolio';
-  const brandSubtitle = data.siteSettings.brandSubtitle || 'Portfolio & CMS';
   const brandLogo = data.siteSettings.brandLogoUrl;
 
   return (
-    <header 
+    <header
       id="main-header"
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        darkMode 
-          ? 'bg-slate-950/85 backdrop-blur-md border-b border-slate-800 shadow-lg shadow-black/20' 
-          : 'bg-white/85 backdrop-blur-md border-b border-slate-200 shadow-sm'
-      }`}
+      className="fixed top-0 left-0 right-0 z-40 bg-white/90 dark:bg-neutral-950/90 backdrop-blur-md border-b border-neutral-200/80 dark:border-neutral-800/80 transition-colors duration-200"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-        {/* Brand with Direct Uploaded Logo Support */}
-        <Link 
+      <div className="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-6">
+        {/* Brand Zone */}
+        <Link
           id="brand-logo-link"
-          to="/" 
-          className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg p-1"
+          to="/"
+          className="flex items-center gap-2.5 text-neutral-900 dark:text-neutral-100 hover:opacity-75 transition-opacity whitespace-nowrap shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 rounded-sm"
         >
-          {brandLogo && !logoError ? (
-            <div className="w-10 h-10 rounded-xl overflow-hidden bg-slate-800/40 border border-slate-700/50 flex items-center justify-center shadow-md shadow-indigo-500/10 group-hover:scale-105 transition-transform duration-200">
-              <img 
-                src={brandLogo} 
-                alt={brandName}
-                className="w-full h-full object-contain p-0.5"
-                onError={() => setLogoError(true)}
-                referrerPolicy="no-referrer"
-              />
-            </div>
-          ) : (
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-sky-400 flex items-center justify-center text-white font-bold text-lg shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform duration-200">
-              {brandName.charAt(0)}
-            </div>
+          {brandLogo && !logoError && (
+            <img
+              src={brandLogo}
+              alt={brandName}
+              className="w-6 h-6 rounded object-contain"
+              onError={() => setLogoError(true)}
+              referrerPolicy="no-referrer"
+            />
           )}
-
-          <div className="flex flex-col">
-            <span className={`font-bold tracking-tight text-lg leading-tight transition-colors ${
-              darkMode ? 'text-slate-100 group-hover:text-indigo-400' : 'text-slate-900 group-hover:text-indigo-600'
-            }`}>
-              {brandName}
-            </span>
-            <span className={`text-xs font-medium ${darkMode ? 'text-slate-400' : 'text-slate-500'}`}>
-              {brandSubtitle}
-            </span>
-          </div>
+          <span className="font-semibold tracking-tight text-base">
+            {brandName}
+          </span>
         </Link>
 
-        {/* Desktop Multi-Page Route Navigation */}
-        <nav id="desktop-nav" className="hidden md:flex items-center gap-1 lg:gap-2">
+        {/* Navigation Links */}
+        <nav id="desktop-nav" className="hidden lg:flex items-center gap-5">
           {navLinks.map((link) => {
-            const isActive = location.pathname === link.path;
+            const isActive =
+              link.path === '/'
+                ? location.pathname === '/'
+                : location.pathname.startsWith(link.path);
             return (
               <Link
-                key={link.label}
+                key={link.key}
                 id={`nav-link-${link.label.toLowerCase()}`}
                 to={link.path}
-                className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-150 ${
+                className={`text-sm whitespace-nowrap shrink-0 py-1 transition-colors border-b ${
                   isActive
-                    ? darkMode
-                      ? 'text-indigo-400 bg-indigo-950/60 font-semibold shadow-xs'
-                      : 'text-indigo-600 bg-indigo-50 font-semibold shadow-xs'
-                    : darkMode
-                      ? 'text-slate-300 hover:text-white hover:bg-slate-800/60'
-                      : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+                    ? 'text-neutral-900 dark:text-neutral-100 font-medium border-neutral-900 dark:border-neutral-100'
+                    : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 border-transparent'
                 }`}
               >
                 {link.label}
@@ -110,69 +84,53 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
 
-        {/* Action Controls */}
-        <div className="flex items-center gap-2 sm:gap-3">
-          {/* Theme Toggle */}
+        {/* Actions */}
+        <div className="flex items-center gap-2 shrink-0">
           <button
             id="theme-toggle-btn"
             onClick={onToggleDarkMode}
             aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            className={`p-2.5 rounded-xl border transition-all duration-200 cursor-pointer ${
-              darkMode
-                ? 'border-slate-800 bg-slate-900 text-amber-300 hover:bg-slate-800 hover:border-slate-700'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 hover:border-slate-300 shadow-xs'
-            }`}
             title={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="w-9 h-9 rounded-md flex items-center justify-center text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors cursor-pointer"
           >
             {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
 
-          {/* Mobile Menu Toggle */}
           <button
             id="mobile-menu-toggle-btn"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`md:hidden p-2.5 rounded-xl border transition-colors cursor-pointer ${
-              darkMode
-                ? 'border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800'
-                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-100 shadow-xs'
-            }`}
             aria-label="Toggle Menu"
+            className="lg:hidden w-9 h-9 rounded-md flex items-center justify-center text-neutral-700 dark:text-neutral-300 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors cursor-pointer"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer Navigation */}
+      {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div 
+        <div
           id="mobile-nav-drawer"
-          className={`md:hidden border-b px-4 pt-3 pb-6 space-y-2 transition-all ${
-            darkMode 
-              ? 'bg-slate-950/95 border-slate-800 text-slate-200 backdrop-blur-md' 
-              : 'bg-white/95 border-slate-200 text-slate-800 backdrop-blur-md'
-          }`}
+          className="lg:hidden bg-white dark:bg-neutral-950 border-b border-neutral-200 dark:border-neutral-800 px-5 py-3 space-y-1"
         >
           {navLinks.map((link) => {
-            const isActive = location.pathname === link.path;
+            const isActive =
+              link.path === '/'
+                ? location.pathname === '/'
+                : location.pathname.startsWith(link.path);
             return (
               <Link
-                key={link.label}
+                key={link.key}
                 id={`mobile-link-${link.label.toLowerCase()}`}
                 to={link.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center justify-between px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                className={`block px-3 py-2.5 rounded-md text-sm transition-colors ${
                   isActive
-                    ? darkMode
-                      ? 'bg-indigo-950/70 text-indigo-400 font-semibold'
-                      : 'bg-indigo-50 text-indigo-600 font-semibold'
-                    : darkMode
-                      ? 'hover:bg-slate-900 text-slate-300'
-                      : 'hover:bg-slate-100 text-slate-700'
+                    ? 'bg-neutral-100 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 font-medium'
+                    : 'text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100 hover:bg-neutral-50 dark:hover:bg-neutral-900/60'
                 }`}
               >
-                <span>{link.label}</span>
-                <ChevronRight className="w-4 h-4 opacity-60" />
+                {link.label}
               </Link>
             );
           })}

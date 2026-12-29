@@ -23,26 +23,21 @@ import { CmsService } from './services/cmsService';
 import { AuthService } from './services/authService';
 import { AnalyticsService } from './services/analyticsService';
 
-/**
- * 100% Real-Time Page View Tracker
- * Automatically tracks page visits on every route change
- */
 function PageViewTracker() {
   const location = useLocation();
 
   useEffect(() => {
-    // Read route title if possible
-    let pageTitle = document.title || 'Alex Vance Portfolio';
+    let pageTitle = document.title || 'Portfolio';
     const path = location.pathname;
-    
-    if (path === '/') pageTitle = 'Home | Alex Vance Portfolio';
-    else if (path === '/about') pageTitle = 'About | Alex Vance Portfolio';
-    else if (path === '/projects') pageTitle = 'Projects Showcase | Alex Vance';
-    else if (path === '/blogs') pageTitle = 'Articles & Engineering Insights';
-    else if (path === '/experience') pageTitle = 'Professional Experience';
-    else if (path === '/education') pageTitle = 'Education & Certifications';
-    else if (path === '/gallery') pageTitle = 'Life & Workspace Gallery';
-    else if (path === '/contact') pageTitle = 'Contact & Consultations';
+
+    if (path === '/') pageTitle = 'Home | Portfolio';
+    else if (path === '/about') pageTitle = 'About | Portfolio';
+    else if (path === '/projects') pageTitle = 'Projects | Portfolio';
+    else if (path === '/blogs') pageTitle = 'Writing | Portfolio';
+    else if (path === '/experience') pageTitle = 'Experience | Portfolio';
+    else if (path === '/education') pageTitle = 'Education | Portfolio';
+    else if (path === '/gallery') pageTitle = 'Gallery | Portfolio';
+    else if (path === '/contact') pageTitle = 'Contact | Portfolio';
 
     AnalyticsService.trackPageView(path, pageTitle);
   }, [location.pathname]);
@@ -50,31 +45,45 @@ function PageViewTracker() {
   return null;
 }
 
+const THEME_STORAGE_KEY = 'PORTFOLIO_THEME_MODE';
+
 export default function App() {
   const [data, setData] = useState<PortfolioData>(() => CmsService.getData());
-  const [isLoading, setIsLoading] = useState<boolean>(true); // ফায়ারফক্স লোডিং প্রোটেকশন
-  const [darkMode, setDarkMode] = useState<boolean>(true);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'dark') return true;
+      if (saved === 'light') return false;
+    }
+    return false;
+  });
   const [isCmsOpen, setIsCmsOpen] = useState<boolean>(false);
   const [isLoginOpen, setIsLoginOpen] = useState<boolean>(false);
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(false);
 
-  // Supabase থেকে রিয়েল ডাটা ব্যাকগ্রাউন্ডে লোড হওয়া পর্যন্ত সেফটি বাফার
+  // Sync Tailwind v4 class-based dark mode and theme-color meta tag
+  useEffect(() => {
+    document.documentElement.classList.toggle('dark', darkMode);
+    localStorage.setItem(THEME_STORAGE_KEY, darkMode ? 'dark' : 'light');
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', darkMode ? '#0a0a0a' : '#ffffff');
+  }, [darkMode]);
+
   useEffect(() => {
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 1500);
+    }, 450);
 
     return () => clearTimeout(timer);
   }, []);
 
-  // Sync SEO metadata to browser document title
   useEffect(() => {
     if (data?.seo?.metaTitle) {
       document.title = data.seo.metaTitle;
     }
   }, [data]);
 
-  // Initial auth status & listeners
   useEffect(() => {
     setIsAuthenticated(AuthService.isAuthenticated());
 
@@ -85,7 +94,6 @@ export default function App() {
     return () => window.removeEventListener('portfolio_auth_changed', handleAuthChanged);
   }, []);
 
-  // Listen for storage / cross-tab updates
   useEffect(() => {
     const handleUpdate = (e: any) => {
       if (e.detail) {
@@ -106,7 +114,6 @@ export default function App() {
     setDarkMode(prev => !prev);
   };
 
-  // Protected trigger to open CMS Studio (from Footer Admin Button)
   const handleRequestCmsOpen = () => {
     if (AuthService.isAuthenticated()) {
       setIsAuthenticated(true);
@@ -128,9 +135,8 @@ export default function App() {
     setIsCmsOpen(false);
   };
 
-  const loadingMessage = data?.siteSettings?.loadingText || 'Portfolio Loading...';
+  const loadingMessage = data?.siteSettings?.loadingText || 'Loading...';
   const brandName = data?.siteSettings?.brandName || 'Portfolio';
-  const brandLogo = data?.siteSettings?.brandLogoUrl;
 
   return (
     <BrowserRouter>
@@ -138,173 +144,102 @@ export default function App() {
       <ScrollToTop />
 
       {isLoading ? (
-        <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-slate-300 font-sans p-6">
-          <div className="relative flex flex-col items-center max-w-sm text-center">
-            {/* Subtle Ambient Glow */}
-            <div className="absolute -inset-8 bg-indigo-600/10 blur-2xl rounded-full pointer-events-none" />
-
-            {brandLogo ? (
-              <div className="relative mb-5">
-                <img 
-                  src={brandLogo} 
-                  alt={brandName} 
-                  className="w-14 h-14 rounded-2xl object-cover shadow-lg border border-slate-800"
-                />
-                <div className="absolute -inset-1 border-2 border-indigo-500 border-t-transparent rounded-2xl animate-spin" />
-              </div>
-            ) : (
-              <div className="relative w-12 h-12 mb-5 flex items-center justify-center">
-                <div className="w-12 h-12 border-3 border-indigo-500/20 border-t-indigo-500 rounded-full animate-spin"></div>
-                <div className="absolute w-6 h-6 border-2 border-sky-400/30 border-b-sky-400 rounded-full animate-spin" style={{ animationDirection: 'reverse' }}></div>
-              </div>
-            )}
-
-            <h2 className="text-base font-semibold text-white tracking-wide mb-1.5">
-              {brandName}
-            </h2>
-            <p className="tracking-wide text-xs sm:text-sm text-slate-400 animate-pulse">
-              {loadingMessage}
-            </p>
+        <div className="min-h-screen bg-white dark:bg-neutral-950 flex flex-col items-center justify-center text-neutral-600 dark:text-neutral-400 p-6">
+          <div className="flex flex-col items-center gap-4 text-center">
+            <div className="w-5 h-5 border-2 border-neutral-200 dark:border-neutral-800 border-t-neutral-900 dark:border-t-neutral-100 rounded-full animate-spin" />
+            <div className="space-y-1">
+              <p className="text-sm font-medium text-neutral-900 dark:text-neutral-100 tracking-tight">
+                {brandName}
+              </p>
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
+                {loadingMessage}
+              </p>
+            </div>
           </div>
         </div>
       ) : (
-        <div 
-          className={`min-h-screen font-sans transition-colors duration-300 flex flex-col justify-between ${
-            darkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
-          }`}
-        >
-        {/* Top Navbar with Route Navigation Links */}
-        <Navbar
-          data={data}
-          darkMode={darkMode}
-          onToggleDarkMode={toggleDarkMode}
-        />
+        <div className="min-h-screen font-sans bg-white dark:bg-neutral-950 text-neutral-900 dark:text-neutral-100 transition-colors duration-200 flex flex-col justify-between">
+          <Navbar
+            data={data}
+            darkMode={darkMode}
+            onToggleDarkMode={toggleDarkMode}
+          />
 
-        {/* Multi-Page Route Views */}
-        <main className="relative flex-grow">
-          <Routes>
-            <Route 
-              path="/" 
-              element={
-                <HomePage 
-                  data={data} 
-                  darkMode={darkMode} 
-                  onOpenCms={handleRequestCmsOpen} 
-                />
-              } 
-            />
-            <Route 
-              path="/about" 
-              element={
-                <AboutPage 
-                  data={data} 
-                  darkMode={darkMode} 
-                />
-              } 
-            />
-            <Route 
-              path="/projects" 
-              element={
-                <ProjectsPage 
-                  data={data} 
-                  darkMode={darkMode} 
-                />
-              } 
-            />
-            <Route 
-              path="/project/:slug" 
-              element={
-                <ProjectsPage 
-                  data={data} 
-                  darkMode={darkMode} 
-                />
-              } 
-            />
-            <Route 
-              path="/blogs" 
-              element={
-                <BlogsPage 
-                  data={data} 
-                  darkMode={darkMode} 
-                />
-              } 
-            />
-            <Route 
-              path="/blog/:slug" 
-              element={
-                <BlogsPage 
-                  data={data} 
-                  darkMode={darkMode} 
-                />
-              } 
-            />
-            <Route 
-              path="/experience" 
-              element={
-                <ExperiencePage 
-                  data={data} 
-                  darkMode={darkMode} 
-                />
-              } 
-            />
-            <Route 
-              path="/education" 
-              element={
-                <EducationPage 
-                  data={data} 
-                  darkMode={darkMode} 
-                />
-              } 
-            />
-            <Route 
-              path="/gallery" 
-              element={
-                <GalleryPage 
-                  data={data} 
-                  darkMode={darkMode} 
-                />
-              } 
-            />
-            <Route 
-              path="/contact" 
-              element={
-                <ContactPage 
-                  data={data} 
-                  darkMode={darkMode} 
-                />
-              } 
-            />
-            {/* Fallback to Home */}
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </main>
+          <main className="relative flex-grow">
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <HomePage
+                    data={data}
+                    darkMode={darkMode}
+                    onOpenCms={handleRequestCmsOpen}
+                  />
+                }
+              />
+              <Route
+                path="/about"
+                element={<AboutPage data={data} darkMode={darkMode} />}
+              />
+              <Route
+                path="/projects"
+                element={<ProjectsPage data={data} darkMode={darkMode} />}
+              />
+              <Route
+                path="/project/:slug"
+                element={<ProjectsPage data={data} darkMode={darkMode} />}
+              />
+              <Route
+                path="/blogs"
+                element={<BlogsPage data={data} darkMode={darkMode} />}
+              />
+              <Route
+                path="/blog/:slug"
+                element={<BlogsPage data={data} darkMode={darkMode} />}
+              />
+              <Route
+                path="/experience"
+                element={<ExperiencePage data={data} darkMode={darkMode} />}
+              />
+              <Route
+                path="/education"
+                element={<EducationPage data={data} darkMode={darkMode} />}
+              />
+              <Route
+                path="/gallery"
+                element={<GalleryPage data={data} darkMode={darkMode} />}
+              />
+              <Route
+                path="/contact"
+                element={<ContactPage data={data} darkMode={darkMode} />}
+              />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </main>
 
-        {/* Footer with Admin Login & Social links */}
-        <Footer 
-          data={data} 
-          darkMode={darkMode} 
-          onOpenCms={handleRequestCmsOpen} 
-          onLogout={handleLogout}
-        />
+          <Footer
+            data={data}
+            darkMode={darkMode}
+            onOpenCms={handleRequestCmsOpen}
+            onLogout={handleLogout}
+          />
 
-        {/* Admin Login Authentication Modal */}
-        <AdminLoginModal
-          isOpen={isLoginOpen}
-          onClose={() => setIsLoginOpen(false)}
-          onSuccess={handleLoginSuccess}
-          darkMode={darkMode}
-        />
+          <AdminLoginModal
+            isOpen={isLoginOpen}
+            onClose={() => setIsLoginOpen(false)}
+            onSuccess={handleLoginSuccess}
+            darkMode={darkMode}
+          />
 
-        {/* In-Browser CMS Studio Modal */}
-        <CmsStudioModal
-          data={data}
-          isOpen={isCmsOpen}
-          onClose={() => setIsCmsOpen(false)}
-          onSave={handleSaveData}
-          darkMode={darkMode}
-          onLogout={handleLogout}
-        />
-      </div>
+          <CmsStudioModal
+            data={data}
+            isOpen={isCmsOpen}
+            onClose={() => setIsCmsOpen(false)}
+            onSave={handleSaveData}
+            darkMode={darkMode}
+            onLogout={handleLogout}
+          />
+        </div>
       )}
     </BrowserRouter>
   );
